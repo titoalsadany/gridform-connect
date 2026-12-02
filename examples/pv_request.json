@@ -1,0 +1,4 @@
+{
+  "request": {"kind": "pv", "bus_id": "house_5", "p_kw": 30, "q_kvar": 0},
+  "uncertainty": {"load_scale_min": 0.8, "load_scale_max": 1.2, "samples": 3}
+}

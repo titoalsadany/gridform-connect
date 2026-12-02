@@ -1,0 +1,95 @@
+{
+  "format": "DGS 5.0",
+  "target": "PowerFactory",
+  "external_validation": "pending",
+  "graphics": {
+    "included": true,
+    "layout": "hierarchical",
+    "units": "mm",
+    "external_acceptance": "pending",
+    "source_symbol_cross_target_acceptance": "pending",
+    "labels": "PowerFactory native object labels; formatting uses installation defaults",
+    "generation_symbol": "d_load because generation is exported as negative PQ ElmLod"
+  },
+  "sha256": "b69a88a6a80c866412d98c5322d3ab5152d0fa37ba58ac2828665256172fef31",
+  "mapping": [
+    {
+      "table": "bus",
+      "index": 0,
+      "name": "Supply_20kV",
+      "dgs_id": "b0",
+      "dgs_name": "Supply_20kV"
+    },
+    {
+      "table": "bus",
+      "index": 1,
+      "name": "LV_Bus",
+      "dgs_id": "b1",
+      "dgs_name": "LV_Bus"
+    },
+    {
+      "table": "bus",
+      "index": 2,
+      "name": "Home_400V",
+      "dgs_id": "b2",
+      "dgs_name": "Home_400V"
+    },
+    {
+      "table": "line",
+      "index": 0,
+      "name": "Cable_100m",
+      "dgs_id": "ln0_0",
+      "dgs_name": "Cable_100m"
+    },
+    {
+      "table": "trafo",
+      "index": 0,
+      "name": "Transformer_400kVA",
+      "dgs_id": "tr0",
+      "dgs_name": "Transformer_400kVA"
+    },
+    {
+      "table": "ext_grid",
+      "index": 0,
+      "name": "Supply",
+      "dgs_id": "src0",
+      "dgs_name": "Supply"
+    },
+    {
+      "table": "load",
+      "index": 0,
+      "name": "Home_Load",
+      "dgs_id": "load0",
+      "dgs_name": "Home_Load"
+    },
+    {
+      "table": "sgen",
+      "index": 0,
+      "name": "Solar_40kW",
+      "dgs_id": "sgen0",
+      "dgs_name": "PV_Solar_40kW"
+    }
+  ],
+  "counts": {
+    "General": 2,
+    "ElmNet": 1,
+    "ElmTerm": 3,
+    "TypLne": 1,
+    "ElmLne": 1,
+    "TypTr2": 1,
+    "ElmTr2": 1,
+    "ElmXnet": 1,
+    "ElmLod": 2,
+    "IntGrfnet": 1,
+    "IntGrf": 8,
+    "IntGrfcon": 7,
+    "StaCubic": 7
+  },
+  "scope": [
+    "50 Hz balanced AC fixed-PQ snapshot",
+    "Static generation represented as negative PQ load, no inverter controls",
+    "Fixed transformer tap; automatic control disabled",
+    "Parallel lines expanded into individual identical circuits",
+    "Native diagram import acceptance pending; no protection, zero-sequence or time-series export"
+  ]
+}

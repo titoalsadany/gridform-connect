@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gridform-connect"
+version = "0.8.0"
+description = "Inspectable preliminary LV connection assessments"
+requires-python = ">=3.11"
+dependencies = ["pandapower==3.2.1", "pydantic>=2.10,<3", "fastapi>=0.115,<1", "uvicorn>=0.34,<1", "openpyxl>=3.1,<4", "reportlab>=4,<6", "scipy>=1.11,<2"]
+
+[project.optional-dependencies]
+test = ["pytest>=8,<9", "httpx>=0.28,<1", "pdfplumber>=0.11,<1", "pypdf>=5,<7"]
+
+[project.scripts]
+gridform = "gridform.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]   # only src/ is packaged: archive/ (the removed legacy desk) is never part of the package
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+# archive/ holds the removed legacy desk and its old tests: never collected (pytest defaults plus archive)
+norecursedirs = [".*", "*.egg", "_darcs", "build", "CVS", "dist", "node_modules", "venv", "{arch}", "archive"]
+
+[tool.setuptools.package-data]
+gridform = ["web/*.html", "web/*.css", "web/*.js", "web/*.csv", "web/vendor/*", "data/*.json", "data/*.npz", "data/demo_projects/*.json"]

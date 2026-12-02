@@ -1,0 +1,1385 @@
+{
+  "input": {
+    "network_id": "five_house_v1",
+    "bus_id": "house_5",
+    "vehicles": 2,
+    "future_vehicles": 4,
+    "charger_kw": 11.0,
+    "energy_kwh": 12.0,
+    "hours": 8.0,
+    "managed_kw": 4.0,
+    "demand_low": 0.8,
+    "demand_high": 1.2,
+    "cable_cost_eur": 12000.0
+  },
+  "baseline": {
+    "hash": "a03c3fa1b25845f295c0fc093dc631de473e04570a98ce67d12171c56e2b08d2",
+    "status": "within_limits_all_samples",
+    "cases": [
+      {
+        "scenario": "high_demand",
+        "demand": 0.8,
+        "within_limits": true,
+        "constraint": {
+          "element": "house_5",
+          "kind": "voltage_low",
+          "value": 0.9691075753732004,
+          "limit": 0.95,
+          "unit": "pu",
+          "margin": 0.019107575373200403,
+          "normalized_margin": 0.020113237234947793
+        },
+        "violations": []
+      },
+      {
+        "scenario": "high_demand",
+        "demand": 1.0,
+        "within_limits": true,
+        "constraint": {
+          "element": "house_5",
+          "kind": "voltage_low",
+          "value": 0.9611264613115702,
+          "limit": 0.95,
+          "unit": "pu",
+          "margin": 0.011126461311570246,
+          "normalized_margin": 0.011712064538494996
+        },
+        "violations": []
+      },
+      {
+        "scenario": "high_demand",
+        "demand": 1.2,
+        "within_limits": true,
+        "constraint": {
+          "element": "house_5",
+          "kind": "voltage_low",
+          "value": 0.9530243426992837,
+          "limit": 0.95,
+          "unit": "pu",
+          "margin": 0.003024342699283755,
+          "normalized_margin": 0.0031835186308250057
+        },
+        "violations": []
+      },
+      {
+        "scenario": "high_generation",
+        "demand": 0.8,
+        "within_limits": true,
+        "constraint": {
+          "element": "house_5",
+          "kind": "voltage_high",
+          "value": 1.0100645790340979,
+          "limit": 1.05,
+          "unit": "pu",
+          "margin": 0.03993542096590219,
+          "normalized_margin": 0.03803373425324018
+        },
+        "violations": []
+      },
+      {
+        "scenario": "high_generation",
+        "demand": 1.0,
+        "within_limits": true,
+        "constraint": {
+          "element": "house_5",
+          "kind": "voltage_high",
+          "value": 1.0085901872218774,
+          "limit": 1.05,
+          "unit": "pu",
+          "margin": 0.04140981277812261,
+          "normalized_margin": 0.039437916931545344
+        },
+        "violations": []
+      },
+      {
+        "scenario": "high_generation",
+        "demand": 1.2,
+        "within_limits": true,
+        "constraint": {
+          "element": "house_5",
+          "kind": "voltage_high",
+          "value": 1.0071120510594564,
+          "limit": 1.05,
+          "unit": "pu",
+          "margin": 0.042887948940543597,
+          "normalized_margin": 0.04084566565766057
+        },
+        "violations": []
+      }
+    ],
+    "next_information": "No demand-driven decision reversal demonstrated by the selected samples; other uncertainties remain untested.",
+    "study_input": {
+      "network_id": "five_house_v1",
+      "existing": [],
+      "measures": [],
+      "request": {
+        "kind": "ev",
+        "bus_id": "house_5",
+        "p_kw": 0.0,
+        "q_kvar": 0.0
+      },
+      "limits": {
+        "min_voltage_pu": 0.95,
+        "max_voltage_pu": 1.05,
+        "max_line_loading_percent": 100.0,
+        "max_transformer_loading_percent": 100.0
+      },
+      "uncertainty": {
+        "load_scale_min": 0.8,
+        "load_scale_max": 1.2,
+        "samples": 3
+      }
+    },
+    "model_hash": "2aaea9cc1ef1a0b24158c5bee99cc9b39a693ff05ebb1096891a03cc27965008",
+    "solver": {
+      "algorithm": "nr",
+      "calculate_voltage_angles": true,
+      "init": "flat",
+      "max_iteration": 30,
+      "tolerance_mva": 1e-10,
+      "trafo_model": "t",
+      "trafo_loading": "current",
+      "numba": false
+    },
+    "engine_version": "0.3.0",
+    "pandapower_version": "3.2.1"
+  },
+  "stages": [
+    {
+      "stage": "today",
+      "vehicles": 2,
+      "options": [
+        {
+          "option": "full_power",
+          "grid": {
+            "hash": "d45ddfd3dca08b3745da3cc7ddc2b6568cea1a78decec24fd965b37240f2704e",
+            "status": "violation_all_samples",
+            "cases": [
+              {
+                "scenario": "high_demand",
+                "demand": 0.8,
+                "within_limits": false,
+                "constraint": {
+                  "element": "house_5",
+                  "kind": "voltage_low",
+                  "value": 0.9270170305549952,
+                  "limit": 0.95,
+                  "unit": "pu",
+                  "margin": -0.022982969445004775,
+                  "normalized_margin": -0.0241925994157945
+                },
+                "violations": [
+                  {
+                    "element": "house_3",
+                    "kind": "voltage_low",
+                    "value": 0.9474346189284687,
+                    "limit": 0.95,
+                    "unit": "pu",
+                    "margin": -0.0025653810715312586,
+                    "normalized_margin": -0.002700401127927641
+                  },
+                  {
+                    "element": "house_4",
+                    "kind": "voltage_low",
+                    "value": 0.9363679718024568,
+                    "limit": 0.95,
+                    "unit": "pu",
+                    "margin": -0.013632028197543167,
+                    "normalized_margin": -0.014349503365834912
+                  },
+                  {
+                    "element": "house_5",
+                    "kind": "voltage_low",
+                    "value": 0.9270170305549952,
+                    "limit": 0.95,
+                    "unit": "pu",
+                    "margin": -0.022982969445004775,
+                    "normalized_margin": -0.0241925994157945
+                  }
+                ]
+              },
+              {
+                "scenario": "high_demand",
+                "demand": 1.0,
+                "within_limits": false,
+                "constraint": {
+                  "element": "house_5",
+                  "kind": "voltage_low",
+                  "value": 0.9183395474870806,
+                  "limit": 0.95,
+                  "unit": "pu",
+                  "margin": -0.03166045251291938,
+                  "normalized_margin": -0.033326792118862504
+                },
+                "violations": [
+                  {
+                    "element": "house_3",
+                    "kind": "voltage_low",
+                    "value": 0.9402558992120615,
+                    "limit": 0.95,
+                    "unit": "pu",
+                    "margin": -0.009744100787938414,
+                    "normalized_margin": -0.01025694819782991
+                  },
+                  {
+                    "element": "house_4",
+                    "kind": "voltage_low",
+                    "value": 0.9282160710048649,
+                    "limit": 0.95,
+                    "unit": "pu",
+                    "margin": -0.021783928995135038,
+                    "normalized_margin": -0.022930451573826355
+                  },
+                  {
+                    "element": "house_5",
+                    "kind": "voltage_low",
+                    "value": 0.9183395474870806,
+                    "limit": 0.95,
+                    "unit": "pu",
+                    "margin": -0.03166045251291938,
+                    "normalized_margin": -0.033326792118862504
+                  }
+                ]
+              },
+              {
+                "scenario": "high_demand",
+                "demand": 1.2,
+                "within_limits": false,
+                "constraint": {
+                  "element": "house_5",
+                  "kind": "voltage_low",
+                  "value": 0.9095054408846601,
+                  "limit": 0.95,
+                  "unit": "pu",
+                  "margin": -0.040494559115339834,
+                  "normalized_margin": -0.04262585170035772
+                },
+                "violations": [
+                  {
+                    "element": "house_2",
+                    "kind": "voltage_low",
+                    "value": 0.948568492948777,
+                    "limit": 0.95,
+                    "unit": "pu",
+                    "margin": -0.0014315070512229688,
+                    "normalized_margin": -0.0015068495276031252
+                  },
+                  {
+                    "element": "house_3",
+                    "kind": "voltage_low",
+                    "value": 0.9329525863833832,
+                    "limit": 0.95,
+                    "unit": "pu",
+                    "margin": -0.01704741361661677,
+                    "normalized_margin": -0.017944645912228177
+                  },
+                  {
+                    "element": "house_4",
+                    "kind": "voltage_low",
+                    "value": 0.9199193728611171,
+                    "limit": 0.95,
+                    "unit": "pu",
+                    "margin": -0.03008062713888282,
+                    "normalized_margin": -0.031663818040929284
+                  },
+                  {
+                    "element": "house_5",
+                    "kind": "voltage_low",
+                    "value": 0.9095054408846601,
+                    "limit": 0.95,
+                    "unit": "pu",
+                    "margin": -0.040494559115339834,
+                    "normalized_margin": -0.04262585170035772
+                  }
+                ]
+              },
+              {
+                "scenario": "high_generation",
+                "demand": 0.8,
+                "within_limits": true,
+                "constraint": {
+                  "element": "house_5",
+                  "kind": "voltage_low",
+                  "value": 0.9712843790865383,
+                  "limit": 0.95,
+                  "unit": "pu",
+                  "margin": 0.021284379086538352,
+                  "normalized_margin": 0.022404609564777214
+                },
+                "violations": []
+              },
+              {
+                "scenario": "high_generation",
+                "demand": 1.0,
+                "within_limits": true,
+                "constraint": {
+                  "element": "house_5",
+                  "kind": "voltage_low",
+                  "value": 0.9697029489716875,
+                  "limit": 0.95,
+                  "unit": "pu",
+                  "margin": 0.01970294897168756,
+                  "normalized_margin": 0.020739946285986906
+                },
+                "violations": []
+              },
+              {
+                "scenario": "high_generation",
+                "demand": 1.2,
+                "within_limits": true,
+                "constraint": {
+                  "element": "house_5",
+                  "kind": "voltage_low",
+                  "value": 0.9681168872963373,
+                  "limit": 0.95,
+                  "unit": "pu",
+                  "margin": 0.018116887296337314,
+                  "normalized_margin": 0.01907040768035507
+                },
+                "violations": []
+              }
+            ],
+            "next_information": "No demand-driven decision reversal demonstrated by the selected samples; other uncertainties remain untested.",
+            "study_input": {
+              "network_id": "five_house_v1",
+              "existing": [],
+              "measures": [],
+              "request": {
+                "kind": "ev",
+                "bus_id": "house_5",
+                "p_kw": 22.0,
+                "q_kvar": 0.0
+              },
+              "limits": {
+                "min_voltage_pu": 0.95,
+                "max_voltage_pu": 1.05,
+                "max_line_loading_percent": 100.0,
+                "max_transformer_loading_percent": 100.0
+              },
+              "uncertainty": {
+                "load_scale_min": 0.8,
+                "load_scale_max": 1.2,
+                "samples": 3
+              }
+            },
+            "model_hash": "2aaea9cc1ef1a0b24158c5bee99cc9b39a693ff05ebb1096891a03cc27965008",
+            "solver": {
+              "algorithm": "nr",
+              "calculate_voltage_angles": true,
+              "init": "flat",
+              "max_iteration": 30,
+              "tolerance_mva": 1e-10,
+              "trafo_model": "t",
+              "trafo_loading": "current",
+              "numba": false
+            },
+            "engine_version": "0.3.0",
+            "pandapower_version": "3.2.1"
+          },
+          "power_kw": 22.0,
+          "requested_kwh_per_car": 12.0,
+          "delivered_kwh_per_car": 12.0,
+          "service_met": true,
+          "investment_eur": null
+        },
+        {
+          "option": "managed",
+          "grid": {
+            "hash": "f51166f21027cadf80556f5419ab16a97f0595f02298d8b3a65c3194bb53ae49",
+            "status": "mixed_across_samples",
+            "cases": [
+              {
+                "scenario": "high_demand",
+                "demand": 0.8,
+                "within_limits": true,
+                "constraint": {
+                  "element": "house_5",
+                  "kind": "voltage_low",
+                  "value": 0.9617512546633078,
+                  "limit": 0.95,
+                  "unit": "pu",
+                  "margin": 0.011751254663307842,
+                  "normalized_margin": 0.012369741750850361
+                },
+                "violations": []
+              },
+              {
+                "scenario": "high_demand",
+                "demand": 1.0,
+                "within_limits": true,
+                "constraint": {
+                  "element": "house_5",
+                  "kind": "voltage_low",
+                  "value": 0.9536574879607119,
+                  "limit": 0.95,
+                  "unit": "pu",
+                  "margin": 0.0036574879607119692,
+                  "normalized_margin": 0.003849987327065231
+                },
+                "violations": []
+              },
+              {
+                "scenario": "high_demand",
+                "demand": 1.2,
+                "within_limits": false,
+                "constraint": {
+                  "element": "house_5",
+                  "kind": "voltage_low",
+                  "value": 0.9454374006972457,
+                  "limit": 0.95,
+                  "unit": "pu",
+                  "margin": -0.004562599302754267,
+                  "normalized_margin": -0.004802736108162386
+                },
+                "violations": [
+                  {
+                    "element": "house_4",
+                    "kind": "voltage_low",
+                    "value": 0.9493440094389776,
+                    "limit": 0.95,
+                    "unit": "pu",
+                    "margin": -0.0006559905610223904,
+                    "normalized_margin": -0.0006905163800235689
+                  },
+                  {
+                    "element": "house_5",
+                    "kind": "voltage_low",
+                    "value": 0.9454374006972457,
+                    "limit": 0.95,
+                    "unit": "pu",
+                    "margin": -0.004562599302754267,
+                    "normalized_margin": -0.004802736108162386
+                  }
+                ]
+              },
+              {
+                "scenario": "high_generation",
+                "demand": 0.8,
+                "within_limits": true,
+                "constraint": {
+                  "element": "house_3",
+                  "kind": "voltage_high",
+                  "value": 1.0038905045559043,
+                  "limit": 1.05,
+                  "unit": "pu",
+                  "margin": 0.046109495444095705,
+                  "normalized_margin": 0.04391380518485305
+                },
+                "violations": []
+              },
+              {
+                "scenario": "high_generation",
+                "demand": 1.0,
+                "within_limits": true,
+                "constraint": {
+                  "element": "house_3",
+                  "kind": "voltage_high",
+                  "value": 1.0026399566901891,
+                  "limit": 1.05,
+                  "unit": "pu",
+                  "margin": 0.04736004330981092,
+                  "normalized_margin": 0.04510480315220087
+                },
+                "violations": []
+              },
+              {
+                "scenario": "high_generation",
+                "demand": 1.2,
+                "within_limits": true,
+                "constraint": {
+                  "element": "house_3",
+                  "kind": "voltage_high",
+                  "value": 1.001386241172571,
+                  "limit": 1.05,
+                  "unit": "pu",
+                  "margin": 0.04861375882742913,
+                  "normalized_margin": 0.04629881793088489
+                },
+                "violations": []
+              }
+            ],
+            "next_information": "Verify coincident household demand: the decision changes among sampled demand assumptions.",
+            "study_input": {
+              "network_id": "five_house_v1",
+              "existing": [],
+              "measures": [],
+              "request": {
+                "kind": "ev",
+                "bus_id": "house_5",
+                "p_kw": 4.0,
+                "q_kvar": 0.0
+              },
+              "limits": {
+                "min_voltage_pu": 0.95,
+                "max_voltage_pu": 1.05,
+                "max_line_loading_percent": 100.0,
+                "max_transformer_loading_percent": 100.0
+              },
+              "uncertainty": {
+                "load_scale_min": 0.8,
+                "load_scale_max": 1.2,
+                "samples": 3
+              }
+            },
+            "model_hash": "2aaea9cc1ef1a0b24158c5bee99cc9b39a693ff05ebb1096891a03cc27965008",
+            "solver": {
+              "algorithm": "nr",
+              "calculate_voltage_angles": true,
+              "init": "flat",
+              "max_iteration": 30,
+              "tolerance_mva": 1e-10,
+              "trafo_model": "t",
+              "trafo_loading": "current",
+              "numba": false
+            },
+            "engine_version": "0.3.0",
+            "pandapower_version": "3.2.1"
+          },
+          "power_kw": 4.0,
+          "requested_kwh_per_car": 12.0,
+          "delivered_kwh_per_car": 12.0,
+          "service_met": true,
+          "investment_eur": null
+        },
+        {
+          "option": "cable",
+          "grid": {
+            "hash": "c58b48238a2244f53bf72ca4d830195b47de76090628d1e097e410d062f748e3",
+            "status": "within_limits_all_samples",
+            "cases": [
+              {
+                "scenario": "high_demand",
+                "demand": 0.8,
+                "within_limits": true,
+                "constraint": {
+                  "element": "house_5",
+                  "kind": "voltage_low",
+                  "value": 0.9601113225139358,
+                  "limit": 0.95,
+                  "unit": "pu",
+                  "margin": 0.010111322513935872,
+                  "normalized_margin": 0.010643497383090393
+                },
+                "violations": []
+              },
+              {
+                "scenario": "high_demand",
+                "demand": 1.0,
+                "within_limits": true,
+                "constraint": {
+                  "element": "house_5",
+                  "kind": "voltage_low",
+                  "value": 0.955240274678846,
+                  "limit": 0.95,
+                  "unit": "pu",
+                  "margin": 0.005240274678846024,
+                  "normalized_margin": 0.005516078609311604
+                },
+                "violations": []
+              },
+              {
+                "scenario": "high_demand",
+                "demand": 1.2,
+                "within_limits": true,
+                "constraint": {
+                  "element": "house_5",
+                  "kind": "voltage_low",
+                  "value": 0.9503205134543106,
+                  "limit": 0.95,
+                  "unit": "pu",
+                  "margin": 0.0003205134543106114,
+                  "normalized_margin": 0.00033738258348485413
+                },
+                "violations": []
+              },
+              {
+                "scenario": "high_generation",
+                "demand": 0.8,
+                "within_limits": true,
+                "constraint": {
+                  "element": "house_5",
+                  "kind": "voltage_low",
+                  "value": 0.9847921136911322,
+                  "limit": 0.95,
+                  "unit": "pu",
+                  "margin": 0.03479211369113222,
+                  "normalized_margin": 0.036623277569612867
+                },
+                "violations": []
+              },
+              {
+                "scenario": "high_generation",
+                "demand": 1.0,
+                "within_limits": true,
+                "constraint": {
+                  "element": "house_5",
+                  "kind": "voltage_low",
+                  "value": 0.9838688013182851,
+                  "limit": 0.95,
+                  "unit": "pu",
+                  "margin": 0.03386880131828518,
+                  "normalized_margin": 0.035651369808721245
+                },
+                "violations": []
+              },
+              {
+                "scenario": "high_generation",
+                "demand": 1.2,
+                "within_limits": true,
+                "constraint": {
+                  "element": "house_5",
+                  "kind": "voltage_low",
+                  "value": 0.9829438413717381,
+                  "limit": 0.95,
+                  "unit": "pu",
+                  "margin": 0.032943841371738114,
+                  "normalized_margin": 0.03467772775972433
+                },
+                "violations": []
+              }
+            ],
+            "next_information": "No demand-driven decision reversal demonstrated by the selected samples; other uncertainties remain untested.",
+            "study_input": {
+              "network_id": "five_house_v1",
+              "existing": [],
+              "measures": [
+                {
+                  "kind": "parallel_cable",
+                  "steps": 0,
+                  "to_bus": "house_5"
+                }
+              ],
+              "request": {
+                "kind": "ev",
+                "bus_id": "house_5",
+                "p_kw": 22.0,
+                "q_kvar": 0.0
+              },
+              "limits": {
+                "min_voltage_pu": 0.95,
+                "max_voltage_pu": 1.05,
+                "max_line_loading_percent": 100.0,
+                "max_transformer_loading_percent": 100.0
+              },
+              "uncertainty": {
+                "load_scale_min": 0.8,
+                "load_scale_max": 1.2,
+                "samples": 3
+              }
+            },
+            "model_hash": "2aaea9cc1ef1a0b24158c5bee99cc9b39a693ff05ebb1096891a03cc27965008",
+            "solver": {
+              "algorithm": "nr",
+              "calculate_voltage_angles": true,
+              "init": "flat",
+              "max_iteration": 30,
+              "tolerance_mva": 1e-10,
+              "trafo_model": "t",
+              "trafo_loading": "current",
+              "numba": false
+            },
+            "engine_version": "0.3.0",
+            "pandapower_version": "3.2.1"
+          },
+          "power_kw": 22.0,
+          "requested_kwh_per_car": 12.0,
+          "delivered_kwh_per_car": 12.0,
+          "service_met": true,
+          "investment_eur": 12000.0
+        }
+      ]
+    },
+    {
+      "stage": "future",
+      "vehicles": 4,
+      "options": [
+        {
+          "option": "full_power",
+          "grid": {
+            "hash": "01f5b4472b71a9f15af148ea92e51b38374f6981f51bcb9fd4dded9ee7da8a24",
+            "status": "violation_all_samples",
+            "cases": [
+              {
+                "scenario": "high_demand",
+                "demand": 0.8,
+                "within_limits": false,
+                "constraint": {
+                  "element": "house_5",
+                  "kind": "voltage_low",
+                  "value": 0.8801064872343045,
+                  "limit": 0.95,
+                  "unit": "pu",
+                  "margin": -0.06989351276569544,
+                  "normalized_margin": -0.07357211870073205
+                },
+                "violations": [
+                  {
+                    "element": "house_2",
+                    "kind": "voltage_low",
+                    "value": 0.9390655533288494,
+                    "limit": 0.95,
+                    "unit": "pu",
+                    "margin": -0.01093444667115051,
+                    "normalized_margin": -0.011509943864368958
+                  },
+                  {
+                    "element": "house_3",
+                    "kind": "voltage_low",
+                    "value": 0.9176474666638217,
+                    "limit": 0.95,
+                    "unit": "pu",
+                    "margin": -0.03235253333617827,
+                    "normalized_margin": -0.03405529824860871
+                  },
+                  {
+                    "element": "house_4",
+                    "kind": "voltage_low",
+                    "value": 0.8979812898769691,
+                    "limit": 0.95,
+                    "unit": "pu",
+                    "margin": -0.05201871012303083,
+                    "normalized_margin": -0.054756536971611404
+                  },
+                  {
+                    "element": "house_5",
+                    "kind": "voltage_low",
+                    "value": 0.8801064872343045,
+                    "limit": 0.95,
+                    "unit": "pu",
+                    "margin": -0.06989351276569544,
+                    "normalized_margin": -0.07357211870073205
+                  }
+                ]
+              },
+              {
+                "scenario": "high_demand",
+                "demand": 1.0,
+                "within_limits": false,
+                "constraint": {
+                  "element": "house_5",
+                  "kind": "voltage_low",
+                  "value": 0.8704724116435735,
+                  "limit": 0.95,
+                  "unit": "pu",
+                  "margin": -0.07952758835642648,
+                  "normalized_margin": -0.08371325090150156
+                },
+                "violations": [
+                  {
+                    "element": "house_2",
+                    "kind": "voltage_low",
+                    "value": 0.9328034515546576,
+                    "limit": 0.95,
+                    "unit": "pu",
+                    "margin": -0.017196548445342352,
+                    "normalized_margin": -0.018101629942465634
+                  },
+                  {
+                    "element": "house_3",
+                    "kind": "voltage_low",
+                    "value": 0.9098008665306557,
+                    "limit": 0.95,
+                    "unit": "pu",
+                    "margin": -0.04019913346934423,
+                    "normalized_margin": -0.04231487733615182
+                  },
+                  {
+                    "element": "house_4",
+                    "kind": "voltage_low",
+                    "value": 0.8890062345107844,
+                    "limit": 0.95,
+                    "unit": "pu",
+                    "margin": -0.060993765489215535,
+                    "normalized_margin": -0.06420396367285847
+                  },
+                  {
+                    "element": "house_5",
+                    "kind": "voltage_low",
+                    "value": 0.8704724116435735,
+                    "limit": 0.95,
+                    "unit": "pu",
+                    "margin": -0.07952758835642648,
+                    "normalized_margin": -0.08371325090150156
+                  }
+                ]
+              },
+              {
+                "scenario": "high_demand",
+                "demand": 1.2,
+                "within_limits": false,
+                "constraint": {
+                  "element": "house_5",
+                  "kind": "voltage_low",
+                  "value": 0.8606211009620266,
+                  "limit": 0.95,
+                  "unit": "pu",
+                  "margin": -0.08937889903797336,
+                  "normalized_margin": -0.09408305161891933
+                },
+                "violations": [
+                  {
+                    "element": "house_2",
+                    "kind": "voltage_low",
+                    "value": 0.9264118813663537,
+                    "limit": 0.95,
+                    "unit": "pu",
+                    "margin": -0.023588118633646293,
+                    "normalized_margin": -0.024829598561732943
+                  },
+                  {
+                    "element": "house_3",
+                    "kind": "voltage_low",
+                    "value": 0.9017864560518107,
+                    "limit": 0.95,
+                    "unit": "pu",
+                    "margin": -0.04821354394818922,
+                    "normalized_margin": -0.05075109889283076
+                  },
+                  {
+                    "element": "house_4",
+                    "kind": "voltage_low",
+                    "value": 0.8798335467764162,
+                    "limit": 0.95,
+                    "unit": "pu",
+                    "margin": -0.07016645322358372,
+                    "normalized_margin": -0.0738594244458776
+                  },
+                  {
+                    "element": "house_5",
+                    "kind": "voltage_low",
+                    "value": 0.8606211009620266,
+                    "limit": 0.95,
+                    "unit": "pu",
+                    "margin": -0.08937889903797336,
+                    "normalized_margin": -0.09408305161891933
+                  }
+                ]
+              },
+              {
+                "scenario": "high_generation",
+                "demand": 0.8,
+                "within_limits": false,
+                "constraint": {
+                  "element": "house_5",
+                  "kind": "voltage_low",
+                  "value": 0.9287820790609483,
+                  "limit": 0.95,
+                  "unit": "pu",
+                  "margin": -0.021217920939051615,
+                  "normalized_margin": -0.022334653620054334
+                },
+                "violations": [
+                  {
+                    "element": "house_4",
+                    "kind": "voltage_low",
+                    "value": 0.9432997893438116,
+                    "limit": 0.95,
+                    "unit": "pu",
+                    "margin": -0.00670021065618831,
+                    "normalized_margin": -0.007052853322303485
+                  },
+                  {
+                    "element": "house_5",
+                    "kind": "voltage_low",
+                    "value": 0.9287820790609483,
+                    "limit": 0.95,
+                    "unit": "pu",
+                    "margin": -0.021217920939051615,
+                    "normalized_margin": -0.022334653620054334
+                  }
+                ]
+              },
+              {
+                "scenario": "high_generation",
+                "demand": 1.0,
+                "within_limits": false,
+                "constraint": {
+                  "element": "house_5",
+                  "kind": "voltage_low",
+                  "value": 0.9270613408052762,
+                  "limit": 0.95,
+                  "unit": "pu",
+                  "margin": -0.02293865919472371,
+                  "normalized_margin": -0.02414595704707759
+                },
+                "violations": [
+                  {
+                    "element": "house_4",
+                    "kind": "voltage_low",
+                    "value": 0.9416926050108937,
+                    "limit": 0.95,
+                    "unit": "pu",
+                    "margin": -0.008307394989106265,
+                    "normalized_margin": -0.008744626304322385
+                  },
+                  {
+                    "element": "house_5",
+                    "kind": "voltage_low",
+                    "value": 0.9270613408052762,
+                    "limit": 0.95,
+                    "unit": "pu",
+                    "margin": -0.02293865919472371,
+                    "normalized_margin": -0.02414595704707759
+                  }
+                ]
+              },
+              {
+                "scenario": "high_generation",
+                "demand": 1.2,
+                "within_limits": false,
+                "constraint": {
+                  "element": "house_5",
+                  "kind": "voltage_low",
+                  "value": 0.9253346027537654,
+                  "limit": 0.95,
+                  "unit": "pu",
+                  "margin": -0.02466539724623451,
+                  "normalized_margin": -0.02596357604866791
+                },
+                "violations": [
+                  {
+                    "element": "house_4",
+                    "kind": "voltage_low",
+                    "value": 0.9400799389355655,
+                    "limit": 0.95,
+                    "unit": "pu",
+                    "margin": -0.009920061064434438,
+                    "normalized_margin": -0.010442169541509935
+                  },
+                  {
+                    "element": "house_5",
+                    "kind": "voltage_low",
+                    "value": 0.9253346027537654,
+                    "limit": 0.95,
+                    "unit": "pu",
+                    "margin": -0.02466539724623451,
+                    "normalized_margin": -0.02596357604866791
+                  }
+                ]
+              }
+            ],
+            "next_information": "No demand-driven decision reversal demonstrated by the selected samples; other uncertainties remain untested.",
+            "study_input": {
+              "network_id": "five_house_v1",
+              "existing": [],
+              "measures": [],
+              "request": {
+                "kind": "ev",
+                "bus_id": "house_5",
+                "p_kw": 44.0,
+                "q_kvar": 0.0
+              },
+              "limits": {
+                "min_voltage_pu": 0.95,
+                "max_voltage_pu": 1.05,
+                "max_line_loading_percent": 100.0,
+                "max_transformer_loading_percent": 100.0
+              },
+              "uncertainty": {
+                "load_scale_min": 0.8,
+                "load_scale_max": 1.2,
+                "samples": 3
+              }
+            },
+            "model_hash": "2aaea9cc1ef1a0b24158c5bee99cc9b39a693ff05ebb1096891a03cc27965008",
+            "solver": {
+              "algorithm": "nr",
+              "calculate_voltage_angles": true,
+              "init": "flat",
+              "max_iteration": 30,
+              "tolerance_mva": 1e-10,
+              "trafo_model": "t",
+              "trafo_loading": "current",
+              "numba": false
+            },
+            "engine_version": "0.3.0",
+            "pandapower_version": "3.2.1"
+          },
+          "power_kw": 44.0,
+          "requested_kwh_per_car": 12.0,
+          "delivered_kwh_per_car": 12.0,
+          "service_met": true,
+          "investment_eur": null
+        },
+        {
+          "option": "managed",
+          "grid": {
+            "hash": "f51166f21027cadf80556f5419ab16a97f0595f02298d8b3a65c3194bb53ae49",
+            "status": "mixed_across_samples",
+            "cases": [
+              {
+                "scenario": "high_demand",
+                "demand": 0.8,
+                "within_limits": true,
+                "constraint": {
+                  "element": "house_5",
+                  "kind": "voltage_low",
+                  "value": 0.9617512546633078,
+                  "limit": 0.95,
+                  "unit": "pu",
+                  "margin": 0.011751254663307842,
+                  "normalized_margin": 0.012369741750850361
+                },
+                "violations": []
+              },
+              {
+                "scenario": "high_demand",
+                "demand": 1.0,
+                "within_limits": true,
+                "constraint": {
+                  "element": "house_5",
+                  "kind": "voltage_low",
+                  "value": 0.9536574879607119,
+                  "limit": 0.95,
+                  "unit": "pu",
+                  "margin": 0.0036574879607119692,
+                  "normalized_margin": 0.003849987327065231
+                },
+                "violations": []
+              },
+              {
+                "scenario": "high_demand",
+                "demand": 1.2,
+                "within_limits": false,
+                "constraint": {
+                  "element": "house_5",
+                  "kind": "voltage_low",
+                  "value": 0.9454374006972457,
+                  "limit": 0.95,
+                  "unit": "pu",
+                  "margin": -0.004562599302754267,
+                  "normalized_margin": -0.004802736108162386
+                },
+                "violations": [
+                  {
+                    "element": "house_4",
+                    "kind": "voltage_low",
+                    "value": 0.9493440094389776,
+                    "limit": 0.95,
+                    "unit": "pu",
+                    "margin": -0.0006559905610223904,
+                    "normalized_margin": -0.0006905163800235689
+                  },
+                  {
+                    "element": "house_5",
+                    "kind": "voltage_low",
+                    "value": 0.9454374006972457,
+                    "limit": 0.95,
+                    "unit": "pu",
+                    "margin": -0.004562599302754267,
+                    "normalized_margin": -0.004802736108162386
+                  }
+                ]
+              },
+              {
+                "scenario": "high_generation",
+                "demand": 0.8,
+                "within_limits": true,
+                "constraint": {
+                  "element": "house_3",
+                  "kind": "voltage_high",
+                  "value": 1.0038905045559043,
+                  "limit": 1.05,
+                  "unit": "pu",
+                  "margin": 0.046109495444095705,
+                  "normalized_margin": 0.04391380518485305
+                },
+                "violations": []
+              },
+              {
+                "scenario": "high_generation",
+                "demand": 1.0,
+                "within_limits": true,
+                "constraint": {
+                  "element": "house_3",
+                  "kind": "voltage_high",
+                  "value": 1.0026399566901891,
+                  "limit": 1.05,
+                  "unit": "pu",
+                  "margin": 0.04736004330981092,
+                  "normalized_margin": 0.04510480315220087
+                },
+                "violations": []
+              },
+              {
+                "scenario": "high_generation",
+                "demand": 1.2,
+                "within_limits": true,
+                "constraint": {
+                  "element": "house_3",
+                  "kind": "voltage_high",
+                  "value": 1.001386241172571,
+                  "limit": 1.05,
+                  "unit": "pu",
+                  "margin": 0.04861375882742913,
+                  "normalized_margin": 0.04629881793088489
+                },
+                "violations": []
+              }
+            ],
+            "next_information": "Verify coincident household demand: the decision changes among sampled demand assumptions.",
+            "study_input": {
+              "network_id": "five_house_v1",
+              "existing": [],
+              "measures": [],
+              "request": {
+                "kind": "ev",
+                "bus_id": "house_5",
+                "p_kw": 4.0,
+                "q_kvar": 0.0
+              },
+              "limits": {
+                "min_voltage_pu": 0.95,
+                "max_voltage_pu": 1.05,
+                "max_line_loading_percent": 100.0,
+                "max_transformer_loading_percent": 100.0
+              },
+              "uncertainty": {
+                "load_scale_min": 0.8,
+                "load_scale_max": 1.2,
+                "samples": 3
+              }
+            },
+            "model_hash": "2aaea9cc1ef1a0b24158c5bee99cc9b39a693ff05ebb1096891a03cc27965008",
+            "solver": {
+              "algorithm": "nr",
+              "calculate_voltage_angles": true,
+              "init": "flat",
+              "max_iteration": 30,
+              "tolerance_mva": 1e-10,
+              "trafo_model": "t",
+              "trafo_loading": "current",
+              "numba": false
+            },
+            "engine_version": "0.3.0",
+            "pandapower_version": "3.2.1"
+          },
+          "power_kw": 4.0,
+          "requested_kwh_per_car": 12.0,
+          "delivered_kwh_per_car": 8.0,
+          "service_met": false,
+          "investment_eur": null
+        },
+        {
+          "option": "cable",
+          "grid": {
+            "hash": "4401fe7e170037c269744ea9b26b9fe6ce9982fbf447de3c5c1016bc29b3578f",
+            "status": "violation_all_samples",
+            "cases": [
+              {
+                "scenario": "high_demand",
+                "demand": 0.8,
+                "within_limits": false,
+                "constraint": {
+                  "element": "house_5",
+                  "kind": "voltage_low",
+                  "value": 0.93735449494536,
+                  "limit": 0.95,
+                  "unit": "pu",
+                  "margin": -0.012645505054639905,
+                  "normalized_margin": -0.013311057952252531
+                },
+                "violations": [
+                  {
+                    "element": "house_4",
+                    "kind": "voltage_low",
+                    "value": 0.9457456217816895,
+                    "limit": 0.95,
+                    "unit": "pu",
+                    "margin": -0.004254378218310428,
+                    "normalized_margin": -0.004478292861379398
+                  },
+                  {
+                    "element": "house_5",
+                    "kind": "voltage_low",
+                    "value": 0.93735449494536,
+                    "limit": 0.95,
+                    "unit": "pu",
+                    "margin": -0.012645505054639905,
+                    "normalized_margin": -0.013311057952252531
+                  }
+                ]
+              },
+              {
+                "scenario": "high_demand",
+                "demand": 1.0,
+                "within_limits": false,
+                "constraint": {
+                  "element": "house_5",
+                  "kind": "voltage_low",
+                  "value": 0.9322431933828961,
+                  "limit": 0.95,
+                  "unit": "pu",
+                  "margin": -0.017756806617103882,
+                  "normalized_margin": -0.018691375386425138
+                },
+                "violations": [
+                  {
+                    "element": "house_4",
+                    "kind": "voltage_low",
+                    "value": 0.9408956730989496,
+                    "limit": 0.95,
+                    "unit": "pu",
+                    "margin": -0.009104326901050341,
+                    "normalized_margin": -0.009583502001105623
+                  },
+                  {
+                    "element": "house_5",
+                    "kind": "voltage_low",
+                    "value": 0.9322431933828961,
+                    "limit": 0.95,
+                    "unit": "pu",
+                    "margin": -0.017756806617103882,
+                    "normalized_margin": -0.018691375386425138
+                  }
+                ]
+              },
+              {
+                "scenario": "high_demand",
+                "demand": 1.2,
+                "within_limits": false,
+                "constraint": {
+                  "element": "house_5",
+                  "kind": "voltage_low",
+                  "value": 0.9270756903976869,
+                  "limit": 0.95,
+                  "unit": "pu",
+                  "margin": -0.022924309602313064,
+                  "normalized_margin": -0.024130852212961122
+                },
+                "violations": [
+                  {
+                    "element": "house_3",
+                    "kind": "voltage_low",
+                    "value": 0.9461976979349973,
+                    "limit": 0.95,
+                    "unit": "pu",
+                    "margin": -0.0038023020650026496,
+                    "normalized_margin": -0.004002423226318579
+                  },
+                  {
+                    "element": "house_4",
+                    "kind": "voltage_low",
+                    "value": 0.9359929464122437,
+                    "limit": 0.95,
+                    "unit": "pu",
+                    "margin": -0.014007053587756224,
+                    "normalized_margin": -0.014744266934480237
+                  },
+                  {
+                    "element": "house_5",
+                    "kind": "voltage_low",
+                    "value": 0.9270756903976869,
+                    "limit": 0.95,
+                    "unit": "pu",
+                    "margin": -0.022924309602313064,
+                    "normalized_margin": -0.024130852212961122
+                  }
+                ]
+              },
+              {
+                "scenario": "high_generation",
+                "demand": 0.8,
+                "within_limits": true,
+                "constraint": {
+                  "element": "house_5",
+                  "kind": "voltage_low",
+                  "value": 0.9632254140080695,
+                  "limit": 0.95,
+                  "unit": "pu",
+                  "margin": 0.013225414008069536,
+                  "normalized_margin": 0.01392148842954688
+                },
+                "violations": []
+              },
+              {
+                "scenario": "high_generation",
+                "demand": 1.0,
+                "within_limits": true,
+                "constraint": {
+                  "element": "house_5",
+                  "kind": "voltage_low",
+                  "value": 0.962261409608817,
+                  "limit": 0.95,
+                  "unit": "pu",
+                  "margin": 0.012261409608817053,
+                  "normalized_margin": 0.01290674695664953
+                },
+                "violations": []
+              },
+              {
+                "scenario": "high_generation",
+                "demand": 1.2,
+                "within_limits": true,
+                "constraint": {
+                  "element": "house_5",
+                  "kind": "voltage_low",
+                  "value": 0.9612955353273613,
+                  "limit": 0.95,
+                  "unit": "pu",
+                  "margin": 0.011295535327361383,
+                  "normalized_margin": 0.011890037186696194
+                },
+                "violations": []
+              }
+            ],
+            "next_information": "No demand-driven decision reversal demonstrated by the selected samples; other uncertainties remain untested.",
+            "study_input": {
+              "network_id": "five_house_v1",
+              "existing": [],
+              "measures": [
+                {
+                  "kind": "parallel_cable",
+                  "steps": 0,
+                  "to_bus": "house_5"
+                }
+              ],
+              "request": {
+                "kind": "ev",
+                "bus_id": "house_5",
+                "p_kw": 44.0,
+                "q_kvar": 0.0
+              },
+              "limits": {
+                "min_voltage_pu": 0.95,
+                "max_voltage_pu": 1.05,
+                "max_line_loading_percent": 100.0,
+                "max_transformer_loading_percent": 100.0
+              },
+              "uncertainty": {
+                "load_scale_min": 0.8,
+                "load_scale_max": 1.2,
+                "samples": 3
+              }
+            },
+            "model_hash": "2aaea9cc1ef1a0b24158c5bee99cc9b39a693ff05ebb1096891a03cc27965008",
+            "solver": {
+              "algorithm": "nr",
+              "calculate_voltage_angles": true,
+              "init": "flat",
+              "max_iteration": 30,
+              "tolerance_mva": 1e-10,
+              "trafo_model": "t",
+              "trafo_loading": "current",
+              "numba": false
+            },
+            "engine_version": "0.3.0",
+            "pandapower_version": "3.2.1"
+          },
+          "power_kw": 44.0,
+          "requested_kwh_per_car": 12.0,
+          "delivered_kwh_per_car": 12.0,
+          "service_met": true,
+          "investment_eur": 12000.0
+        }
+      ]
+    }
+  ],
+  "assumptions": [
+    "All vehicles connect at one bus, share power equally and use the same arrival/departure window.",
+    "Energy is a connector-side estimate at constant power. Charging losses and background demand over time are excluded.",
+    "The AC solver checks sampled demand and solar cases at the option's maximum charging power.",
+    "Managed charging here is a voluntary site power cap. Management hardware and operating costs are excluded.",
+    "The cable option models a parallel path to the selected connection point. Its cost is user supplied."
+  ]
+}

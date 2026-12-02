@@ -1,0 +1,1 @@
+Built gridform_connect-0.2.0-py3-none-any.whl; verified index.html, styles.css and app.js included.

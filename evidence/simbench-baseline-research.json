@@ -1,0 +1,416 @@
+[
+  {
+    "network_id": "simbench_rural3_v1",
+    "assumption": "stress",
+    "study_hash": "f8af578fb5a367806fd363a692d281e3058ab7046d27a480cc67a86ddb9574bc",
+    "scenarios": [
+      {
+        "id": "high_demand",
+        "simbench_case": "hL",
+        "label": "High load",
+        "load_scale": 1.0,
+        "pv_scale": 0.0,
+        "source_vm_pu": 0.965,
+        "description": "SimBench case hL: every customer at its individual peak, no PV, 20 kV source at 0.965 p.u."
+      },
+      {
+        "id": "high_generation",
+        "simbench_case": "lPV",
+        "label": "Low load, high PV",
+        "load_scale": 0.1,
+        "q_load_scale": 0.122543,
+        "pv_scale": 0.95,
+        "source_vm_pu": 1.055,
+        "description": "SimBench case lPV: 10% load, PV at 95% of rating, 20 kV source at 1.055 p.u."
+      },
+      {
+        "id": "n1_high_demand",
+        "simbench_case": "n1",
+        "label": "High load (n-1)",
+        "load_scale": 1.0,
+        "pv_scale": 0.0,
+        "source_vm_pu": 0.965,
+        "description": "SimBench case n1: the high-load case SimBench provides for n-1 studies (same factors as hL). This radial grid has one transformer and no alternative supply, so no outage is simulated."
+      },
+      {
+        "id": "high_wind",
+        "simbench_case": "hW",
+        "label": "High load, high wind",
+        "load_scale": 1.0,
+        "pv_scale": 0.8,
+        "source_vm_pu": 0.965,
+        "description": "SimBench case hW: every customer at its individual peak, PV at 80% of rating, 20 kV source at 0.965 p.u. Wind at 100 % applies only to wind generators; this low-voltage grid has none."
+      },
+      {
+        "id": "high_demand_high_pv",
+        "simbench_case": "hPV",
+        "label": "High load, high PV",
+        "load_scale": 1.0,
+        "pv_scale": 0.95,
+        "source_vm_pu": 0.965,
+        "description": "SimBench case hPV: every customer at its individual peak, PV at 95% of rating, 20 kV source at 0.965 p.u. Wind at 85 % applies only to wind generators; this low-voltage grid has none."
+      },
+      {
+        "id": "low_demand_high_wind",
+        "simbench_case": "lW",
+        "label": "Low load, high wind",
+        "load_scale": 0.1,
+        "q_load_scale": 0.122543,
+        "pv_scale": 0.8,
+        "source_vm_pu": 1.055,
+        "description": "SimBench case lW: 10% load, PV at 80% of rating, 20 kV source at 1.055 p.u. Wind at 100 % applies only to wind generators; this low-voltage grid has none."
+      }
+    ],
+    "status": "ok",
+    "all_sampled_cases_hold": false,
+    "minimum_voltage_pu": 0.8985947930097953,
+    "maximum_voltage_pu": 1.0718333727667442,
+    "maximum_cable_loading_percent": 47.522785180837346,
+    "maximum_transformer_loading_percent": 97.25605080821757
+  },
+  {
+    "network_id": "simbench_urban6_v1",
+    "assumption": "stress",
+    "study_hash": "ef8a4516e5d71bd7bc7d076463c081112669494109e650f3503393abaa074902",
+    "scenarios": [
+      {
+        "id": "high_demand",
+        "simbench_case": "hL",
+        "label": "High load",
+        "load_scale": 1.0,
+        "pv_scale": 0.0,
+        "source_vm_pu": 0.965,
+        "description": "SimBench case hL: every customer at its individual peak, no PV, 20 kV source at 0.965 p.u."
+      },
+      {
+        "id": "high_generation",
+        "simbench_case": "lPV",
+        "label": "Low load, high PV",
+        "load_scale": 0.1,
+        "q_load_scale": 0.122543,
+        "pv_scale": 0.95,
+        "source_vm_pu": 1.055,
+        "description": "SimBench case lPV: 10% load, PV at 95% of rating, 20 kV source at 1.055 p.u."
+      },
+      {
+        "id": "n1_high_demand",
+        "simbench_case": "n1",
+        "label": "High load (n-1)",
+        "load_scale": 1.0,
+        "pv_scale": 0.0,
+        "source_vm_pu": 0.965,
+        "description": "SimBench case n1: the high-load case SimBench provides for n-1 studies (same factors as hL). This radial grid has one transformer and no alternative supply, so no outage is simulated."
+      },
+      {
+        "id": "high_wind",
+        "simbench_case": "hW",
+        "label": "High load, high wind",
+        "load_scale": 1.0,
+        "pv_scale": 0.8,
+        "source_vm_pu": 0.965,
+        "description": "SimBench case hW: every customer at its individual peak, PV at 80% of rating, 20 kV source at 0.965 p.u. Wind at 100 % applies only to wind generators; this low-voltage grid has none."
+      },
+      {
+        "id": "high_demand_high_pv",
+        "simbench_case": "hPV",
+        "label": "High load, high PV",
+        "load_scale": 1.0,
+        "pv_scale": 0.95,
+        "source_vm_pu": 0.965,
+        "description": "SimBench case hPV: every customer at its individual peak, PV at 95% of rating, 20 kV source at 0.965 p.u. Wind at 85 % applies only to wind generators; this low-voltage grid has none."
+      },
+      {
+        "id": "low_demand_high_wind",
+        "simbench_case": "lW",
+        "label": "Low load, high wind",
+        "load_scale": 0.1,
+        "q_load_scale": 0.122543,
+        "pv_scale": 0.8,
+        "source_vm_pu": 1.055,
+        "description": "SimBench case lW: 10% load, PV at 80% of rating, 20 kV source at 1.055 p.u. Wind at 100 % applies only to wind generators; this low-voltage grid has none."
+      }
+    ],
+    "status": "ok",
+    "all_sampled_cases_hold": true,
+    "minimum_voltage_pu": 0.914411651217127,
+    "maximum_voltage_pu": 1.055,
+    "maximum_cable_loading_percent": 66.70517194084947,
+    "maximum_transformer_loading_percent": 81.37474522826984
+  },
+  {
+    "network_id": "simbench_rural3_2024_v1",
+    "assumption": "stress",
+    "study_hash": "8da337dd63f6e7297542a15f69c87a2ad9e7b5e664596cdc8e8424e0e9ba51f0",
+    "scenarios": [
+      {
+        "id": "high_demand",
+        "simbench_case": "hL",
+        "label": "High load",
+        "load_scale": 1.0,
+        "pv_scale": 0.0,
+        "source_vm_pu": 0.965,
+        "description": "SimBench case hL: every customer at its individual peak, no PV, 20 kV source at 0.965 p.u."
+      },
+      {
+        "id": "high_generation",
+        "simbench_case": "lPV",
+        "label": "Low load, high PV",
+        "load_scale": 0.1,
+        "q_load_scale": 0.122543,
+        "pv_scale": 0.95,
+        "source_vm_pu": 1.055,
+        "description": "SimBench case lPV: 10% load, PV at 95% of rating, 20 kV source at 1.055 p.u."
+      },
+      {
+        "id": "n1_high_demand",
+        "simbench_case": "n1",
+        "label": "High load (n-1)",
+        "load_scale": 1.0,
+        "pv_scale": 0.0,
+        "source_vm_pu": 0.965,
+        "description": "SimBench case n1: the high-load case SimBench provides for n-1 studies (same factors as hL). This radial grid has one transformer and no alternative supply, so no outage is simulated."
+      },
+      {
+        "id": "high_wind",
+        "simbench_case": "hW",
+        "label": "High load, high wind",
+        "load_scale": 1.0,
+        "pv_scale": 0.8,
+        "source_vm_pu": 0.965,
+        "description": "SimBench case hW: every customer at its individual peak, PV at 80% of rating, 20 kV source at 0.965 p.u. Wind at 100 % applies only to wind generators; this low-voltage grid has none."
+      },
+      {
+        "id": "high_demand_high_pv",
+        "simbench_case": "hPV",
+        "label": "High load, high PV",
+        "load_scale": 1.0,
+        "pv_scale": 0.95,
+        "source_vm_pu": 0.965,
+        "description": "SimBench case hPV: every customer at its individual peak, PV at 95% of rating, 20 kV source at 0.965 p.u. Wind at 85 % applies only to wind generators; this low-voltage grid has none."
+      },
+      {
+        "id": "low_demand_high_wind",
+        "simbench_case": "lW",
+        "label": "Low load, high wind",
+        "load_scale": 0.1,
+        "q_load_scale": 0.122543,
+        "pv_scale": 0.8,
+        "source_vm_pu": 1.055,
+        "description": "SimBench case lW: 10% load, PV at 80% of rating, 20 kV source at 1.055 p.u. Wind at 100 % applies only to wind generators; this low-voltage grid has none."
+      }
+    ],
+    "status": "ok",
+    "all_sampled_cases_hold": false,
+    "minimum_voltage_pu": 0.8927261415403744,
+    "maximum_voltage_pu": 1.1005682805622914,
+    "maximum_cable_loading_percent": 84.59797626495426,
+    "maximum_transformer_loading_percent": 145.05509824691302
+  },
+  {
+    "network_id": "simbench_rural3_2034_v1",
+    "assumption": "stress",
+    "study_hash": "3edd3196a9b4d8701171a211c10d3ea18b0c50ec010619ae30aa55cf7041891f",
+    "scenarios": [
+      {
+        "id": "high_demand",
+        "simbench_case": "hL",
+        "label": "High load",
+        "load_scale": 1.0,
+        "pv_scale": 0.0,
+        "source_vm_pu": 0.965,
+        "description": "SimBench case hL: every customer at its individual peak, no PV, 20 kV source at 0.965 p.u."
+      },
+      {
+        "id": "high_generation",
+        "simbench_case": "lPV",
+        "label": "Low load, high PV",
+        "load_scale": 0.1,
+        "q_load_scale": 0.122543,
+        "pv_scale": 0.95,
+        "source_vm_pu": 1.055,
+        "description": "SimBench case lPV: 10% load, PV at 95% of rating, 20 kV source at 1.055 p.u."
+      },
+      {
+        "id": "n1_high_demand",
+        "simbench_case": "n1",
+        "label": "High load (n-1)",
+        "load_scale": 1.0,
+        "pv_scale": 0.0,
+        "source_vm_pu": 0.965,
+        "description": "SimBench case n1: the high-load case SimBench provides for n-1 studies (same factors as hL). This radial grid has one transformer and no alternative supply, so no outage is simulated."
+      },
+      {
+        "id": "high_wind",
+        "simbench_case": "hW",
+        "label": "High load, high wind",
+        "load_scale": 1.0,
+        "pv_scale": 0.8,
+        "source_vm_pu": 0.965,
+        "description": "SimBench case hW: every customer at its individual peak, PV at 80% of rating, 20 kV source at 0.965 p.u. Wind at 100 % applies only to wind generators; this low-voltage grid has none."
+      },
+      {
+        "id": "high_demand_high_pv",
+        "simbench_case": "hPV",
+        "label": "High load, high PV",
+        "load_scale": 1.0,
+        "pv_scale": 0.95,
+        "source_vm_pu": 0.965,
+        "description": "SimBench case hPV: every customer at its individual peak, PV at 95% of rating, 20 kV source at 0.965 p.u. Wind at 85 % applies only to wind generators; this low-voltage grid has none."
+      },
+      {
+        "id": "low_demand_high_wind",
+        "simbench_case": "lW",
+        "label": "Low load, high wind",
+        "load_scale": 0.1,
+        "q_load_scale": 0.122543,
+        "pv_scale": 0.8,
+        "source_vm_pu": 1.055,
+        "description": "SimBench case lW: 10% load, PV at 80% of rating, 20 kV source at 1.055 p.u. Wind at 100 % applies only to wind generators; this low-voltage grid has none."
+      }
+    ],
+    "status": "ok",
+    "all_sampled_cases_hold": false,
+    "minimum_voltage_pu": 0.8838828288618295,
+    "maximum_voltage_pu": 1.1015157165078369,
+    "maximum_cable_loading_percent": 103.31739302230302,
+    "maximum_transformer_loading_percent": 168.54226190442245
+  },
+  {
+    "network_id": "simbench_urban6_2024_v1",
+    "assumption": "stress",
+    "study_hash": "78525da0558de728fede2e8aa96d3a1cb776973f2eebeb5d74dbd950ea4c7777",
+    "scenarios": [
+      {
+        "id": "high_demand",
+        "simbench_case": "hL",
+        "label": "High load",
+        "load_scale": 1.0,
+        "pv_scale": 0.0,
+        "source_vm_pu": 0.965,
+        "description": "SimBench case hL: every customer at its individual peak, no PV, 20 kV source at 0.965 p.u."
+      },
+      {
+        "id": "high_generation",
+        "simbench_case": "lPV",
+        "label": "Low load, high PV",
+        "load_scale": 0.1,
+        "q_load_scale": 0.122543,
+        "pv_scale": 0.95,
+        "source_vm_pu": 1.055,
+        "description": "SimBench case lPV: 10% load, PV at 95% of rating, 20 kV source at 1.055 p.u."
+      },
+      {
+        "id": "n1_high_demand",
+        "simbench_case": "n1",
+        "label": "High load (n-1)",
+        "load_scale": 1.0,
+        "pv_scale": 0.0,
+        "source_vm_pu": 0.965,
+        "description": "SimBench case n1: the high-load case SimBench provides for n-1 studies (same factors as hL). This radial grid has one transformer and no alternative supply, so no outage is simulated."
+      },
+      {
+        "id": "high_wind",
+        "simbench_case": "hW",
+        "label": "High load, high wind",
+        "load_scale": 1.0,
+        "pv_scale": 0.8,
+        "source_vm_pu": 0.965,
+        "description": "SimBench case hW: every customer at its individual peak, PV at 80% of rating, 20 kV source at 0.965 p.u. Wind at 100 % applies only to wind generators; this low-voltage grid has none."
+      },
+      {
+        "id": "high_demand_high_pv",
+        "simbench_case": "hPV",
+        "label": "High load, high PV",
+        "load_scale": 1.0,
+        "pv_scale": 0.95,
+        "source_vm_pu": 0.965,
+        "description": "SimBench case hPV: every customer at its individual peak, PV at 95% of rating, 20 kV source at 0.965 p.u. Wind at 85 % applies only to wind generators; this low-voltage grid has none."
+      },
+      {
+        "id": "low_demand_high_wind",
+        "simbench_case": "lW",
+        "label": "Low load, high wind",
+        "load_scale": 0.1,
+        "q_load_scale": 0.122543,
+        "pv_scale": 0.8,
+        "source_vm_pu": 1.055,
+        "description": "SimBench case lW: 10% load, PV at 80% of rating, 20 kV source at 1.055 p.u. Wind at 100 % applies only to wind generators; this low-voltage grid has none."
+      }
+    ],
+    "status": "ok",
+    "all_sampled_cases_hold": true,
+    "minimum_voltage_pu": 0.9140838030564405,
+    "maximum_voltage_pu": 1.0665334473411132,
+    "maximum_cable_loading_percent": 66.77249352449427,
+    "maximum_transformer_loading_percent": 81.99647368853293
+  },
+  {
+    "network_id": "simbench_urban6_2034_v1",
+    "assumption": "stress",
+    "study_hash": "19cca33028450d42e34fbdbbc75518fb369a4dc4c2124745151dbb14bdadcc91",
+    "scenarios": [
+      {
+        "id": "high_demand",
+        "simbench_case": "hL",
+        "label": "High load",
+        "load_scale": 1.0,
+        "pv_scale": 0.0,
+        "source_vm_pu": 0.965,
+        "description": "SimBench case hL: every customer at its individual peak, no PV, 20 kV source at 0.965 p.u."
+      },
+      {
+        "id": "high_generation",
+        "simbench_case": "lPV",
+        "label": "Low load, high PV",
+        "load_scale": 0.1,
+        "q_load_scale": 0.122543,
+        "pv_scale": 0.95,
+        "source_vm_pu": 1.055,
+        "description": "SimBench case lPV: 10% load, PV at 95% of rating, 20 kV source at 1.055 p.u."
+      },
+      {
+        "id": "n1_high_demand",
+        "simbench_case": "n1",
+        "label": "High load (n-1)",
+        "load_scale": 1.0,
+        "pv_scale": 0.0,
+        "source_vm_pu": 0.965,
+        "description": "SimBench case n1: the high-load case SimBench provides for n-1 studies (same factors as hL). This radial grid has one transformer and no alternative supply, so no outage is simulated."
+      },
+      {
+        "id": "high_wind",
+        "simbench_case": "hW",
+        "label": "High load, high wind",
+        "load_scale": 1.0,
+        "pv_scale": 0.8,
+        "source_vm_pu": 0.965,
+        "description": "SimBench case hW: every customer at its individual peak, PV at 80% of rating, 20 kV source at 0.965 p.u. Wind at 100 % applies only to wind generators; this low-voltage grid has none."
+      },
+      {
+        "id": "high_demand_high_pv",
+        "simbench_case": "hPV",
+        "label": "High load, high PV",
+        "load_scale": 1.0,
+        "pv_scale": 0.95,
+        "source_vm_pu": 0.965,
+        "description": "SimBench case hPV: every customer at its individual peak, PV at 95% of rating, 20 kV source at 0.965 p.u. Wind at 85 % applies only to wind generators; this low-voltage grid has none."
+      },
+      {
+        "id": "low_demand_high_wind",
+        "simbench_case": "lW",
+        "label": "Low load, high wind",
+        "load_scale": 0.1,
+        "q_load_scale": 0.122543,
+        "pv_scale": 0.8,
+        "source_vm_pu": 1.055,
+        "description": "SimBench case lW: 10% load, PV at 80% of rating, 20 kV source at 1.055 p.u. Wind at 100 % applies only to wind generators; this low-voltage grid has none."
+      }
+    ],
+    "status": "ok",
+    "all_sampled_cases_hold": false,
+    "minimum_voltage_pu": 0.918437673030654,
+    "maximum_voltage_pu": 1.0943209458964493,
+    "maximum_cable_loading_percent": 91.36663489320884,
+    "maximum_transformer_loading_percent": 116.26878784045833
+  }
+]

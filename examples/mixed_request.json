@@ -1,0 +1,20 @@
+{
+  "network_id": "five_house_v1",
+  "request": {
+    "kind": "ev",
+    "bus_id": "house_5",
+    "p_kw": 7.0,
+    "q_kvar": 0.0
+  },
+  "limits": {
+    "min_voltage_pu": 0.95,
+    "max_voltage_pu": 1.05,
+    "max_line_loading_percent": 100.0,
+    "max_transformer_loading_percent": 100.0
+  },
+  "uncertainty": {
+    "load_scale_min": 0.8,
+    "load_scale_max": 1.2,
+    "samples": 3
+  }
+}

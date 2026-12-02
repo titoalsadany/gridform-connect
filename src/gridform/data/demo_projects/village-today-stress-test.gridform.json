@@ -1,0 +1,1135 @@
+{
+ "format": "gridform-project",
+ "version": 1,
+ "app_version": "0.7.1",
+ "project": {
+  "name": "Village today · stress test",
+  "network_id": "simbench_rural3_v1",
+  "assumption": "stress"
+ },
+ "versions": [
+  {
+   "n": 0,
+   "note": "Project created",
+   "created_at": "2026-12-01T14:26:58+00:00",
+   "state": {
+    "network_id": "simbench_rural3_v1",
+    "assumption": "stress",
+    "repairs": [],
+    "requests": [],
+    "decisions": {},
+    "steps": [
+     {
+      "n": 0,
+      "kind": "original",
+      "title": "Original grid",
+      "note": ""
+     }
+    ],
+    "finalized": false
+   }
+  },
+  {
+   "n": 1,
+   "note": "Grid repair: Move the transformer tap one step (raises every voltage about 2.5 %)",
+   "created_at": "2026-12-01T14:27:58+00:00",
+   "state": {
+    "network_id": "simbench_rural3_v1",
+    "assumption": "stress",
+    "repairs": [
+     {
+      "measure": {
+       "kind": "tap_step",
+       "steps": -1,
+       "to_bus": null
+      },
+      "reason": "grid",
+      "cost_eur": 300.0,
+      "for_request": null
+     }
+    ],
+    "requests": [],
+    "decisions": {},
+    "steps": [
+     {
+      "n": 0,
+      "kind": "original",
+      "title": "Original grid",
+      "note": ""
+     },
+     {
+      "n": 1,
+      "kind": "repair",
+      "title": "Move the transformer tap one step (raises every voltage about 2.5 %)",
+      "note": ""
+     }
+    ],
+    "finalized": false
+   }
+  },
+  {
+   "n": 2,
+   "note": "14 requests added: Demo requests (sample_requests_village.csv)",
+   "created_at": "2026-12-01T14:28:58+00:00",
+   "state": {
+    "network_id": "simbench_rural3_v1",
+    "assumption": "stress",
+    "repairs": [
+     {
+      "measure": {
+       "kind": "tap_step",
+       "steps": -1,
+       "to_bus": null
+      },
+      "reason": "grid",
+      "cost_eur": 300.0,
+      "for_request": null
+     }
+    ],
+    "requests": [
+     {
+      "kind": "ev",
+      "bus_id": "home_24",
+      "p_kw": 22.0,
+      "q_kvar": 0.0,
+      "id": "NA-2611"
+     },
+     {
+      "kind": "ev",
+      "bus_id": "home_20",
+      "p_kw": 11.0,
+      "q_kvar": 0.0,
+      "id": "NA-2612"
+     },
+     {
+      "kind": "pv",
+      "bus_id": "home_24",
+      "p_kw": 25.0,
+      "q_kvar": 0.0,
+      "id": "NA-2613"
+     },
+     {
+      "kind": "ev",
+      "bus_id": "home_12",
+      "p_kw": 11.0,
+      "q_kvar": 0.0,
+      "id": "NA-2614"
+     },
+     {
+      "kind": "ev",
+      "bus_id": "home_17",
+      "p_kw": 11.0,
+      "q_kvar": 0.0,
+      "id": "NA-2615"
+     },
+     {
+      "kind": "ev",
+      "bus_id": "home_44",
+      "p_kw": 22.0,
+      "q_kvar": 0.0,
+      "id": "NA-2616"
+     },
+     {
+      "kind": "ev",
+      "bus_id": "home_40",
+      "p_kw": 11.0,
+      "q_kvar": 0.0,
+      "id": "NA-2617"
+     },
+     {
+      "kind": "pv",
+      "bus_id": "home_63",
+      "p_kw": 40.0,
+      "q_kvar": 0.0,
+      "id": "NA-2618"
+     },
+     {
+      "kind": "ev",
+      "bus_id": "home_88",
+      "p_kw": 22.0,
+      "q_kvar": 0.0,
+      "id": "NA-2619"
+     },
+     {
+      "kind": "ev",
+      "bus_id": "home_105",
+      "p_kw": 11.0,
+      "q_kvar": 0.0,
+      "id": "NA-2620"
+     },
+     {
+      "kind": "pv",
+      "bus_id": "home_118",
+      "p_kw": 30.0,
+      "q_kvar": 0.0,
+      "id": "NA-2621"
+     },
+     {
+      "kind": "ev",
+      "bus_id": "home_118",
+      "p_kw": 22.0,
+      "q_kvar": 0.0,
+      "id": "NA-2622"
+     },
+     {
+      "kind": "ev",
+      "bus_id": "home_7",
+      "p_kw": 11.0,
+      "q_kvar": 0.0,
+      "id": "NA-2623"
+     },
+     {
+      "kind": "ev",
+      "bus_id": "home_23",
+      "p_kw": 4.2,
+      "q_kvar": 0.0,
+      "id": "NA-2624"
+     }
+    ],
+    "decisions": {},
+    "steps": [
+     {
+      "n": 0,
+      "kind": "original",
+      "title": "Original grid",
+      "note": ""
+     },
+     {
+      "n": 1,
+      "kind": "repair",
+      "title": "Move the transformer tap one step (raises every voltage about 2.5 %)",
+      "note": ""
+     },
+     {
+      "n": 2,
+      "kind": "requests",
+      "title": "14 requests added",
+      "note": "Demo requests (sample_requests_village.csv)"
+     }
+    ],
+    "finalized": false
+   }
+  },
+  {
+   "n": 3,
+   "note": "Decision: Replace the transformer with a 630 kVA unit for NA-2619",
+   "created_at": "2026-12-01T14:29:58+00:00",
+   "state": {
+    "network_id": "simbench_rural3_v1",
+    "assumption": "stress",
+    "repairs": [
+     {
+      "measure": {
+       "kind": "tap_step",
+       "steps": -1,
+       "to_bus": null
+      },
+      "reason": "grid",
+      "cost_eur": 300.0,
+      "for_request": null
+     },
+     {
+      "measure": {
+       "kind": "transformer_size",
+       "steps": 0,
+       "to_bus": null,
+       "sn_kva": 630
+      },
+      "reason": "requests",
+      "cost_eur": 18000.0,
+      "for_request": "NA-2619"
+     }
+    ],
+    "requests": [
+     {
+      "kind": "ev",
+      "bus_id": "home_24",
+      "p_kw": 22.0,
+      "q_kvar": 0.0,
+      "id": "NA-2611"
+     },
+     {
+      "kind": "ev",
+      "bus_id": "home_20",
+      "p_kw": 11.0,
+      "q_kvar": 0.0,
+      "id": "NA-2612"
+     },
+     {
+      "kind": "pv",
+      "bus_id": "home_24",
+      "p_kw": 25.0,
+      "q_kvar": 0.0,
+      "id": "NA-2613"
+     },
+     {
+      "kind": "ev",
+      "bus_id": "home_12",
+      "p_kw": 11.0,
+      "q_kvar": 0.0,
+      "id": "NA-2614"
+     },
+     {
+      "kind": "ev",
+      "bus_id": "home_17",
+      "p_kw": 11.0,
+      "q_kvar": 0.0,
+      "id": "NA-2615"
+     },
+     {
+      "kind": "ev",
+      "bus_id": "home_44",
+      "p_kw": 22.0,
+      "q_kvar": 0.0,
+      "id": "NA-2616"
+     },
+     {
+      "kind": "ev",
+      "bus_id": "home_40",
+      "p_kw": 11.0,
+      "q_kvar": 0.0,
+      "id": "NA-2617"
+     },
+     {
+      "kind": "pv",
+      "bus_id": "home_63",
+      "p_kw": 40.0,
+      "q_kvar": 0.0,
+      "id": "NA-2618"
+     },
+     {
+      "kind": "ev",
+      "bus_id": "home_88",
+      "p_kw": 22.0,
+      "q_kvar": 0.0,
+      "id": "NA-2619"
+     },
+     {
+      "kind": "ev",
+      "bus_id": "home_105",
+      "p_kw": 11.0,
+      "q_kvar": 0.0,
+      "id": "NA-2620"
+     },
+     {
+      "kind": "pv",
+      "bus_id": "home_118",
+      "p_kw": 30.0,
+      "q_kvar": 0.0,
+      "id": "NA-2621"
+     },
+     {
+      "kind": "ev",
+      "bus_id": "home_118",
+      "p_kw": 22.0,
+      "q_kvar": 0.0,
+      "id": "NA-2622"
+     },
+     {
+      "kind": "ev",
+      "bus_id": "home_7",
+      "p_kw": 11.0,
+      "q_kvar": 0.0,
+      "id": "NA-2623"
+     },
+     {
+      "kind": "ev",
+      "bus_id": "home_23",
+      "p_kw": 4.2,
+      "q_kvar": 0.0,
+      "id": "NA-2624"
+     }
+    ],
+    "decisions": {
+     "NA-2619": {
+      "key": "as_is",
+      "kw": null
+     }
+    },
+    "steps": [
+     {
+      "n": 0,
+      "kind": "original",
+      "title": "Original grid",
+      "note": ""
+     },
+     {
+      "n": 1,
+      "kind": "repair",
+      "title": "Move the transformer tap one step (raises every voltage about 2.5 %)",
+      "note": ""
+     },
+     {
+      "n": 2,
+      "kind": "requests",
+      "title": "14 requests added",
+      "note": "Demo requests (sample_requests_village.csv)"
+     },
+     {
+      "n": 3,
+      "kind": "repair",
+      "title": "Replace the transformer with a 630 kVA unit for NA-2619",
+      "note": ""
+     }
+    ],
+    "finalized": false
+   }
+  },
+  {
+   "n": 4,
+   "note": "Decision: NA-2611: §14a dimming to 4.2 kW",
+   "created_at": "2026-12-01T14:30:58+00:00",
+   "state": {
+    "network_id": "simbench_rural3_v1",
+    "assumption": "stress",
+    "repairs": [
+     {
+      "measure": {
+       "kind": "tap_step",
+       "steps": -1,
+       "to_bus": null
+      },
+      "reason": "grid",
+      "cost_eur": 300.0,
+      "for_request": null
+     },
+     {
+      "measure": {
+       "kind": "transformer_size",
+       "steps": 0,
+       "to_bus": null,
+       "sn_kva": 630
+      },
+      "reason": "requests",
+      "cost_eur": 18000.0,
+      "for_request": "NA-2619"
+     }
+    ],
+    "requests": [
+     {
+      "kind": "ev",
+      "bus_id": "home_24",
+      "p_kw": 22.0,
+      "q_kvar": 0.0,
+      "id": "NA-2611"
+     },
+     {
+      "kind": "ev",
+      "bus_id": "home_20",
+      "p_kw": 11.0,
+      "q_kvar": 0.0,
+      "id": "NA-2612"
+     },
+     {
+      "kind": "pv",
+      "bus_id": "home_24",
+      "p_kw": 25.0,
+      "q_kvar": 0.0,
+      "id": "NA-2613"
+     },
+     {
+      "kind": "ev",
+      "bus_id": "home_12",
+      "p_kw": 11.0,
+      "q_kvar": 0.0,
+      "id": "NA-2614"
+     },
+     {
+      "kind": "ev",
+      "bus_id": "home_17",
+      "p_kw": 11.0,
+      "q_kvar": 0.0,
+      "id": "NA-2615"
+     },
+     {
+      "kind": "ev",
+      "bus_id": "home_44",
+      "p_kw": 22.0,
+      "q_kvar": 0.0,
+      "id": "NA-2616"
+     },
+     {
+      "kind": "ev",
+      "bus_id": "home_40",
+      "p_kw": 11.0,
+      "q_kvar": 0.0,
+      "id": "NA-2617"
+     },
+     {
+      "kind": "pv",
+      "bus_id": "home_63",
+      "p_kw": 40.0,
+      "q_kvar": 0.0,
+      "id": "NA-2618"
+     },
+     {
+      "kind": "ev",
+      "bus_id": "home_88",
+      "p_kw": 22.0,
+      "q_kvar": 0.0,
+      "id": "NA-2619"
+     },
+     {
+      "kind": "ev",
+      "bus_id": "home_105",
+      "p_kw": 11.0,
+      "q_kvar": 0.0,
+      "id": "NA-2620"
+     },
+     {
+      "kind": "pv",
+      "bus_id": "home_118",
+      "p_kw": 30.0,
+      "q_kvar": 0.0,
+      "id": "NA-2621"
+     },
+     {
+      "kind": "ev",
+      "bus_id": "home_118",
+      "p_kw": 22.0,
+      "q_kvar": 0.0,
+      "id": "NA-2622"
+     },
+     {
+      "kind": "ev",
+      "bus_id": "home_7",
+      "p_kw": 11.0,
+      "q_kvar": 0.0,
+      "id": "NA-2623"
+     },
+     {
+      "kind": "ev",
+      "bus_id": "home_23",
+      "p_kw": 4.2,
+      "q_kvar": 0.0,
+      "id": "NA-2624"
+     }
+    ],
+    "decisions": {
+     "NA-2619": {
+      "key": "as_is",
+      "kw": null
+     },
+     "NA-2611": {
+      "key": "dim_14a",
+      "kw": 4.2
+     }
+    },
+    "steps": [
+     {
+      "n": 0,
+      "kind": "original",
+      "title": "Original grid",
+      "note": ""
+     },
+     {
+      "n": 1,
+      "kind": "repair",
+      "title": "Move the transformer tap one step (raises every voltage about 2.5 %)",
+      "note": ""
+     },
+     {
+      "n": 2,
+      "kind": "requests",
+      "title": "14 requests added",
+      "note": "Demo requests (sample_requests_village.csv)"
+     },
+     {
+      "n": 3,
+      "kind": "repair",
+      "title": "Replace the transformer with a 630 kVA unit for NA-2619",
+      "note": ""
+     },
+     {
+      "n": 4,
+      "kind": "decision",
+      "title": "NA-2611: §14a dimming to 4.2 kW",
+      "note": ""
+     }
+    ],
+    "finalized": false
+   }
+  },
+  {
+   "n": 5,
+   "note": "Decision: NA-2613: limit to 15 kW",
+   "created_at": "2026-12-01T14:31:58+00:00",
+   "state": {
+    "network_id": "simbench_rural3_v1",
+    "assumption": "stress",
+    "repairs": [
+     {
+      "measure": {
+       "kind": "tap_step",
+       "steps": -1,
+       "to_bus": null
+      },
+      "reason": "grid",
+      "cost_eur": 300.0,
+      "for_request": null
+     },
+     {
+      "measure": {
+       "kind": "transformer_size",
+       "steps": 0,
+       "to_bus": null,
+       "sn_kva": 630
+      },
+      "reason": "requests",
+      "cost_eur": 18000.0,
+      "for_request": "NA-2619"
+     }
+    ],
+    "requests": [
+     {
+      "kind": "ev",
+      "bus_id": "home_24",
+      "p_kw": 22.0,
+      "q_kvar": 0.0,
+      "id": "NA-2611"
+     },
+     {
+      "kind": "ev",
+      "bus_id": "home_20",
+      "p_kw": 11.0,
+      "q_kvar": 0.0,
+      "id": "NA-2612"
+     },
+     {
+      "kind": "pv",
+      "bus_id": "home_24",
+      "p_kw": 25.0,
+      "q_kvar": 0.0,
+      "id": "NA-2613"
+     },
+     {
+      "kind": "ev",
+      "bus_id": "home_12",
+      "p_kw": 11.0,
+      "q_kvar": 0.0,
+      "id": "NA-2614"
+     },
+     {
+      "kind": "ev",
+      "bus_id": "home_17",
+      "p_kw": 11.0,
+      "q_kvar": 0.0,
+      "id": "NA-2615"
+     },
+     {
+      "kind": "ev",
+      "bus_id": "home_44",
+      "p_kw": 22.0,
+      "q_kvar": 0.0,
+      "id": "NA-2616"
+     },
+     {
+      "kind": "ev",
+      "bus_id": "home_40",
+      "p_kw": 11.0,
+      "q_kvar": 0.0,
+      "id": "NA-2617"
+     },
+     {
+      "kind": "pv",
+      "bus_id": "home_63",
+      "p_kw": 40.0,
+      "q_kvar": 0.0,
+      "id": "NA-2618"
+     },
+     {
+      "kind": "ev",
+      "bus_id": "home_88",
+      "p_kw": 22.0,
+      "q_kvar": 0.0,
+      "id": "NA-2619"
+     },
+     {
+      "kind": "ev",
+      "bus_id": "home_105",
+      "p_kw": 11.0,
+      "q_kvar": 0.0,
+      "id": "NA-2620"
+     },
+     {
+      "kind": "pv",
+      "bus_id": "home_118",
+      "p_kw": 30.0,
+      "q_kvar": 0.0,
+      "id": "NA-2621"
+     },
+     {
+      "kind": "ev",
+      "bus_id": "home_118",
+      "p_kw": 22.0,
+      "q_kvar": 0.0,
+      "id": "NA-2622"
+     },
+     {
+      "kind": "ev",
+      "bus_id": "home_7",
+      "p_kw": 11.0,
+      "q_kvar": 0.0,
+      "id": "NA-2623"
+     },
+     {
+      "kind": "ev",
+      "bus_id": "home_23",
+      "p_kw": 4.2,
+      "q_kvar": 0.0,
+      "id": "NA-2624"
+     }
+    ],
+    "decisions": {
+     "NA-2619": {
+      "key": "as_is",
+      "kw": null
+     },
+     "NA-2611": {
+      "key": "dim_14a",
+      "kw": 4.2
+     },
+     "NA-2613": {
+      "key": "limit_power",
+      "kw": 15.0
+     }
+    },
+    "steps": [
+     {
+      "n": 0,
+      "kind": "original",
+      "title": "Original grid",
+      "note": ""
+     },
+     {
+      "n": 1,
+      "kind": "repair",
+      "title": "Move the transformer tap one step (raises every voltage about 2.5 %)",
+      "note": ""
+     },
+     {
+      "n": 2,
+      "kind": "requests",
+      "title": "14 requests added",
+      "note": "Demo requests (sample_requests_village.csv)"
+     },
+     {
+      "n": 3,
+      "kind": "repair",
+      "title": "Replace the transformer with a 630 kVA unit for NA-2619",
+      "note": ""
+     },
+     {
+      "n": 4,
+      "kind": "decision",
+      "title": "NA-2611: §14a dimming to 4.2 kW",
+      "note": ""
+     },
+     {
+      "n": 5,
+      "kind": "decision",
+      "title": "NA-2613: limit to 15 kW",
+      "note": ""
+     }
+    ],
+    "finalized": false
+   }
+  },
+  {
+   "n": 6,
+   "note": "Decision: NA-2618: limit to 20 kW",
+   "created_at": "2026-12-01T14:32:58+00:00",
+   "state": {
+    "network_id": "simbench_rural3_v1",
+    "assumption": "stress",
+    "repairs": [
+     {
+      "measure": {
+       "kind": "tap_step",
+       "steps": -1,
+       "to_bus": null
+      },
+      "reason": "grid",
+      "cost_eur": 300.0,
+      "for_request": null
+     },
+     {
+      "measure": {
+       "kind": "transformer_size",
+       "steps": 0,
+       "to_bus": null,
+       "sn_kva": 630
+      },
+      "reason": "requests",
+      "cost_eur": 18000.0,
+      "for_request": "NA-2619"
+     }
+    ],
+    "requests": [
+     {
+      "kind": "ev",
+      "bus_id": "home_24",
+      "p_kw": 22.0,
+      "q_kvar": 0.0,
+      "id": "NA-2611"
+     },
+     {
+      "kind": "ev",
+      "bus_id": "home_20",
+      "p_kw": 11.0,
+      "q_kvar": 0.0,
+      "id": "NA-2612"
+     },
+     {
+      "kind": "pv",
+      "bus_id": "home_24",
+      "p_kw": 25.0,
+      "q_kvar": 0.0,
+      "id": "NA-2613"
+     },
+     {
+      "kind": "ev",
+      "bus_id": "home_12",
+      "p_kw": 11.0,
+      "q_kvar": 0.0,
+      "id": "NA-2614"
+     },
+     {
+      "kind": "ev",
+      "bus_id": "home_17",
+      "p_kw": 11.0,
+      "q_kvar": 0.0,
+      "id": "NA-2615"
+     },
+     {
+      "kind": "ev",
+      "bus_id": "home_44",
+      "p_kw": 22.0,
+      "q_kvar": 0.0,
+      "id": "NA-2616"
+     },
+     {
+      "kind": "ev",
+      "bus_id": "home_40",
+      "p_kw": 11.0,
+      "q_kvar": 0.0,
+      "id": "NA-2617"
+     },
+     {
+      "kind": "pv",
+      "bus_id": "home_63",
+      "p_kw": 40.0,
+      "q_kvar": 0.0,
+      "id": "NA-2618"
+     },
+     {
+      "kind": "ev",
+      "bus_id": "home_88",
+      "p_kw": 22.0,
+      "q_kvar": 0.0,
+      "id": "NA-2619"
+     },
+     {
+      "kind": "ev",
+      "bus_id": "home_105",
+      "p_kw": 11.0,
+      "q_kvar": 0.0,
+      "id": "NA-2620"
+     },
+     {
+      "kind": "pv",
+      "bus_id": "home_118",
+      "p_kw": 30.0,
+      "q_kvar": 0.0,
+      "id": "NA-2621"
+     },
+     {
+      "kind": "ev",
+      "bus_id": "home_118",
+      "p_kw": 22.0,
+      "q_kvar": 0.0,
+      "id": "NA-2622"
+     },
+     {
+      "kind": "ev",
+      "bus_id": "home_7",
+      "p_kw": 11.0,
+      "q_kvar": 0.0,
+      "id": "NA-2623"
+     },
+     {
+      "kind": "ev",
+      "bus_id": "home_23",
+      "p_kw": 4.2,
+      "q_kvar": 0.0,
+      "id": "NA-2624"
+     }
+    ],
+    "decisions": {
+     "NA-2619": {
+      "key": "as_is",
+      "kw": null
+     },
+     "NA-2611": {
+      "key": "dim_14a",
+      "kw": 4.2
+     },
+     "NA-2613": {
+      "key": "limit_power",
+      "kw": 15.0
+     },
+     "NA-2618": {
+      "key": "limit_power",
+      "kw": 20.0
+     }
+    },
+    "steps": [
+     {
+      "n": 0,
+      "kind": "original",
+      "title": "Original grid",
+      "note": ""
+     },
+     {
+      "n": 1,
+      "kind": "repair",
+      "title": "Move the transformer tap one step (raises every voltage about 2.5 %)",
+      "note": ""
+     },
+     {
+      "n": 2,
+      "kind": "requests",
+      "title": "14 requests added",
+      "note": "Demo requests (sample_requests_village.csv)"
+     },
+     {
+      "n": 3,
+      "kind": "repair",
+      "title": "Replace the transformer with a 630 kVA unit for NA-2619",
+      "note": ""
+     },
+     {
+      "n": 4,
+      "kind": "decision",
+      "title": "NA-2611: §14a dimming to 4.2 kW",
+      "note": ""
+     },
+     {
+      "n": 5,
+      "kind": "decision",
+      "title": "NA-2613: limit to 15 kW",
+      "note": ""
+     },
+     {
+      "n": 6,
+      "kind": "decision",
+      "title": "NA-2618: limit to 20 kW",
+      "note": ""
+     }
+    ],
+    "finalized": false
+   }
+  },
+  {
+   "n": 7,
+   "note": "Finalized",
+   "created_at": "2026-12-01T14:33:58+00:00",
+   "state": {
+    "network_id": "simbench_rural3_v1",
+    "assumption": "stress",
+    "repairs": [
+     {
+      "measure": {
+       "kind": "tap_step",
+       "steps": -1,
+       "to_bus": null
+      },
+      "reason": "grid",
+      "cost_eur": 300.0,
+      "for_request": null
+     },
+     {
+      "measure": {
+       "kind": "transformer_size",
+       "steps": 0,
+       "to_bus": null,
+       "sn_kva": 630
+      },
+      "reason": "requests",
+      "cost_eur": 18000.0,
+      "for_request": "NA-2619"
+     }
+    ],
+    "requests": [
+     {
+      "kind": "ev",
+      "bus_id": "home_24",
+      "p_kw": 22.0,
+      "q_kvar": 0.0,
+      "id": "NA-2611"
+     },
+     {
+      "kind": "ev",
+      "bus_id": "home_20",
+      "p_kw": 11.0,
+      "q_kvar": 0.0,
+      "id": "NA-2612"
+     },
+     {
+      "kind": "pv",
+      "bus_id": "home_24",
+      "p_kw": 25.0,
+      "q_kvar": 0.0,
+      "id": "NA-2613"
+     },
+     {
+      "kind": "ev",
+      "bus_id": "home_12",
+      "p_kw": 11.0,
+      "q_kvar": 0.0,
+      "id": "NA-2614"
+     },
+     {
+      "kind": "ev",
+      "bus_id": "home_17",
+      "p_kw": 11.0,
+      "q_kvar": 0.0,
+      "id": "NA-2615"
+     },
+     {
+      "kind": "ev",
+      "bus_id": "home_44",
+      "p_kw": 22.0,
+      "q_kvar": 0.0,
+      "id": "NA-2616"
+     },
+     {
+      "kind": "ev",
+      "bus_id": "home_40",
+      "p_kw": 11.0,
+      "q_kvar": 0.0,
+      "id": "NA-2617"
+     },
+     {
+      "kind": "pv",
+      "bus_id": "home_63",
+      "p_kw": 40.0,
+      "q_kvar": 0.0,
+      "id": "NA-2618"
+     },
+     {
+      "kind": "ev",
+      "bus_id": "home_88",
+      "p_kw": 22.0,
+      "q_kvar": 0.0,
+      "id": "NA-2619"
+     },
+     {
+      "kind": "ev",
+      "bus_id": "home_105",
+      "p_kw": 11.0,
+      "q_kvar": 0.0,
+      "id": "NA-2620"
+     },
+     {
+      "kind": "pv",
+      "bus_id": "home_118",
+      "p_kw": 30.0,
+      "q_kvar": 0.0,
+      "id": "NA-2621"
+     },
+     {
+      "kind": "ev",
+      "bus_id": "home_118",
+      "p_kw": 22.0,
+      "q_kvar": 0.0,
+      "id": "NA-2622"
+     },
+     {
+      "kind": "ev",
+      "bus_id": "home_7",
+      "p_kw": 11.0,
+      "q_kvar": 0.0,
+      "id": "NA-2623"
+     },
+     {
+      "kind": "ev",
+      "bus_id": "home_23",
+      "p_kw": 4.2,
+      "q_kvar": 0.0,
+      "id": "NA-2624"
+     }
+    ],
+    "decisions": {
+     "NA-2619": {
+      "key": "as_is",
+      "kw": null
+     },
+     "NA-2611": {
+      "key": "dim_14a",
+      "kw": 4.2
+     },
+     "NA-2613": {
+      "key": "limit_power",
+      "kw": 15.0
+     },
+     "NA-2618": {
+      "key": "limit_power",
+      "kw": 20.0
+     }
+    },
+    "steps": [
+     {
+      "n": 0,
+      "kind": "original",
+      "title": "Original grid",
+      "note": ""
+     },
+     {
+      "n": 1,
+      "kind": "repair",
+      "title": "Move the transformer tap one step (raises every voltage about 2.5 %)",
+      "note": ""
+     },
+     {
+      "n": 2,
+      "kind": "requests",
+      "title": "14 requests added",
+      "note": "Demo requests (sample_requests_village.csv)"
+     },
+     {
+      "n": 3,
+      "kind": "repair",
+      "title": "Replace the transformer with a 630 kVA unit for NA-2619",
+      "note": ""
+     },
+     {
+      "n": 4,
+      "kind": "decision",
+      "title": "NA-2611: §14a dimming to 4.2 kW",
+      "note": ""
+     },
+     {
+      "n": 5,
+      "kind": "decision",
+      "title": "NA-2613: limit to 15 kW",
+      "note": ""
+     },
+     {
+      "n": 6,
+      "kind": "decision",
+      "title": "NA-2618: limit to 20 kW",
+      "note": ""
+     },
+     {
+      "n": 7,
+      "kind": "final",
+      "title": "Finalized",
+      "note": ""
+     }
+    ],
+    "finalized": true
+   }
+  }
+ ]
+}

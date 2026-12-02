@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: gridform-connect
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health
+    envVars:
+      - key: GRIDFORM_DEMO
+        value: "1"
+      - key: GRIDFORM_SECURE_COOKIES
+        value: "1"

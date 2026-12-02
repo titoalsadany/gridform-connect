@@ -1,0 +1,72 @@
+{
+ "format": "gridform-project",
+ "version": 1,
+ "app_version": "0.7.1",
+ "project": {
+  "name": "City 2034 · transformer study",
+  "network_id": "simbench_urban6_2034_v1",
+  "assumption": "stress"
+ },
+ "versions": [
+  {
+   "n": 0,
+   "note": "Project created",
+   "created_at": "2026-12-01T14:26:58+00:00",
+   "state": {
+    "network_id": "simbench_urban6_2034_v1",
+    "assumption": "stress",
+    "repairs": [],
+    "requests": [],
+    "decisions": {},
+    "steps": [
+     {
+      "n": 0,
+      "kind": "original",
+      "title": "Original grid",
+      "note": ""
+     }
+    ],
+    "finalized": false
+   }
+  },
+  {
+   "n": 1,
+   "note": "Grid repair: Replace the transformer with a 800 kVA unit",
+   "created_at": "2026-12-01T14:27:58+00:00",
+   "state": {
+    "network_id": "simbench_urban6_2034_v1",
+    "assumption": "stress",
+    "repairs": [
+     {
+      "measure": {
+       "kind": "transformer_size",
+       "steps": 0,
+       "to_bus": null,
+       "sn_kva": 800
+      },
+      "reason": "grid",
+      "cost_eur": 22000.0,
+      "for_request": null
+     }
+    ],
+    "requests": [],
+    "decisions": {},
+    "steps": [
+     {
+      "n": 0,
+      "kind": "original",
+      "title": "Original grid",
+      "note": ""
+     },
+     {
+      "n": 1,
+      "kind": "repair",
+      "title": "Replace the transformer with a 800 kVA unit",
+      "note": ""
+     }
+    ],
+    "finalized": false
+   }
+  }
+ ]
+}

@@ -1,0 +1,107 @@
+{
+  "solver": "pandapower",
+  "solver_settings": {
+    "algorithm": "nr",
+    "calculate_voltage_angles": true,
+    "init": "dc",
+    "max_iteration": 30,
+    "tolerance_mva": 1e-10,
+    "trafo_model": "t",
+    "trafo_loading": "current",
+    "numba": false
+  },
+  "results": {
+    "bus": [
+      {
+        "name": "Supply_20kV",
+        "vm_pu": 1.0,
+        "va_degree": 0.0
+      },
+      {
+        "name": "LV_Bus",
+        "vm_pu": 1.0005391273722595,
+        "va_degree": -149.7583828878711
+      },
+      {
+        "name": "Home_400V",
+        "vm_pu": 1.0041685451211553,
+        "va_degree": -149.66053543704592
+      }
+    ],
+    "line": [
+      {
+        "name": "Cable_100m",
+        "loading_percent": 15.47523876299855,
+        "i_from_ka": 0.04178272467316354,
+        "i_to_ka": 0.04178314466009609,
+        "pl_mw": 0.00010825791394606862
+      }
+    ],
+    "trafo": [
+      {
+        "name": "Transformer_400kVA",
+        "loading_percent": 7.236980201258344,
+        "i_hv_ka": 0.0008011211344924185,
+        "i_lv_ka": 0.04178272467316498,
+        "pl_mw": 0.0012247412672656624
+      }
+    ],
+    "ext_grid": [
+      {
+        "name": "Supply",
+        "p_mw": -0.027667000818790477,
+        "q_mvar": 0.0021659067961365963
+      }
+    ]
+  },
+  "summary": {
+    "status": "ok",
+    "within_limits": true,
+    "buses": [
+      {
+        "id": "Supply_20kV",
+        "vm_pu": 1.0
+      },
+      {
+        "id": "LV_Bus",
+        "vm_pu": 1.0005391273722595
+      },
+      {
+        "id": "Home_400V",
+        "vm_pu": 1.0041685451211553
+      }
+    ],
+    "lines": [
+      {
+        "id": "Cable_100m",
+        "loading_percent": 15.47523876299855,
+        "current_a": 41.78314466009609,
+        "loss_kw": 0.10825791394606862
+      }
+    ],
+    "transformers": [
+      {
+        "id": "Transformer_400kVA",
+        "loading_percent": 7.236980201258344,
+        "loss_kw": 1.2247412672656623
+      }
+    ],
+    "violations": [],
+    "controlling_constraint": {
+      "element": "Home_400V",
+      "kind": "voltage_high",
+      "value": 1.0041685451211553,
+      "limit": 1.05,
+      "unit": "pu",
+      "margin": 0.04583145487884477,
+      "normalized_margin": 0.04364900464651882
+    },
+    "power_balance": {
+      "source_kw": -27.667000818790477,
+      "load_kw": 11.0,
+      "generation_kw": 40.0,
+      "loss_kw": 1.332999181211731,
+      "residual_kw": -2.2080115513745113e-12
+    }
+  }
+}

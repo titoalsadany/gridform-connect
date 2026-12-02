@@ -1,0 +1,1440 @@
+{
+  "schema_version": "1.0",
+  "status": "ok",
+  "provenance": {
+    "study_hash": "4a8b95e8f1864099d3746dee2435f688e834c09864b8f0a40a7c6f24bad26528",
+    "input": {
+      "network_id": "five_house_v1",
+      "request": {
+        "kind": "ev",
+        "bus_id": "house_5",
+        "p_kw": 7.0,
+        "q_kvar": 0.0
+      },
+      "limits": {
+        "min_voltage_pu": 0.95,
+        "max_voltage_pu": 1.05,
+        "max_line_loading_percent": 100.0,
+        "max_transformer_loading_percent": 100.0
+      },
+      "uncertainty": {
+        "load_scale_min": 0.8,
+        "load_scale_max": 1.2,
+        "samples": 3
+      }
+    },
+    "network": {
+      "id": "five_house_v1",
+      "name": "Synthetic five-house feeder",
+      "description": "Illustrative five-house radial feeder; not operator data.",
+      "source": "GRIDFORM synthetic fixture",
+      "source_url": null,
+      "license": "Project-authored synthetic data",
+      "model_hash": "2aaea9cc1ef1a0b24158c5bee99cc9b39a693ff05ebb1096891a03cc27965008",
+      "buses": [
+        {
+          "id": "source",
+          "vn_kv": 20.0,
+          "connectable": false
+        },
+        {
+          "id": "lv_bus",
+          "vn_kv": 0.4,
+          "connectable": false
+        },
+        {
+          "id": "house_1",
+          "vn_kv": 0.4,
+          "connectable": true
+        },
+        {
+          "id": "house_2",
+          "vn_kv": 0.4,
+          "connectable": true
+        },
+        {
+          "id": "house_3",
+          "vn_kv": 0.4,
+          "connectable": true
+        },
+        {
+          "id": "house_4",
+          "vn_kv": 0.4,
+          "connectable": true
+        },
+        {
+          "id": "house_5",
+          "vn_kv": 0.4,
+          "connectable": true
+        }
+      ],
+      "edges": [
+        {
+          "id": "line_1",
+          "from": "lv_bus",
+          "to": "house_1",
+          "kind": "line"
+        },
+        {
+          "id": "line_2",
+          "from": "house_1",
+          "to": "house_2",
+          "kind": "line"
+        },
+        {
+          "id": "line_3",
+          "from": "house_2",
+          "to": "house_3",
+          "kind": "line"
+        },
+        {
+          "id": "line_4",
+          "from": "house_3",
+          "to": "house_4",
+          "kind": "line"
+        },
+        {
+          "id": "line_5",
+          "from": "house_4",
+          "to": "house_5",
+          "kind": "line"
+        },
+        {
+          "id": "transformer_1",
+          "from": "source",
+          "to": "lv_bus",
+          "kind": "transformer"
+        }
+      ],
+      "connection_buses": [
+        "house_1",
+        "house_2",
+        "house_3",
+        "house_4",
+        "house_5"
+      ],
+      "bus_count": 7,
+      "line_count": 5,
+      "transformer_count": 1,
+      "layout": "schematic"
+    },
+    "scenarios": [
+      {
+        "id": "high_demand",
+        "load_scale": 1.0,
+        "pv_scale": 0.0,
+        "description": "100% model household demand before uncertainty; no PV; EV at full rating."
+      },
+      {
+        "id": "high_generation",
+        "load_scale": 0.2,
+        "pv_scale": 1.0,
+        "description": "20% household demand before uncertainty; existing and requested PV at full rating; EV at full rating."
+      }
+    ],
+    "solver": {
+      "algorithm": "nr",
+      "calculate_voltage_angles": true,
+      "init": "flat",
+      "max_iteration": 30,
+      "tolerance_mva": 1e-10,
+      "trafo_model": "t",
+      "trafo_loading": "current",
+      "numba": false
+    },
+    "engine_version": "0.2.0",
+    "pandapower_version": "3.2.1",
+    "numpy_version": "2.5.4",
+    "python_version": "3.12.14"
+  },
+  "cases": [
+    {
+      "scenario": "high_demand",
+      "load_multiplier": 0.8,
+      "baseline": {
+        "status": "ok",
+        "within_limits": true,
+        "buses": [
+          {
+            "id": "source",
+            "vm_pu": 1.0
+          },
+          {
+            "id": "lv_bus",
+            "vm_pu": 0.9938793531891886
+          },
+          {
+            "id": "house_1",
+            "vm_pu": 0.985643652144007
+          },
+          {
+            "id": "house_2",
+            "vm_pu": 0.9790396331903662
+          },
+          {
+            "id": "house_3",
+            "vm_pu": 0.9740775274967577
+          },
+          {
+            "id": "house_4",
+            "vm_pu": 0.9707651009155827
+          },
+          {
+            "id": "house_5",
+            "vm_pu": 0.9691075753732004
+          }
+        ],
+        "lines": [
+          {
+            "id": "line_1",
+            "loading_percent": 26.318695135683562,
+            "current_a": 37.37254709267066,
+            "loss_kw": 0.21520465711595202
+          },
+          {
+            "id": "line_2",
+            "loading_percent": 21.10812214813613,
+            "current_a": 29.9735334503533,
+            "loss_kw": 0.13842742997151325
+          },
+          {
+            "id": "line_3",
+            "loading_percent": 15.86239403093661,
+            "current_a": 22.524599523929986,
+            "loss_kw": 0.07817365649856467
+          },
+          {
+            "id": "line_4",
+            "loading_percent": 10.589939992194317,
+            "current_a": 15.03771478891593,
+            "loss_kw": 0.034842552004490934
+          },
+          {
+            "id": "line_5",
+            "loading_percent": 5.2994943574774585,
+            "current_a": 7.52528198761799,
+            "loss_kw": 0.008725530214467175
+          }
+        ],
+        "transformers": [
+          {
+            "id": "transformer_1",
+            "loading_percent": 26.191237128854038,
+            "loss_kw": 0.28014269372981376
+          }
+        ],
+        "violations": [],
+        "controlling_constraint": {
+          "element": "house_5",
+          "kind": "voltage_low",
+          "value": 0.9691075753732004,
+          "limit": 0.95,
+          "unit": "pu",
+          "margin": 0.019107575373200403,
+          "normalized_margin": 0.020113237234947793
+        },
+        "power_balance": {
+          "source_kw": 24.755516519239464,
+          "load_kw": 24.0,
+          "generation_kw": 0.0,
+          "loss_kw": 0.7555165195348018,
+          "residual_kw": -2.953378652748029e-10
+        }
+      },
+      "proposed": {
+        "status": "ok",
+        "within_limits": true,
+        "buses": [
+          {
+            "id": "source",
+            "vm_pu": 1.0
+          },
+          {
+            "id": "lv_bus",
+            "vm_pu": 0.9929231836128919
+          },
+          {
+            "id": "house_1",
+            "vm_pu": 0.9822693421708966
+          },
+          {
+            "id": "house_2",
+            "vm_pu": 0.9732520439458777
+          },
+          {
+            "id": "house_3",
+            "vm_pu": 0.9658858522112773
+          },
+          {
+            "id": "house_4",
+            "vm_pu": 0.9601829406935984
+          },
+          {
+            "id": "house_5",
+            "vm_pu": 0.9561529677908026
+          }
+        ],
+        "lines": [
+          {
+            "id": "line_1",
+            "loading_percent": 33.691066756177015,
+            "current_a": 47.84131479377137,
+            "loss_kw": 0.35265697909639404
+          },
+          {
+            "id": "line_2",
+            "loading_percent": 28.477952672627282,
+            "current_a": 40.438692795130734,
+            "loss_kw": 0.25196515577675593
+          },
+          {
+            "id": "line_3",
+            "loading_percent": 23.223020419417253,
+            "current_a": 32.976688995572495,
+            "loss_kw": 0.167556147596417
+          },
+          {
+            "id": "line_4",
+            "loading_percent": 17.940611402337776,
+            "current_a": 25.475668191319645,
+            "loss_kw": 0.09999940992189496
+          },
+          {
+            "id": "line_5",
+            "loading_percent": 12.655891642018549,
+            "current_a": 17.971366131666336,
+            "loss_kw": 0.04976321769836409
+          }
+        ],
+        "transformers": [
+          {
+            "id": "transformer_1",
+            "loading_percent": 33.42553859867316,
+            "loss_kw": 0.3315184653688158
+          }
+        ],
+        "violations": [],
+        "controlling_constraint": {
+          "element": "house_5",
+          "kind": "voltage_low",
+          "value": 0.9561529677908026,
+          "limit": 0.95,
+          "unit": "pu",
+          "margin": 0.006152967790802655,
+          "normalized_margin": 0.0064768082008449
+        },
+        "power_balance": {
+          "source_kw": 32.25345937063007,
+          "load_kw": 31.0,
+          "generation_kw": 0.0,
+          "loss_kw": 1.2534593754586418,
+          "residual_kw": -4.828573541004744e-09
+        }
+      },
+      "delta": {
+        "bus_voltage_pu": {
+          "source": 0.0,
+          "lv_bus": -0.0009561695762967393,
+          "house_1": -0.00337430997311039,
+          "house_2": -0.005787589244488522,
+          "house_3": -0.008191675285480371,
+          "house_4": -0.010582160221984216,
+          "house_5": -0.012954607582397748
+        },
+        "line_loading_percentage_points": {
+          "line_1": 7.372371620493453,
+          "line_2": 7.369830524491153,
+          "line_3": 7.360626388480643,
+          "line_4": 7.350671410143459,
+          "line_5": 7.3563972845410905
+        },
+        "transformer_loading_percentage_points": {
+          "transformer_1": 7.234301469819119
+        }
+      }
+    },
+    {
+      "scenario": "high_demand",
+      "load_multiplier": 1.0,
+      "baseline": {
+        "status": "ok",
+        "within_limits": true,
+        "buses": [
+          {
+            "id": "source",
+            "vm_pu": 1.0
+          },
+          {
+            "id": "lv_bus",
+            "vm_pu": 0.99231784142521
+          },
+          {
+            "id": "house_1",
+            "vm_pu": 0.9819551020018665
+          },
+          {
+            "id": "house_2",
+            "vm_pu": 0.9736402807030339
+          },
+          {
+            "id": "house_3",
+            "vm_pu": 0.9673896472792962
+          },
+          {
+            "id": "house_4",
+            "vm_pu": 0.9632155908123079
+          },
+          {
+            "id": "house_5",
+            "vm_pu": 0.9611264613115702
+          }
+        ],
+        "lines": [
+          {
+            "id": "line_1",
+            "loading_percent": 33.11158701068617,
+            "current_a": 47.01845355517436,
+            "loss_kw": 0.3406300449048695
+          },
+          {
+            "id": "line_2",
+            "loading_percent": 26.573914086528745,
+            "current_a": 37.73495800287081,
+            "loss_kw": 0.21939868070811747
+          },
+          {
+            "id": "line_3",
+            "loading_percent": 19.980394424966498,
+            "current_a": 28.372160083452425,
+            "loss_kw": 0.12403123639878957
+          },
+          {
+            "id": "line_4",
+            "loading_percent": 13.34426502804052,
+            "current_a": 18.948856339817535,
+            "loss_kw": 0.05532383484693065
+          },
+          {
+            "id": "line_5",
+            "loading_percent": 6.679376145760027,
+            "current_a": 9.484714126979238,
+            "loss_kw": 0.013861006303026238
+          }
+        ],
+        "transformers": [
+          {
+            "id": "transformer_1",
+            "loading_percent": 32.87365588786706,
+            "loss_kw": 0.32695520810852374
+          }
+        ],
+        "violations": [],
+        "controlling_constraint": {
+          "element": "house_5",
+          "kind": "voltage_low",
+          "value": 0.9611264613115702,
+          "limit": 0.95,
+          "unit": "pu",
+          "margin": 0.011126461311570246,
+          "normalized_margin": 0.011712064538494996
+        },
+        "power_balance": {
+          "source_kw": 31.080200009359515,
+          "load_kw": 30.0,
+          "generation_kw": 0.0,
+          "loss_kw": 1.0802000112702572,
+          "residual_kw": -1.9107417870145582e-09
+        }
+      },
+      "proposed": {
+        "status": "ok",
+        "within_limits": false,
+        "buses": [
+          {
+            "id": "source",
+            "vm_pu": 1.0
+          },
+          {
+            "id": "lv_bus",
+            "vm_pu": 0.9913341807709294
+          },
+          {
+            "id": "house_1",
+            "vm_pu": 0.9785133385185355
+          },
+          {
+            "id": "house_2",
+            "vm_pu": 0.9677466592699068
+          },
+          {
+            "id": "house_3",
+            "vm_pu": 0.9590559954660851
+          },
+          {
+            "id": "house_4",
+            "vm_pu": 0.9524594353305763
+          },
+          {
+            "id": "house_5",
+            "vm_pu": 0.9479710675050347
+          }
+        ],
+        "lines": [
+          {
+            "id": "line_1",
+            "loading_percent": 40.59660533486492,
+            "current_a": 57.647179575508176,
+            "loss_kw": 0.5120382419887062
+          },
+          {
+            "id": "line_2",
+            "loading_percent": 34.0498930225809,
+            "current_a": 48.35084809206488,
+            "loss_kw": 0.36020891908908337
+          },
+          {
+            "id": "line_3",
+            "loading_percent": 27.436372223084536,
+            "current_a": 38.95964855678004,
+            "loss_kw": 0.23387097755009703
+          },
+          {
+            "id": "line_4",
+            "loading_percent": 20.775249036596907,
+            "current_a": 29.500853631967605,
+            "loss_kw": 0.13409588024147767
+          },
+          {
+            "id": "line_5",
+            "loading_percent": 14.098709553467092,
+            "current_a": 20.02016756592327,
+            "loss_kw": 0.06175635941136487
+          }
+        ],
+        "transformers": [
+          {
+            "id": "transformer_1",
+            "loading_percent": 40.22202197918147,
+            "loss_kw": 0.3910227585479653
+          }
+        ],
+        "violations": [
+          {
+            "element": "house_5",
+            "kind": "voltage_low",
+            "value": 0.9479710675050347,
+            "limit": 0.95,
+            "unit": "pu",
+            "margin": -0.0020289324949652743,
+            "normalized_margin": -0.0021357184157529204
+          }
+        ],
+        "controlling_constraint": {
+          "element": "house_5",
+          "kind": "voltage_low",
+          "value": 0.9479710675050347,
+          "limit": 0.95,
+          "unit": "pu",
+          "margin": -0.0020289324949652743,
+          "normalized_margin": -0.0021357184157529204
+        },
+        "power_balance": {
+          "source_kw": 38.69299311757302,
+          "load_kw": 37.0,
+          "generation_kw": 0.0,
+          "loss_kw": 1.6929931368286946,
+          "residual_kw": -1.9255677052854026e-08
+        }
+      },
+      "delta": {
+        "bus_voltage_pu": {
+          "source": 0.0,
+          "lv_bus": -0.0009836606542805715,
+          "house_1": -0.0034417634833310284,
+          "house_2": -0.005893621433127105,
+          "house_3": -0.008333651813211107,
+          "house_4": -0.010756155481731589,
+          "house_5": -0.01315539380653552
+        },
+        "line_loading_percentage_points": {
+          "line_1": 7.485018324178746,
+          "line_2": 7.475978936052158,
+          "line_3": 7.455977798118038,
+          "line_4": 7.430984008556388,
+          "line_5": 7.419333407707065
+        },
+        "transformer_loading_percentage_points": {
+          "transformer_1": 7.348366091314411
+        }
+      }
+    },
+    {
+      "scenario": "high_demand",
+      "load_multiplier": 1.2,
+      "baseline": {
+        "status": "ok",
+        "within_limits": true,
+        "buses": [
+          {
+            "id": "source",
+            "vm_pu": 1.0
+          },
+          {
+            "id": "lv_bus",
+            "vm_pu": 0.9907342507537859
+          },
+          {
+            "id": "house_1",
+            "vm_pu": 0.9782148550260445
+          },
+          {
+            "id": "house_2",
+            "vm_pu": 0.9681631566526846
+          },
+          {
+            "id": "house_3",
+            "vm_pu": 0.9606030081812194
+          },
+          {
+            "id": "house_4",
+            "vm_pu": 0.955552632987077
+          },
+          {
+            "id": "house_5",
+            "vm_pu": 0.9530243426992837
+          }
+        ],
+        "lines": [
+          {
+            "id": "line_1",
+            "loading_percent": 39.9971819715758,
+            "current_a": 56.79599839963763,
+            "loss_kw": 0.49702901970333224
+          },
+          {
+            "id": "line_2",
+            "loading_percent": 32.121991892158405,
+            "current_a": 45.61322848686493,
+            "loss_kw": 0.3205737037302592
+          },
+          {
+            "id": "line_3",
+            "loading_percent": 24.16501227276442,
+            "current_a": 34.31431742732548,
+            "loss_kw": 0.18142494438793885
+          },
+          {
+            "id": "line_4",
+            "loading_percent": 16.145397452507567,
+            "current_a": 22.926464382560745,
+            "loss_kw": 0.08098795626059266
+          },
+          {
+            "id": "line_5",
+            "loading_percent": 8.083392881718957,
+            "current_a": 11.47841789204092,
+            "loss_kw": 0.020300668231049493
+          }
+        ],
+        "transformers": [
+          {
+            "id": "transformer_1",
+            "loading_percent": 39.647363981099645,
+            "loss_kw": 0.3853449111978213
+          }
+        ],
+        "violations": [],
+        "controlling_constraint": {
+          "element": "house_5",
+          "kind": "voltage_low",
+          "value": 0.9530243426992837,
+          "limit": 0.95,
+          "unit": "pu",
+          "margin": 0.003024342699283755,
+          "normalized_margin": 0.0031835186308250057
+        },
+        "power_balance": {
+          "source_kw": 37.485661194593625,
+          "load_kw": 36.0,
+          "generation_kw": 0.0,
+          "loss_kw": 1.4856612035109937,
+          "residual_kw": -8.917368621297328e-09
+        }
+      },
+      "proposed": {
+        "status": "ok",
+        "within_limits": false,
+        "buses": [
+          {
+            "id": "source",
+            "vm_pu": 1.0
+          },
+          {
+            "id": "lv_bus",
+            "vm_pu": 0.9897217169059388
+          },
+          {
+            "id": "house_1",
+            "vm_pu": 0.9747022681858029
+          },
+          {
+            "id": "house_2",
+            "vm_pu": 0.9621582343623566
+          },
+          {
+            "id": "house_3",
+            "vm_pu": 0.9521203806564122
+          },
+          {
+            "id": "house_4",
+            "vm_pu": 0.9446140112717685
+          },
+          {
+            "id": "house_5",
+            "vm_pu": 0.939658570995363
+          }
+        ],
+        "lines": [
+          {
+            "id": "line_1",
+            "loading_percent": 47.604613490436556,
+            "current_a": 67.5985511564199,
+            "loss_kw": 0.7040784393703357
+          },
+          {
+            "id": "line_2",
+            "loading_percent": 39.71394051342956,
+            "current_a": 56.39379552906997,
+            "loss_kw": 0.49001448763681676
+          },
+          {
+            "id": "line_3",
+            "loading_percent": 31.725937577649827,
+            "current_a": 45.05083136026275,
+            "loss_kw": 0.3127172867551306
+          },
+          {
+            "id": "line_4",
+            "loading_percent": 23.665551025478116,
+            "current_a": 33.60508245617892,
+            "loss_kw": 0.174002785425887
+          },
+          {
+            "id": "line_5",
+            "loading_percent": 15.572473121794722,
+            "current_a": 22.112911832948505,
+            "loss_kw": 0.07534217240826903
+          }
+        ],
+        "transformers": [
+          {
+            "id": "transformer_1",
+            "loading_percent": 47.118455966275405,
+            "loss_kw": 0.4627341777953403
+          }
+        ],
+        "violations": [
+          {
+            "element": "house_4",
+            "kind": "voltage_low",
+            "value": 0.9446140112717685,
+            "limit": 0.95,
+            "unit": "pu",
+            "margin": -0.005385988728231483,
+            "normalized_margin": -0.005669461819191035
+          },
+          {
+            "element": "house_5",
+            "kind": "voltage_low",
+            "value": 0.939658570995363,
+            "limit": 0.95,
+            "unit": "pu",
+            "margin": -0.01034142900463697,
+            "normalized_margin": -0.010885714741723127
+          }
+        ],
+        "controlling_constraint": {
+          "element": "house_5",
+          "kind": "voltage_low",
+          "value": 0.939658570995363,
+          "limit": 0.95,
+          "unit": "pu",
+          "margin": -0.01034142900463697,
+          "normalized_margin": -0.010885714741723127
+        },
+        "power_balance": {
+          "source_kw": 45.21888928491147,
+          "load_kw": 43.0,
+          "generation_kw": 0.0,
+          "loss_kw": 2.2188893493917794,
+          "residual_kw": -6.448030998029708e-08
+        }
+      },
+      "delta": {
+        "bus_voltage_pu": {
+          "source": 0.0,
+          "lv_bus": -0.0010125338478470525,
+          "house_1": -0.0035125868402416938,
+          "house_2": -0.0060049222903280075,
+          "house_3": -0.008482627524807107,
+          "house_4": -0.010938621715308572,
+          "house_5": -0.013365771703920726
+        },
+        "line_loading_percentage_points": {
+          "line_1": 7.607431518860757,
+          "line_2": 7.5919486212711575,
+          "line_3": 7.560925304885405,
+          "line_4": 7.52015357297055,
+          "line_5": 7.489080240075765
+        },
+        "transformer_loading_percentage_points": {
+          "transformer_1": 7.471091985175761
+        }
+      }
+    },
+    {
+      "scenario": "high_generation",
+      "load_multiplier": 0.8,
+      "baseline": {
+        "status": "ok",
+        "within_limits": true,
+        "buses": [
+          {
+            "id": "source",
+            "vm_pu": 1.0
+          },
+          {
+            "id": "lv_bus",
+            "vm_pu": 1.0005228935748363
+          },
+          {
+            "id": "house_1",
+            "vm_pu": 1.0037062379521362
+          },
+          {
+            "id": "house_2",
+            "vm_pu": 1.00625090771072
+          },
+          {
+            "id": "house_3",
+            "vm_pu": 1.008158242699213
+          },
+          {
+            "id": "house_4",
+            "vm_pu": 1.0094292444443593
+          },
+          {
+            "id": "house_5",
+            "vm_pu": 1.0100645790340979
+          }
+        ],
+        "lines": [
+          {
+            "id": "line_1",
+            "loading_percent": 10.412914876789577,
+            "current_a": 14.786339125041197,
+            "loss_kw": 0.03368740787296903
+          },
+          {
+            "id": "line_2",
+            "loading_percent": 8.322427053103105,
+            "current_a": 11.81784641540641,
+            "loss_kw": 0.02151904297982392
+          },
+          {
+            "id": "line_3",
+            "loading_percent": 6.237224775864876,
+            "current_a": 8.856859181728122,
+            "loss_kw": 0.01208664451936986
+          },
+          {
+            "id": "line_4",
+            "loading_percent": 4.155967069282675,
+            "current_a": 5.901473238381398,
+            "loss_kw": 0.005366203693943361
+          },
+          {
+            "id": "line_5",
+            "loading_percent": 2.077329807774154,
+            "current_a": 2.9498083270392987,
+            "loss_kw": 0.0013407069611392174
+          }
+        ],
+        "transformers": [
+          {
+            "id": "transformer_1",
+            "loading_percent": 10.244276249005708,
+            "loss_kw": 0.2125151169980275
+          }
+        ],
+        "violations": [],
+        "controlling_constraint": {
+          "element": "house_5",
+          "kind": "voltage_high",
+          "value": 1.0100645790340979,
+          "limit": 1.05,
+          "unit": "pu",
+          "margin": 0.03993542096590219,
+          "normalized_margin": 0.03803373425324018
+        },
+        "power_balance": {
+          "source_kw": -9.913484876974522,
+          "load_kw": 4.800000000000002,
+          "generation_kw": 15.0,
+          "loss_kw": 0.2865151230252729,
+          "residual_kw": 2.0367041386748497e-13
+        }
+      },
+      "proposed": {
+        "status": "ok",
+        "within_limits": true,
+        "buses": [
+          {
+            "id": "source",
+            "vm_pu": 1.0
+          },
+          {
+            "id": "lv_bus",
+            "vm_pu": 0.9997001363415703
+          },
+          {
+            "id": "house_1",
+            "vm_pu": 1.000657012743433
+          },
+          {
+            "id": "house_2",
+            "vm_pu": 1.0009728711624355
+          },
+          {
+            "id": "house_3",
+            "vm_pu": 1.0006477454886487
+          },
+          {
+            "id": "house_4",
+            "vm_pu": 0.9996813282728372
+          },
+          {
+            "id": "house_5",
+            "vm_pu": 0.9980729693574272
+          }
+        ],
+        "lines": [
+          {
+            "id": "line_1",
+            "loading_percent": 3.613596593263646,
+            "current_a": 5.131307162434377,
+            "loss_kw": 0.004056974657123784
+          },
+          {
+            "id": "line_2",
+            "loading_percent": 1.7340182085321671,
+            "current_a": 2.462305856115677,
+            "loss_kw": 0.0009341793558857898
+          },
+          {
+            "id": "line_3",
+            "loading_percent": 1.321415947392957,
+            "current_a": 1.8764106452979987,
+            "loss_kw": 0.0005425028774601283
+          },
+          {
+            "id": "line_4",
+            "loading_percent": 3.0456865639038533,
+            "current_a": 4.324874920743471,
+            "loss_kw": 0.0028819959977778933
+          },
+          {
+            "id": "line_5",
+            "loading_percent": 5.061594561623344,
+            "current_a": 7.187464277505146,
+            "loss_kw": 0.007959717753443576
+          }
+        ],
+        "transformers": [
+          {
+            "id": "transformer_1",
+            "loading_percent": 3.5550738858306508,
+            "loss_kw": 0.201439924416708
+          }
+        ],
+        "violations": [],
+        "controlling_constraint": {
+          "element": "house_2",
+          "kind": "voltage_high",
+          "value": 1.0009728711624355,
+          "limit": 1.05,
+          "unit": "pu",
+          "margin": 0.04902712883756455,
+          "normalized_margin": 0.04669250365482338
+        },
+        "power_balance": {
+          "source_kw": -2.982184704941382,
+          "load_kw": 11.8,
+          "generation_kw": 15.0,
+          "loss_kw": 0.21781529505839917,
+          "residual_kw": 2.1824209106569015e-13
+        }
+      },
+      "delta": {
+        "bus_voltage_pu": {
+          "source": 0.0,
+          "lv_bus": -0.0008227572332659694,
+          "house_1": -0.003049225208703099,
+          "house_2": -0.005278036548284515,
+          "house_3": -0.007510497210564404,
+          "house_4": -0.009747916171522153,
+          "house_5": -0.011991609676670678
+        },
+        "line_loading_percentage_points": {
+          "line_1": -6.799318283525931,
+          "line_2": -6.588408844570938,
+          "line_3": -4.915808828471919,
+          "line_4": -1.1102805053788218,
+          "line_5": 2.9842647538491898
+        },
+        "transformer_loading_percentage_points": {
+          "transformer_1": -6.689202363175057
+        }
+      }
+    },
+    {
+      "scenario": "high_generation",
+      "load_multiplier": 1.0,
+      "baseline": {
+        "status": "ok",
+        "within_limits": true,
+        "buses": [
+          {
+            "id": "source",
+            "vm_pu": 1.0
+          },
+          {
+            "id": "lv_bus",
+            "vm_pu": 1.0002327281319132
+          },
+          {
+            "id": "house_1",
+            "vm_pu": 1.0030204532841076
+          },
+          {
+            "id": "house_2",
+            "vm_pu": 1.005249260629251
+          },
+          {
+            "id": "house_3",
+            "vm_pu": 1.0069200663408304
+          },
+          {
+            "id": "house_4",
+            "vm_pu": 1.0080335563142515
+          },
+          {
+            "id": "house_5",
+            "vm_pu": 1.0085901872218774
+          }
+        ],
+        "lines": [
+          {
+            "id": "line_1",
+            "loading_percent": 9.306005477236528,
+            "current_a": 13.21452777767587,
+            "loss_kw": 0.026906026535144026
+          },
+          {
+            "id": "line_2",
+            "loading_percent": 7.438611246727142,
+            "current_a": 10.56282797035254,
+            "loss_kw": 0.017191219415393574
+          },
+          {
+            "id": "line_3",
+            "loading_percent": 5.575356283806443,
+            "current_a": 7.917005923005149,
+            "loss_kw": 0.009657577667496024
+          },
+          {
+            "id": "line_4",
+            "loading_percent": 3.7151926162006257,
+            "current_a": 5.275573515004888,
+            "loss_kw": 0.004288304624555043
+          },
+          {
+            "id": "line_5",
+            "loading_percent": 1.8570835812362279,
+            "current_a": 2.637058685355443,
+            "loss_kw": 0.0010714844168220345
+          }
+        ],
+        "transformers": [
+          {
+            "id": "transformer_1",
+            "loading_percent": 9.155293403586711,
+            "loss_kw": 0.20996669361987227
+          }
+        ],
+        "violations": [],
+        "controlling_constraint": {
+          "element": "house_5",
+          "kind": "voltage_high",
+          "value": 1.0085901872218774,
+          "limit": 1.05,
+          "unit": "pu",
+          "margin": 0.04140981277812261,
+          "normalized_margin": 0.039437916931545344
+        },
+        "power_balance": {
+          "source_kw": -8.730918693720668,
+          "load_kw": 6.0,
+          "generation_kw": 15.0,
+          "loss_kw": 0.26908130627928295,
+          "residual_kw": 4.951594689828198e-14
+        }
+      },
+      "proposed": {
+        "status": "ok",
+        "within_limits": true,
+        "buses": [
+          {
+            "id": "source",
+            "vm_pu": 1.0
+          },
+          {
+            "id": "lv_bus",
+            "vm_pu": 0.9994057383739808
+          },
+          {
+            "id": "house_1",
+            "vm_pu": 0.9999608246287252
+          },
+          {
+            "id": "house_2",
+            "vm_pu": 0.999954845476785
+          },
+          {
+            "id": "house_3",
+            "vm_pu": 0.9993875901992068
+          },
+          {
+            "id": "house_4",
+            "vm_pu": 0.998258613961121
+          },
+          {
+            "id": "house_5",
+            "vm_pu": 0.9965672362623176
+          }
+        ],
+        "lines": [
+          {
+            "id": "line_1",
+            "loading_percent": 2.845703122783803,
+            "current_a": 4.040898434353,
+            "loss_kw": 0.0025159507729527984
+          },
+          {
+            "id": "line_2",
+            "loading_percent": 1.6165771994752685,
+            "current_a": 2.295539623254881,
+            "loss_kw": 0.0008119248931106693
+          },
+          {
+            "id": "line_3",
+            "loading_percent": 2.035382186657365,
+            "current_a": 2.890242705053458,
+            "loss_kw": 0.001287107725925175
+          },
+          {
+            "id": "line_4",
+            "loading_percent": 3.562927220806493,
+            "current_a": 5.05935665354522,
+            "loss_kw": 0.003943999588336758
+          },
+          {
+            "id": "line_5",
+            "loading_percent": 5.319041343942551,
+            "current_a": 7.5530387083984225,
+            "loss_kw": 0.008790016506005603
+          }
+        ],
+        "transformers": [
+          {
+            "id": "transformer_1",
+            "loading_percent": 2.9280889062267756,
+            "loss_kw": 0.2008502031274587
+          }
+        ],
+        "violations": [],
+        "controlling_constraint": {
+          "element": "source",
+          "kind": "voltage_high",
+          "value": 1.0,
+          "limit": 1.05,
+          "unit": "pu",
+          "margin": 0.050000000000000044,
+          "normalized_margin": 0.04761904761904766
+        },
+        "power_balance": {
+          "source_kw": -1.7818007973859906,
+          "load_kw": 13.000000000000002,
+          "generation_kw": 15.0,
+          "loss_kw": 0.2181992026137897,
+          "residual_kw": 2.179090241583026e-13
+        }
+      },
+      "delta": {
+        "bus_voltage_pu": {
+          "source": 0.0,
+          "lv_bus": -0.0008269897579323837,
+          "house_1": -0.0030596286553824514,
+          "house_2": -0.00529441515246587,
+          "house_3": -0.007532476141623667,
+          "house_4": -0.009774942353130478,
+          "house_5": -0.012022950959559853
+        },
+        "line_loading_percentage_points": {
+          "line_1": -6.460302354452725,
+          "line_2": -5.822034047251873,
+          "line_3": -3.5399740971490785,
+          "line_4": -0.15226539539413286,
+          "line_5": 3.4619577627063234
+        },
+        "transformer_loading_percentage_points": {
+          "transformer_1": -6.227204497359935
+        }
+      }
+    },
+    {
+      "scenario": "high_generation",
+      "load_multiplier": 1.2,
+      "baseline": {
+        "status": "ok",
+        "within_limits": true,
+        "buses": [
+          {
+            "id": "source",
+            "vm_pu": 1.0
+          },
+          {
+            "id": "lv_bus",
+            "vm_pu": 0.9999418689345032
+          },
+          {
+            "id": "house_1",
+            "vm_pu": 1.0023330500458185
+          },
+          {
+            "id": "house_2",
+            "vm_pu": 1.0042451884457537
+          },
+          {
+            "id": "house_3",
+            "vm_pu": 1.0056788215572448
+          },
+          {
+            "id": "house_4",
+            "vm_pu": 1.0066343527463029
+          },
+          {
+            "id": "house_5",
+            "vm_pu": 1.0071120510594564
+          }
+        ],
+        "lines": [
+          {
+            "id": "line_1",
+            "loading_percent": 8.2424010240675,
+            "current_a": 11.70420945417585,
+            "loss_kw": 0.02110719099938669
+          },
+          {
+            "id": "line_2",
+            "loading_percent": 6.589210718431092,
+            "current_a": 9.356679220172149,
+            "loss_kw": 0.013489310484178507
+          },
+          {
+            "id": "line_3",
+            "loading_percent": 4.939167086206686,
+            "current_a": 7.013617262413494,
+            "loss_kw": 0.007579322640127034
+          },
+          {
+            "id": "line_4",
+            "loading_percent": 3.2914751929455317,
+            "current_a": 4.673894773982655,
+            "loss_kw": 0.0033659226465606804
+          },
+          {
+            "id": "line_5",
+            "loading_percent": 1.6453472061245324,
+            "current_a": 2.336393032696836,
+            "loss_kw": 0.0008410814886904844
+          }
+        ],
+        "transformers": [
+          {
+            "id": "transformer_1",
+            "loading_percent": 8.108914174823957,
+            "loss_kw": 0.20778552263519492
+          }
+        ],
+        "violations": [],
+        "controlling_constraint": {
+          "element": "house_5",
+          "kind": "voltage_high",
+          "value": 1.0071120510594564,
+          "limit": 1.05,
+          "unit": "pu",
+          "margin": 0.042887948940543597,
+          "normalized_margin": 0.04084566565766057
+        },
+        "power_balance": {
+          "source_kw": -7.545831649105494,
+          "load_kw": 7.2,
+          "generation_kw": 15.0,
+          "loss_kw": 0.2541683508941383,
+          "residual_kw": 3.67095243092308e-13
+        }
+      },
+      "proposed": {
+        "status": "ok",
+        "within_limits": true,
+        "buses": [
+          {
+            "id": "source",
+            "vm_pu": 1.0
+          },
+          {
+            "id": "lv_bus",
+            "vm_pu": 0.9991106115747438
+          },
+          {
+            "id": "house_1",
+            "vm_pu": 0.999262932335009
+          },
+          {
+            "id": "house_2",
+            "vm_pu": 0.9989342607554762
+          },
+          {
+            "id": "house_3",
+            "vm_pu": 0.9981241883296462
+          },
+          {
+            "id": "house_4",
+            "vm_pu": 0.9968321680381727
+          },
+          {
+            "id": "house_5",
+            "vm_pu": 0.9950575129602438
+          }
+        ],
+        "lines": [
+          {
+            "id": "line_1",
+            "loading_percent": 2.537289139074852,
+            "current_a": 3.6029505774862893,
+            "loss_kw": 0.002000151441255635
+          },
+          {
+            "id": "line_2",
+            "loading_percent": 2.084473684849387,
+            "current_a": 2.959952632486129,
+            "loss_kw": 0.001349944121897405
+          },
+          {
+            "id": "line_3",
+            "loading_percent": 2.783882977820399,
+            "current_a": 3.9531138285049665,
+            "loss_kw": 0.002407824945646793
+          },
+          {
+            "id": "line_4",
+            "loading_percent": 4.082316189633605,
+            "current_a": 5.796888989279719,
+            "loss_kw": 0.00517769229467762
+          },
+          {
+            "id": "line_5",
+            "loading_percent": 5.578008247282499,
+            "current_a": 7.920771711141148,
+            "loss_kw": 0.009666767262961687
+          }
+        ],
+        "transformers": [
+          {
+            "id": "transformer_1",
+            "loading_percent": 2.778740020466718,
+            "loss_kw": 0.2006436863930944
+          }
+        ],
+        "violations": [],
+        "controlling_constraint": {
+          "element": "house_5",
+          "kind": "voltage_low",
+          "value": 0.9950575129602438,
+          "limit": 0.95,
+          "unit": "pu",
+          "margin": 0.04505751296024385,
+          "normalized_margin": 0.047428961010783005
+        },
+        "power_balance": {
+          "source_kw": -0.5787539335402325,
+          "load_kw": 14.200000000000001,
+          "generation_kw": 15.0,
+          "loss_kw": 0.22124606645953354,
+          "residual_kw": 2.328692794151266e-13
+        }
+      },
+      "delta": {
+        "bus_voltage_pu": {
+          "source": 0.0,
+          "lv_bus": -0.0008312573597594186,
+          "house_1": -0.003070117710809561,
+          "house_2": -0.005310927690277523,
+          "house_3": -0.007554633227598528,
+          "house_4": -0.009802184708130213,
+          "house_5": -0.012054538099212642
+        },
+        "line_loading_percentage_points": {
+          "line_1": -5.705111884992647,
+          "line_2": -4.504737033581705,
+          "line_3": -2.1552841083862866,
+          "line_4": 0.7908409966880736,
+          "line_5": 3.9326610411579663
+        },
+        "transformer_loading_percentage_points": {
+          "transformer_1": -5.3301741543572385
+        }
+      }
+    }
+  ],
+  "summary": {
+    "robustness": "mixed_across_samples",
+    "sample_verdicts": [
+      {
+        "load_multiplier": 0.8,
+        "within_limits": true
+      },
+      {
+        "load_multiplier": 1.0,
+        "within_limits": false
+      },
+      {
+        "load_multiplier": 1.2,
+        "within_limits": false
+      }
+    ],
+    "next_information": "Verify coincident household demand: the decision changes among sampled demand assumptions.",
+    "verdict_label": "Engineering review required; no connection approval."
+  },
+  "limitations": [
+    "Selected allowlisted example network; not a German operator model.",
+    "Balanced three-phase steady-state PQ model; no neutral, phase imbalance, harmonics, protection or short-circuit study.",
+    "Limits are user-selected study thresholds, not VDE/TAB compliance or a connection approval.",
+    "Finite load-scaling samples are sensitivity cases, not probabilities or proof over the continuous interval.",
+    "Scenario assumptions are illustrative and are not verified worst-case operating conditions.",
+    "Cable current rating is an assumed input, not an installation-specific ampacity calculation."
+  ],
+  "constraint_ranking": "controlling_constraint selects the smallest margin/limit across checks; this dimensionless display heuristic is not an engineering risk score. Inspect all violations.",
+  "sign_convention": "EV positive P/Q consumes; PV positive P/Q injects. Values are total three-phase kW/kvar."
+}

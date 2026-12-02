@@ -1,0 +1,107 @@
+{
+  "solver": "pandapower",
+  "solver_settings": {
+    "algorithm": "nr",
+    "calculate_voltage_angles": true,
+    "init": "dc",
+    "max_iteration": 30,
+    "tolerance_mva": 1e-10,
+    "trafo_model": "t",
+    "trafo_loading": "current",
+    "numba": false
+  },
+  "results": {
+    "bus": [
+      {
+        "name": "Supply_20kV",
+        "vm_pu": 1.0,
+        "va_degree": 0.0
+      },
+      {
+        "name": "LV_Bus",
+        "vm_pu": 1.0202553576781355,
+        "va_degree": -150.62237167576393
+      },
+      {
+        "name": "Home_400V",
+        "vm_pu": 1.0090154833197211,
+        "va_degree": -150.70239263911662
+      }
+    ],
+    "line": [
+      {
+        "name": "Cable_100m",
+        "loading_percent": 43.68901395762709,
+        "i_from_ka": 0.1179588517935071,
+        "i_to_ka": 0.11796033768559315,
+        "pl_mw": 0.0008628361260361456
+      }
+    ],
+    "trafo": [
+      {
+        "name": "Transformer_400kVA",
+        "loading_percent": 21.260547833200715,
+        "i_hv_ka": 0.0024549566029234697,
+        "i_lv_ka": 0.11795885179293797,
+        "pl_mw": 0.0014589562333866407
+      }
+    ],
+    "ext_grid": [
+      {
+        "name": "Supply",
+        "p_mw": 0.08232179235913151,
+        "q_mvar": 0.021337685194628975
+      }
+    ]
+  },
+  "summary": {
+    "status": "ok",
+    "within_limits": true,
+    "buses": [
+      {
+        "id": "Supply_20kV",
+        "vm_pu": 1.0
+      },
+      {
+        "id": "LV_Bus",
+        "vm_pu": 1.0202553576781355
+      },
+      {
+        "id": "Home_400V",
+        "vm_pu": 1.0090154833197211
+      }
+    ],
+    "lines": [
+      {
+        "id": "Cable_100m",
+        "loading_percent": 43.68901395762709,
+        "current_a": 117.96033768559315,
+        "loss_kw": 0.8628361260361456
+      }
+    ],
+    "transformers": [
+      {
+        "id": "Transformer_400kVA",
+        "loading_percent": 21.260547833200715,
+        "loss_kw": 1.4589562333866408
+      }
+    ],
+    "violations": [],
+    "controlling_constraint": {
+      "element": "LV_Bus",
+      "kind": "voltage_high",
+      "value": 1.0202553576781355,
+      "limit": 1.05,
+      "unit": "pu",
+      "margin": 0.02974464232186458,
+      "normalized_margin": 0.02832823078272817
+    },
+    "power_balance": {
+      "source_kw": 82.3217923591315,
+      "load_kw": 80.0,
+      "generation_kw": 0.0,
+      "loss_kw": 2.321792359422786,
+      "residual_kw": -2.9127900091907577e-10
+    }
+  }
+}

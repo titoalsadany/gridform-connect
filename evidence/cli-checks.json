@@ -1,0 +1,25 @@
+[
+  {
+    "example": "ev",
+    "exit": 0,
+    "classification": "violation_all_samples",
+    "study_hash": "785407abd1d9efb173c170d0c9a4f1c9bd6a84c01fdd9fe5b6096e00d69de18a"
+  },
+  {
+    "example": "pv",
+    "exit": 0,
+    "classification": "violation_all_samples",
+    "study_hash": "907f7e218f62f642d74abc0f0d0389dce464ad3b92ad02449eb9dfc542c6c0b2"
+  },
+  {
+    "example": "mixed",
+    "exit": 0,
+    "classification": "mixed_across_samples",
+    "study_hash": "5f8763580f64b5ecbb9081d06117a986a97f8a4a5625149ba7cf225599a95dc8"
+  },
+  {
+    "example": "invalid negative power",
+    "exit": 2,
+    "status": "error"
+  }
+]

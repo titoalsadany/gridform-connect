@@ -1,0 +1,23 @@
+{
+  "00_Minimal_Diagram.dgs": "dc74aa685a4fadf6770869c567f3d74b8777d736610ce66f8e0105b6073d56b4",
+  "00_Minimal_Diagram.electrical-only.dgs": "91798a1c68a4753526f62f10df31ec1389f1b12a0b092020152b17bd2ec2562e",
+  "00_Minimal_Diagram.expected.json": "9b07ec2de4c7b980a0f5775706b59ab2d7de0747d9bb4e8cef4a8742db174054",
+  "00_Minimal_Diagram.manifest.json": "97b7de93053099e893aed5b9ec970a7c660bae5214c9555f3cd056d52c0268fd",
+  "00_Minimal_Diagram.pandapower.json": "adb267df4dc3e7c9f089406e8ab09cd27177a982a2119276ca6c5c90f1312172",
+  "01_Transformer_Load.dgs": "c92d3f46844090b8a1de7278ef49f7f909ef7476d42cdf28942144e744b716ed",
+  "01_Transformer_Load.electrical-only.dgs": "aabced5b6d23f9bae40acd97a2ac6c3f24160ca7e1b4cc53d0a2c3b2da53b8e5",
+  "01_Transformer_Load.expected.json": "cf2fbaa40df6bba69d18b34e0f1dd6d292bfb033cf5559dfb15fe4ccf21f9a3e",
+  "01_Transformer_Load.manifest.json": "f8494dc08354e3f103895c941ddfe37d50f3556452e50932fc333897f1acbe5a",
+  "01_Transformer_Load.pandapower.json": "acdfeec60a32120708a4fb287c1bcf4a83b13141f5d319755867cdc5e370e472",
+  "02_Solar_Export.dgs": "b69a88a6a80c866412d98c5322d3ab5152d0fa37ba58ac2828665256172fef31",
+  "02_Solar_Export.electrical-only.dgs": "3ff733cbc232bdd754183ee8e4d4318663517b9d932d3eb01d1179eec98c9f64",
+  "02_Solar_Export.expected.json": "3d3d0d5c7ee152f9b4b63989d1a25fac939228db71badc27e719af3087aa7ff0",
+  "02_Solar_Export.manifest.json": "79d2e40eef9e57774ef1aed9429f339b04707ee6526c5e44a72607263d907078",
+  "02_Solar_Export.pandapower.json": "30ec44aba8c5b436ba91778bbc26e00e9cd1f2302adab8af06ad69fdac92082f",
+  "03_Fixed_Tap.dgs": "506a7869205dcd6778992c074899aea5ac4b4707d2b812671ebc0885f1845d24",
+  "03_Fixed_Tap.electrical-only.dgs": "ee1cded8a753674eaf9b47ad1a56a737967a324de4a4038ba770907502f9e54e",
+  "03_Fixed_Tap.expected.json": "bd88953e6d4f11180f439d51d547076b27f1d07f599b89b40581434473f958f5",
+  "03_Fixed_Tap.manifest.json": "f5247752ee2dbb33841c275624579683fedfd13b0af3bdb933fea97d9759c623",
+  "03_Fixed_Tap.pandapower.json": "2586264667b6a6a573e1dd96d1696417bd00b1101e7e0cf3c49441afdd23ad7d",
+  "START_HERE.txt": "4f8b12d113bb43fb946ad44b8e011af42e786e371c226384f005264847ee5366"
+}

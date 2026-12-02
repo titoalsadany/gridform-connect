@@ -1,0 +1,17 @@
+.git
+.github
+.venv
+.scratch
+.claude
+__pycache__
+*.pyc
+.pytest_cache
+*.egg-info
+build
+dist
+node_modules
+data
+*.sqlite3
+release
+evidence
+tests

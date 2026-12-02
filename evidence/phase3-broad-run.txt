@@ -1,0 +1,217 @@
+........................................................................ [ 20%]
+........................................................................ [ 40%]
+...........................F..........................F................. [ 60%]
+.....F.................................................................. [ 80%]
+.................................ssssss....................F...........  [100%]
+=================================== FAILURES ===================================
+___________ test_shipped_validation_file_matches_a_fresh_calculation ___________
+
+    def test_shipped_validation_file_matches_a_fresh_calculation():
+        shipped = validation.validation()
+        assert shipped["calculated"] == "shipped with this version" and len(shipped["networks"]) == 3
+        assert all(n["passed"] == n["total"] == 6 for n in shipped["networks"])
+        fresh = validation.validate("five_house_v1")
+>       assert fresh == next(n for n in shipped["networks"] if n["network"] == "five_house_v1")
+E       AssertionError: assert {'cable_m': 4...', ...}], ...} == {'cable_m': 4...', ...}], ...}
+E         
+E         Omitting 13 identical items, use -vv to show
+E         Differing items:
+E         {'checks': [{'detail': 'Source + solar − demand − losses, largest remainder over the base cases.', 'key': 'power_balan...nd identical study hash.', 'key': 'reproducible', 'pass': True, 'title': 'The same input gives the same result', ...}]} != {'checks': [{'detail': 'Source + solar − demand − losses, largest remainder over the base cases.', 'key': 'power_balan...nd identical study hash.', 'key': 'reproducible', 'pass': True, 'title': 'The same input gives the same result', ...}]}
+E         Use -v to get more diff
+
+tests/test_networks_day_validation.py:130: AssertionError
+_________________ test_profile_endpoint_is_owned_and_versioned _________________
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-0/test_profile_endpoint_is_owned0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f20a8680ad0>
+
+    def test_profile_endpoint_is_owned_and_versioned(tmp_path, monkeypatch):
+        client = TestClient(create_app(tmp_path / 'db.sqlite3'))
+        client.post('/api/auth/register', json={'username': 'alice', 'password': 'profile-test-password'})
+        doc = client.post('/api/grid-projects', json={'name': 'Day', 'network_id': 'simbench_urban6_v1', 'assumption': 'default'}).json()
+        pid = doc['project']['id']
+        captured = {}
+        def run(file, n, k, rid, *args):
+            captured.update(n=n, k=k, rid=rid)
+            return {'status': 'complete', 'context': {'version': n, 'step': k}}
+        monkeypatch.setattr(project_profiles, 'simulate', run)
+>       assert client.get(f'/api/grid-projects/{pid}/profiles?request_id=R1&version=0&step=0').status_code == 200
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_project_profiles.py:65: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/starlette/testclient.py:483: in get
+    return super().get(
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/httpx/_client.py:1053: in get
+    return self.request(
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/starlette/testclient.py:455: in request
+    return super().request(
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/httpx/_client.py:825: in request
+    return self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/httpx/_client.py:914: in send
+    response = self._send_handling_auth(
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/httpx/_client.py:942: in _send_handling_auth
+    response = self._send_handling_redirects(
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/httpx/_client.py:979: in _send_handling_redirects
+    response = self._send_single_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/httpx/_client.py:1014: in _send_single_request
+    response = transport.handle_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/starlette/testclient.py:354: in handle_request
+    raise exc
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/starlette/testclient.py:351: in handle_request
+    portal.call(self.app, scope, receive, send)
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/anyio/from_thread.py:338: in call
+    return cast(T_Retval, self.start_task_soon(func, *args).result())
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/concurrent/futures/_base.py:456: in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/concurrent/futures/_base.py:401: in __get_result
+    raise self._exception
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/anyio/from_thread.py:263: in _call_func
+    retval = await retval_or_awaitable
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/fastapi/applications.py:1163: in __call__
+    await super().__call__(scope, receive, send)
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/starlette/applications.py:96: in __call__
+    await self.middleware_stack(scope, receive, send)
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/starlette/middleware/errors.py:186: in __call__
+    raise exc
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/starlette/middleware/errors.py:164: in __call__
+    await self.app(scope, receive, _send)
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/starlette/middleware/base.py:193: in __call__
+    response = await self.dispatch_func(request, call_next)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/gridform/api.py:342: in scope_workspace
+    response = await call_next(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/starlette/middleware/base.py:168: in call_next
+    raise app_exc from app_exc.__cause__ or app_exc.__context__
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/starlette/middleware/base.py:144: in coro
+    await self.app(scope, receive_or_disconnect, send_no_error)
+src/gridform/api.py:279: in __call__
+    await self.app(scope, counted_receive, guarded_send)
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/starlette/middleware/exceptions.py:63: in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/starlette/_exception_handler.py:53: in wrapped_app
+    raise exc
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/starlette/_exception_handler.py:42: in wrapped_app
+    await app(scope, receive, sender)
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/fastapi/middleware/asyncexitstack.py:18: in __call__
+    await self.app(scope, receive, send)
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/starlette/routing.py:670: in __call__
+    await self.middleware_stack(scope, receive, send)
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/fastapi/routing.py:2734: in app
+    await route.handle(scope, receive, send)
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/fastapi/routing.py:1281: in handle
+    await super().handle(scope, receive, send)
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/starlette/routing.py:280: in handle
+    await self.app(scope, receive, send)
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/fastapi/routing.py:158: in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/starlette/_exception_handler.py:53: in wrapped_app
+    raise exc
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/starlette/_exception_handler.py:42: in wrapped_app
+    await app(scope, receive, sender)
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/fastapi/routing.py:144: in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/fastapi/routing.py:706: in app
+    raw_response = await run_endpoint_function(
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/fastapi/routing.py:354: in run_endpoint_function
+    return await run_in_threadpool(dependant.call, **values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/starlette/concurrency.py:34: in run_in_threadpool
+    return await anyio.to_thread.run_sync(func)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/anyio/to_thread.py:65: in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/anyio/_backends/_asyncio.py:2641: in run_sync_in_worker_thread
+    return await future
+           ^^^^^^^^^^^^
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/anyio/_backends/_asyncio.py:1033: in run
+    result = context.run(func, *args)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+src/gridform/api.py:894: in grid_project_profiles
+    return save_research_run(user, project_id, file, 'profiles',
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+user = {'id': 'ea86fb91-9beb-42dd-b8e4-65b5d996596e', 'username': 'alice'}
+project_id = 'b2d989b7-b1e2-47f7-abe4-61c8611920c8'
+file = {'app_version': '0.8.0', 'format': 'gridform-project', 'project': {'assumption': 'default', 'name': 'Day', 'network_id': 'simbench_urban6_v1'}, 'version': 1, ...}
+study_type = 'profiles'
+parameters = {'basis': 'granted', 'day': 'auto', 'demand_scale': 1.0, 'ev_energy_kwh': 30.0, ...}
+result = {'status': 'complete'}
+
+    def save_research_run(user, project_id, file, study_type, parameters, result):
+        context = result.get('context', result)
+>       n, k = context['version'], context['step']
+               ^^^^^^^^^^^^^^^^^^
+E       KeyError: 'version'
+
+src/gridform/api.py:813: KeyError
+______________ test_saved_research_survives_restart_and_is_owned _______________
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-0/test_saved_research_survives_r0')
+
+    def test_saved_research_survives_restart_and_is_owned(tmp_path):
+        from fastapi.testclient import TestClient
+        from gridform.api import create_app
+        path = tmp_path / 'saved.sqlite3'
+        with TestClient(create_app(path)) as client:
+            client.post('/api/auth/register',json={'username':'researcher','password':'correct-horse-battery'})
+            doc = client.post('/api/grid-projects',json={'name':'Research study','network_id':'five_house_v1','assumption':'default'}).json()
+            project_id = doc['project']['id']
+            result = client.post(f'/api/grid-projects/{project_id}/research',json={'homes':['house_3'],'powers_kw':[0,5]}).json()
+            run_id = result['saved_run']['id']
+            assert client.get('/api/studies').json()['studies'] == []
+            assert client.post(f'/api/studies/{run_id}/reproduce').status_code == 404
+        with TestClient(create_app(path)) as resumed:
+            resumed.post('/api/auth/login',json={'username':'researcher','password':'correct-horse-battery'})
+            runs = resumed.get(f'/api/grid-projects/{project_id}/research-runs?limit=1').json()['runs']
+            assert runs[0]['id'] == run_id
+            detail = resumed.get(f'/api/research-runs/{run_id}').json()
+            assert detail['result']['trials'] == result['trials']
+>           assert detail['input']['state'] == {key: doc['state'][key] for key in detail['input']['state']}
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           AssertionError: assert {'assumption'...irs': [], ...} == {'assumption'...ouse_v1', ...}
+E             
+E             Omitting 5 identical items, use -vv to show
+E             Right contains 2 more items:
+E             {'finalized': False,
+E              'steps': [{'kind': 'original', 'n': 0, 'note': '', 'title': 'Original grid'}]}
+E             Use -v to get more diff
+
+tests/test_project_research.py:110: AssertionError
+________________ test_study_hash_covers_the_equipment_catalogue ________________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f20bde86540>
+
+    def test_study_hash_covers_the_equipment_catalogue(monkeypatch):
+        study = StudyInput()
+        first = engine.assess(study)["provenance"]
+>       assert first["equipment_digest"] == engine.EQUIPMENT_DIGEST and first["engine_version"] == "0.7.1"
+E       AssertionError: assert ('896c3f7635b2...af079ac679ab0' == '896c3f7635b2...af079ac679ab0'
+E         
+E         Skipping 53 identical leading characters in diff, use -v to show
+E           079ac679ab0 and '0.8.0' == '0.7.1'
+E         
+E         - 0.7.1
+E         + 0.8.0)
+
+tests/test_transformer_catalogue.py:197: AssertionError
+=============================== warnings summary ===============================
+../../../../../../opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/fastapi/testclient.py:1
+  /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_networks_day_validation.py::test_shipped_validation_file_matches_a_fresh_calculation
+FAILED tests/test_project_profiles.py::test_profile_endpoint_is_owned_and_versioned
+FAILED tests/test_project_research.py::test_saved_research_survives_restart_and_is_owned
+FAILED tests/test_transformer_catalogue.py::test_study_hash_covers_the_equipment_catalogue
+4 failed, 349 passed, 6 skipped, 1 warning in 722.97s (0:12:02)

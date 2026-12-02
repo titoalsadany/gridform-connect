@@ -1,0 +1,84 @@
+{
+  "solver": "pandapower",
+  "solver_settings": {
+    "algorithm": "nr",
+    "calculate_voltage_angles": true,
+    "init": "flat",
+    "max_iteration": 30,
+    "tolerance_mva": 1e-10,
+    "trafo_model": "t",
+    "trafo_loading": "current",
+    "numba": false
+  },
+  "results": {
+    "bus": [
+      {
+        "name": "Supply_400V",
+        "vm_pu": 1.0,
+        "va_degree": 0.0
+      },
+      {
+        "name": "Home_400V",
+        "vm_pu": 0.9984761453841761,
+        "va_degree": -0.016917387315498092
+      }
+    ],
+    "line": [
+      {
+        "name": "Cable_100m",
+        "loading_percent": 5.985947843456103,
+        "i_from_ka": 0.016160982992918425,
+        "i_to_ka": 0.01616205917733148,
+        "pl_mw": 1.6196688456916047e-05
+      }
+    ],
+    "trafo": [],
+    "ext_grid": [
+      {
+        "name": "Supply",
+        "p_mw": 0.011016196647371856,
+        "q_mvar": 0.0020021362713822377
+      }
+    ]
+  },
+  "summary": {
+    "status": "ok",
+    "within_limits": true,
+    "buses": [
+      {
+        "id": "Supply_400V",
+        "vm_pu": 1.0
+      },
+      {
+        "id": "Home_400V",
+        "vm_pu": 0.9984761453841761
+      }
+    ],
+    "lines": [
+      {
+        "id": "Cable_100m",
+        "loading_percent": 5.985947843456103,
+        "current_a": 16.16205917733148,
+        "loss_kw": 0.016196688456916047
+      }
+    ],
+    "transformers": [],
+    "violations": [],
+    "controlling_constraint": {
+      "element": "Supply_400V",
+      "kind": "voltage_high",
+      "value": 1.0,
+      "limit": 1.05,
+      "unit": "pu",
+      "margin": 0.050000000000000044,
+      "normalized_margin": 0.04761904761904766
+    },
+    "power_balance": {
+      "source_kw": 11.016196647371856,
+      "load_kw": 11.0,
+      "generation_kw": 0.0,
+      "loss_kw": 0.016196688456916047,
+      "residual_kw": -4.1085059604428764e-08
+    }
+  }
+}

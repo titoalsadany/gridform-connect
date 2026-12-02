@@ -1,0 +1,213 @@
+{
+ "source_code": "1-LV-rural3--1-sw",
+ "simbench_version": "1.6.1",
+ "scenario": {
+  "simbench": 1,
+  "year": 2024
+ },
+ "load_cases": {
+  "hL": {
+   "pload": 1.0,
+   "qload": 1.0,
+   "Wind_p": 0.0,
+   "PV_p": 0.0,
+   "RES_p": 0.0,
+   "Slack_vm": 0.965
+  },
+  "lPV": {
+   "pload": 0.1,
+   "qload": 0.122543,
+   "Wind_p": 0.85,
+   "PV_p": 0.95,
+   "RES_p": 1.0,
+   "Slack_vm": 1.055
+  }
+ },
+ "loadcases": {
+  "hL": {
+   "pload": 1.0,
+   "qload": 1.0,
+   "Wind_p": 0.0,
+   "PV_p": 0.0,
+   "RES_p": 0.0,
+   "Slack_vm": 0.965
+  },
+  "n1": {
+   "pload": 1.0,
+   "qload": 1.0,
+   "Wind_p": 0.0,
+   "PV_p": 0.0,
+   "RES_p": 0.0,
+   "Slack_vm": 0.965
+  },
+  "hW": {
+   "pload": 1.0,
+   "qload": 1.0,
+   "Wind_p": 1.0,
+   "PV_p": 0.8,
+   "RES_p": 1.0,
+   "Slack_vm": 0.965
+  },
+  "hPV": {
+   "pload": 1.0,
+   "qload": 1.0,
+   "Wind_p": 0.85,
+   "PV_p": 0.95,
+   "RES_p": 1.0,
+   "Slack_vm": 0.965
+  },
+  "lW": {
+   "pload": 0.1,
+   "qload": 0.122543,
+   "Wind_p": 1.0,
+   "PV_p": 0.8,
+   "RES_p": 1.0,
+   "Slack_vm": 1.055
+  },
+  "lPV": {
+   "pload": 0.1,
+   "qload": 0.122543,
+   "Wind_p": 0.85,
+   "PV_p": 0.95,
+   "RES_p": 1.0,
+   "Slack_vm": 1.055
+  }
+ },
+ "storage": [
+  {
+   "bus": "home_3",
+   "p_kw": 5.8,
+   "e_kwh": 11.6,
+   "profile": "Storage_PV4_H0-C",
+   "type": "PV_Storage"
+  },
+  {
+   "bus": "home_5",
+   "p_kw": 5.8,
+   "e_kwh": 11.6,
+   "profile": "Storage_PV7_H0-C",
+   "type": "PV_Storage"
+  },
+  {
+   "bus": "home_17",
+   "p_kw": 6.5,
+   "e_kwh": 13.0,
+   "profile": "Storage_PV3_H0-B",
+   "type": "PV_Storage"
+  },
+  {
+   "bus": "home_18",
+   "p_kw": 10.3,
+   "e_kwh": 20.5,
+   "profile": "Storage_PV3_H0-A",
+   "type": "PV_Storage"
+  },
+  {
+   "bus": "home_19",
+   "p_kw": 10.3,
+   "e_kwh": 20.5,
+   "profile": "Storage_PV3_H0-A",
+   "type": "PV_Storage"
+  },
+  {
+   "bus": "home_26",
+   "p_kw": 2.8,
+   "e_kwh": 5.6,
+   "profile": "Storage_PV4_H0-L",
+   "type": "PV_Storage"
+  },
+  {
+   "bus": "home_32",
+   "p_kw": 3.4,
+   "e_kwh": 6.8,
+   "profile": "Storage_PV4_H0-G",
+   "type": "PV_Storage"
+  },
+  {
+   "bus": "home_34",
+   "p_kw": 3.4,
+   "e_kwh": 6.8,
+   "profile": "Storage_PV3_H0-G",
+   "type": "PV_Storage"
+  },
+  {
+   "bus": "home_43",
+   "p_kw": 3.4,
+   "e_kwh": 6.8,
+   "profile": "Storage_PV4_H0-G",
+   "type": "PV_Storage"
+  },
+  {
+   "bus": "home_54",
+   "p_kw": 5.8,
+   "e_kwh": 11.6,
+   "profile": "Storage_PV1_H0-C",
+   "type": "PV_Storage"
+  },
+  {
+   "bus": "home_74",
+   "p_kw": 5.1,
+   "e_kwh": 10.3,
+   "profile": "Storage_PV4_H0-G",
+   "type": "PV_Storage"
+  },
+  {
+   "bus": "home_75",
+   "p_kw": 4.3,
+   "e_kwh": 8.7,
+   "profile": "Storage_PV7_H0-B",
+   "type": "PV_Storage"
+  },
+  {
+   "bus": "home_87",
+   "p_kw": 4.2,
+   "e_kwh": 8.3,
+   "profile": "Storage_PV7_H0-L",
+   "type": "PV_Storage"
+  },
+  {
+   "bus": "home_117",
+   "p_kw": 6.5,
+   "e_kwh": 13.0,
+   "profile": "Storage_PV3_H0-B",
+   "type": "PV_Storage"
+  }
+ ],
+ "import_report": [
+  {
+   "check": "Load voltage-dependence columns",
+   "found": "145 loads without values",
+   "action": "Treated as constant-power loads (0 % constant impedance / current)."
+  },
+  {
+   "check": "Switches",
+   "found": "256 switches, all closed",
+   "action": "Removed; a closed switch does not change the calculation."
+  },
+  {
+   "check": "Line routes",
+   "found": "127 of 127 lines without a drawn route",
+   "action": "Drawn as straight segments between their two end points."
+  },
+  {
+   "check": "Bus coordinates",
+   "found": "129 of 129 buses have coordinates",
+   "action": "Used as published."
+  },
+  {
+   "check": "Home batteries",
+   "found": "14 PV home batteries (155 kWh)",
+   "action": "Kept as device data, not as load-flow elements: the study cases assume 0 kW from every battery."
+  }
+ ],
+ "counts": {
+  "buses": 129,
+  "homes": 118,
+  "customers": 145,
+  "junctions": 9,
+  "lines": 127,
+  "loads": 145,
+  "existing_pv": 25,
+  "storage": 14
+ }
+}

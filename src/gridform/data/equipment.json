@@ -1,0 +1,195 @@
+{
+ "description": "Distribution transformers a transformer_size measure installs (engine.apply_measures). One entry per reinforce.STANDARD_KVA size and primary voltage of the bundled networks (20/0.4 kV SimBench and five-house, 10/0.4 kV four-bus example). Each entry names the origin of its values in 'source'.",
+ "transformers": [
+  {
+   "id": "0.25 MVA 20/0.4 kV",
+   "sn_kva": 250,
+   "vn_hv_kv": 20.0,
+   "vn_lv_kv": 0.4,
+   "vk_percent": 6.0,
+   "vkr_percent": 1.44,
+   "pfe_kw": 0.8,
+   "i0_percent": 0.32,
+   "vector_group": "Yzn5",
+   "tap": {
+    "side": "hv",
+    "neutral": 0,
+    "min": -2,
+    "max": 2,
+    "step_percent": 2.5
+   },
+   "source": "pandapower 3.2.1 standard type '0.25 MVA 20/0.4 kV' (pandapower.std_types, basic_trafo_std_types); all electrical values and tap data as in that type."
+  },
+  {
+   "id": "0.4 MVA 20/0.4 kV",
+   "sn_kva": 400,
+   "vn_hv_kv": 20.0,
+   "vn_lv_kv": 0.4,
+   "vk_percent": 6.0,
+   "vkr_percent": 1.425,
+   "pfe_kw": 1.35,
+   "i0_percent": 0.3375,
+   "vector_group": "Dyn5",
+   "tap": {
+    "side": "hv",
+    "neutral": 0,
+    "min": -2,
+    "max": 2,
+    "step_percent": 2.5
+   },
+   "source": "pandapower 3.2.1 standard type '0.4 MVA 20/0.4 kV' (pandapower.std_types, basic_trafo_std_types); all electrical values and tap data as in that type."
+  },
+  {
+   "id": "0.63 MVA 20/0.4 kV",
+   "sn_kva": 630,
+   "vn_hv_kv": 20.0,
+   "vn_lv_kv": 0.4,
+   "vk_percent": 6.0,
+   "vkr_percent": 1.206,
+   "pfe_kw": 1.65,
+   "i0_percent": 0.2619,
+   "vector_group": "Dyn5",
+   "tap": {
+    "side": "hv",
+    "neutral": 0,
+    "min": -2,
+    "max": 2,
+    "step_percent": 2.5
+   },
+   "source": "pandapower 3.2.1 standard type '0.63 MVA 20/0.4 kV' (pandapower.std_types, basic_trafo_std_types); all electrical values and tap data as in that type."
+  },
+  {
+   "id": "0.8 MVA 20/0.4 kV Ecodesign Tier 2",
+   "sn_kva": 800,
+   "vn_hv_kv": 20.0,
+   "vn_lv_kv": 0.4,
+   "vk_percent": 6.0,
+   "vkr_percent": 0.75,
+   "pfe_kw": 0.585,
+   "i0_percent": 0.2619,
+   "vector_group": "Dyn5",
+   "tap": {
+    "side": "hv",
+    "neutral": 0,
+    "min": -2,
+    "max": 2,
+    "step_percent": 2.5
+   },
+   "source": "pfe_kw = P0 585 W and vkr_percent = Pk/Sn*100 with Pk 6000 W: Regulation (EU) No 548/2014, Annex I, Table I.1 (liquid-immersed, one winding Um <= 24 kV, other Um <= 1.1 kV), Tier 2 from 1 July 2021 = EN 50588-1 loss classes Ak / Ao-10%. vk_percent 6 %, vector group Dyn5, tap +/-2 x 2.5 % on HV: Siemens 'Planungsdaten fuer Oel-gekuehlte Transformatoren (EU-Verordnung Nr. 548/2014)', status 11/16 (800 kVA, 20 kV row). i0_percent: ASSUMPTION, no published value found; carried over from pandapower 3.2.1 '0.63 MVA 20/0.4 kV' (the magnetising current hardly affects the load flow)."
+  },
+  {
+   "id": "1 MVA 20/0.4 kV Ecodesign Tier 2",
+   "sn_kva": 1000,
+   "vn_hv_kv": 20.0,
+   "vn_lv_kv": 0.4,
+   "vk_percent": 6.0,
+   "vkr_percent": 0.76,
+   "pfe_kw": 0.693,
+   "i0_percent": 0.2619,
+   "vector_group": "Dyn5",
+   "tap": {
+    "side": "hv",
+    "neutral": 0,
+    "min": -2,
+    "max": 2,
+    "step_percent": 2.5
+   },
+   "source": "pfe_kw = P0 693 W and vkr_percent = Pk/Sn*100 with Pk 7600 W: Regulation (EU) No 548/2014, Annex I, Table I.1 (liquid-immersed, one winding Um <= 24 kV, other Um <= 1.1 kV), Tier 2 from 1 July 2021 = EN 50588-1 loss classes Ak / Ao-10%. vk_percent 6 %, vector group Dyn5, tap +/-2 x 2.5 % on HV: Siemens 'Planungsdaten fuer Oel-gekuehlte Transformatoren (EU-Verordnung Nr. 548/2014)', status 11/16 (1000 kVA, 20 kV row). i0_percent: ASSUMPTION, no published value found; carried over from pandapower 3.2.1 '0.63 MVA 20/0.4 kV' (the magnetising current hardly affects the load flow)."
+  },
+  {
+   "id": "0.25 MVA 10/0.4 kV",
+   "sn_kva": 250,
+   "vn_hv_kv": 10.0,
+   "vn_lv_kv": 0.4,
+   "vk_percent": 4.0,
+   "vkr_percent": 1.2,
+   "pfe_kw": 0.6,
+   "i0_percent": 0.24,
+   "vector_group": "Dyn5",
+   "tap": {
+    "side": "hv",
+    "neutral": 0,
+    "min": -2,
+    "max": 2,
+    "step_percent": 2.5
+   },
+   "source": "pandapower 3.2.1 standard type '0.25 MVA 10/0.4 kV' (pandapower.std_types, basic_trafo_std_types); all electrical values and tap data as in that type."
+  },
+  {
+   "id": "0.4 MVA 10/0.4 kV",
+   "sn_kva": 400,
+   "vn_hv_kv": 10.0,
+   "vn_lv_kv": 0.4,
+   "vk_percent": 4.0,
+   "vkr_percent": 1.325,
+   "pfe_kw": 0.95,
+   "i0_percent": 0.2375,
+   "vector_group": "Dyn5",
+   "tap": {
+    "side": "hv",
+    "neutral": 0,
+    "min": -2,
+    "max": 2,
+    "step_percent": 2.5
+   },
+   "source": "pandapower 3.2.1 standard type '0.4 MVA 10/0.4 kV' (pandapower.std_types, basic_trafo_std_types); all electrical values and tap data as in that type."
+  },
+  {
+   "id": "0.63 MVA 10/0.4 kV",
+   "sn_kva": 630,
+   "vn_hv_kv": 10.0,
+   "vn_lv_kv": 0.4,
+   "vk_percent": 4.0,
+   "vkr_percent": 1.0794,
+   "pfe_kw": 1.18,
+   "i0_percent": 0.1873,
+   "vector_group": "Dyn5",
+   "tap": {
+    "side": "hv",
+    "neutral": 0,
+    "min": -2,
+    "max": 2,
+    "step_percent": 2.5
+   },
+   "source": "pandapower 3.2.1 standard type '0.63 MVA 10/0.4 kV' (pandapower.std_types, basic_trafo_std_types); all electrical values and tap data as in that type."
+  },
+  {
+   "id": "0.8 MVA 10/0.4 kV Ecodesign Tier 2",
+   "sn_kva": 800,
+   "vn_hv_kv": 10.0,
+   "vn_lv_kv": 0.4,
+   "vk_percent": 6.0,
+   "vkr_percent": 0.75,
+   "pfe_kw": 0.585,
+   "i0_percent": 0.1873,
+   "vector_group": "Dyn5",
+   "tap": {
+    "side": "hv",
+    "neutral": 0,
+    "min": -2,
+    "max": 2,
+    "step_percent": 2.5
+   },
+   "source": "pfe_kw = P0 585 W and vkr_percent = Pk/Sn*100 with Pk 6000 W: Regulation (EU) No 548/2014, Annex I, Table I.1 (liquid-immersed, one winding Um <= 24 kV, other Um <= 1.1 kV), Tier 2 from 1 July 2021 = EN 50588-1 loss classes Ak / Ao-10%. vk_percent 6 %, vector group Dyn5, tap +/-2 x 2.5 % on HV: Siemens 'Planungsdaten fuer Oel-gekuehlte Transformatoren (EU-Verordnung Nr. 548/2014)', status 11/16 (800 kVA, 10 kV row). i0_percent: ASSUMPTION, no published value found; carried over from pandapower 3.2.1 '0.63 MVA 10/0.4 kV' (the magnetising current hardly affects the load flow)."
+  },
+  {
+   "id": "1 MVA 10/0.4 kV Ecodesign Tier 2",
+   "sn_kva": 1000,
+   "vn_hv_kv": 10.0,
+   "vn_lv_kv": 0.4,
+   "vk_percent": 6.0,
+   "vkr_percent": 0.76,
+   "pfe_kw": 0.693,
+   "i0_percent": 0.1873,
+   "vector_group": "Dyn5",
+   "tap": {
+    "side": "hv",
+    "neutral": 0,
+    "min": -2,
+    "max": 2,
+    "step_percent": 2.5
+   },
+   "source": "pfe_kw = P0 693 W and vkr_percent = Pk/Sn*100 with Pk 7600 W: Regulation (EU) No 548/2014, Annex I, Table I.1 (liquid-immersed, one winding Um <= 24 kV, other Um <= 1.1 kV), Tier 2 from 1 July 2021 = EN 50588-1 loss classes Ak / Ao-10%. vk_percent 6 %, vector group Dyn5, tap +/-2 x 2.5 % on HV: Siemens 'Planungsdaten fuer Oel-gekuehlte Transformatoren (EU-Verordnung Nr. 548/2014)', status 11/16 (1000 kVA, 10 kV row). i0_percent: ASSUMPTION, no published value found; carried over from pandapower 3.2.1 '0.63 MVA 10/0.4 kV' (the magnetising current hardly affects the load flow)."
+  }
+ ]
+}

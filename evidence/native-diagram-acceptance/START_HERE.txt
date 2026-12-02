@@ -1,0 +1,24 @@
+GRIDFORM native diagram acceptance — import the minimal case first
+
+1. File > Import > DGS Format. Select 00_Minimal_Diagram.dgs.
+2. Import into a new project with a unique project name. Do not overwrite your work.
+3. Activate its grid and study case if prompted.
+4. Open Data Manager > Network Model > Diagrams.
+5. Open GRIDFORM single-line diagram. Use Fit to window if needed.
+6. Confirm two busbars, one source, one cable and one load appear, connected.
+7. Select and move one symbol to confirm it is editable. Do not change electrical parameters.
+8. Run balanced AC load flow. Automatic transformer taps OFF; 20 C cable resistance;
+   constant-PQ loads; load/generation scaling 100 percent.
+9. Print Home_400V voltage magnitude with enough decimals and compare the expected JSON.
+10. Send the diagram screenshot, import messages and printed result to continue acceptance.
+
+If import fails, retain the messages. The matching electrical-only file is the
+fallback and should be imported into a separate new project.
+After case 00 works, repeat 01, 02 and 03 in separate projects. Solar uses a
+negative PQ load, so its native symbol is a load; this is intentional.
+The external-grid symbol d_net is observed in an upstream fixture from a newer
+export target; acceptance in your installation is still required. Other symbol
+names and the graphical table fields are observed in the supplied IEEE reference.
+The diagram uses native installation label defaults. Dense-network readability
+and cross-target rendering are not established by structural tests.
+No automatic script is executed and no existing project is modified by this pack.

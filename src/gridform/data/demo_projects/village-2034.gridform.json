@@ -1,0 +1,127 @@
+{
+ "format": "gridform-project",
+ "version": 1,
+ "app_version": "0.7.1",
+ "project": {
+  "name": "Village 2034",
+  "network_id": "simbench_rural3_2034_v1",
+  "assumption": "default"
+ },
+ "versions": [
+  {
+   "n": 0,
+   "note": "Project created",
+   "created_at": "2026-12-01T14:26:58+00:00",
+   "state": {
+    "network_id": "simbench_rural3_2034_v1",
+    "assumption": "default",
+    "repairs": [],
+    "requests": [],
+    "decisions": {},
+    "steps": [
+     {
+      "n": 0,
+      "kind": "original",
+      "title": "Original grid",
+      "note": ""
+     }
+    ],
+    "finalized": false
+   }
+  },
+  {
+   "n": 1,
+   "note": "Grid repair: Replace the transformer with a 630 kVA unit",
+   "created_at": "2026-12-01T14:27:58+00:00",
+   "state": {
+    "network_id": "simbench_rural3_2034_v1",
+    "assumption": "default",
+    "repairs": [
+     {
+      "measure": {
+       "kind": "transformer_size",
+       "steps": 0,
+       "to_bus": null,
+       "sn_kva": 630
+      },
+      "reason": "grid",
+      "cost_eur": 18000.0,
+      "for_request": null
+     }
+    ],
+    "requests": [],
+    "decisions": {},
+    "steps": [
+     {
+      "n": 0,
+      "kind": "original",
+      "title": "Original grid",
+      "note": ""
+     },
+     {
+      "n": 1,
+      "kind": "repair",
+      "title": "Replace the transformer with a 630 kVA unit",
+      "note": ""
+     }
+    ],
+    "finalized": false
+   }
+  },
+  {
+   "n": 2,
+   "note": "Grid repair: Lay a second cable from the station to House 73",
+   "created_at": "2026-12-01T14:28:58+00:00",
+   "state": {
+    "network_id": "simbench_rural3_2034_v1",
+    "assumption": "default",
+    "repairs": [
+     {
+      "measure": {
+       "kind": "transformer_size",
+       "steps": 0,
+       "to_bus": null,
+       "sn_kva": 630
+      },
+      "reason": "grid",
+      "cost_eur": 18000.0,
+      "for_request": null
+     },
+     {
+      "measure": {
+       "kind": "parallel_cable",
+       "steps": 0,
+       "to_bus": "home_73"
+      },
+      "reason": "grid",
+      "cost_eur": 35772.0,
+      "for_request": null
+     }
+    ],
+    "requests": [],
+    "decisions": {},
+    "steps": [
+     {
+      "n": 0,
+      "kind": "original",
+      "title": "Original grid",
+      "note": ""
+     },
+     {
+      "n": 1,
+      "kind": "repair",
+      "title": "Replace the transformer with a 630 kVA unit",
+      "note": ""
+     },
+     {
+      "n": 2,
+      "kind": "repair",
+      "title": "Lay a second cable from the station to House 73",
+      "note": ""
+     }
+    ],
+    "finalized": false
+   }
+  }
+ ]
+}

@@ -1,0 +1,22 @@
+* GRIDFORM experimental balanced snapshot; external acceptance pending
+$$General;ID(a:40);Descr(a:40);Val(a:40)
+g1;Version;5.0
+g2;Source;GFM
+$$ElmNet;ID(a:40);loc_name(a:40)
+net;GF_Native_00_Minimal_Diagram
+$$ElmTerm;ID(a:40);loc_name(a:40);fold_id(p);iUsage(i);uknom(r)
+b0;Supply_400V;net;0;0.4
+b1;Home_400V;net;0;0.4
+$$TypLne;ID(a:40);loc_name(a:40);uline(r);sline(r);rline(r);xline(r);cline(r);nlnph(i);nneutral(i)
+lt0;lt0;0.4;0.27;0.2067;0.0804248;0.83;3;0
+$$ElmLne;ID(a:40);loc_name(a:40);fold_id(p);typ_id(p);dline(r);fline(r)
+ln0_0;Cable_100m;net;lt0;0.1;1
+$$ElmXnet;ID(a:40);loc_name(a:40);fold_id(p);bustp(a:2);usetp(r);phiini(r)
+src0;Supply;net;SL;1;0
+$$ElmLod;ID(a:40);loc_name(a:40);fold_id(p);plini(r);qlini(r);scale0(r)
+load0;Home_Load;net;0.011;0.002;1
+$$StaCubic;ID(a:40);loc_name(a:40);fold_id(p);obj_bus(i);obj_id(p)
+c0;c0;b0;0;ln0_0
+c1;c1;b1;1;ln0_0
+c2;c2;b0;0;src0
+c3;c3;b1;0;load0

@@ -1,0 +1,26 @@
+{
+  "repository_commit": "85ba867fed6159361a6f5f106e575b8428b3e388",
+  "inspected_on": "2026-12-02",
+  "files": [
+    {
+      "file": "veragrid_to_dgs.py",
+      "sha256": "10ac97bfb445cda61cc7e01a619ce4d833f23950c3c32f581773b8629577f839",
+      "bytes": 56323
+    },
+    {
+      "file": "schematic_auto_layout.py",
+      "sha256": "69508abc07607f8bed2550e25960db161a44cf86e62709bd66297ed93dce50fe",
+      "bytes": 62227
+    },
+    {
+      "file": "IEEE_14.dgs",
+      "sha256": "45b41944cdacf2be3d8be8443ff17da16ca20ff3d661c24a5f3eac619d357d30",
+      "bytes": 24793
+    },
+    {
+      "file": "ThreePhasePowerGroundedStar.dgs",
+      "sha256": "0b7345fcb71dc7a18a5489f7cecd59fadc08b9c577788891675112fd41cc1168",
+      "bytes": 5461
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GRIDFORM Connect</title>
+<meta name="description" content="Grid connection checks for a German low-voltage village network: power flow, hosting capacity and calculated fixes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="gf.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M2 8 11 3l9 5-9 5z" fill="#3DE0BE"/><path d="M2 13l9 5 9-5" fill="none" stroke="#3DE0BE" stroke-width="1.8"/></svg>GRIDFORM <span>Connect</span></div>
+  <label class="netpick"><span class="sr" data-i18n>Network</span><select id="net" aria-label="Network" data-i18n-aria-label></select></label>
+  <nav class="modes" id="modes" aria-label="Workspace" data-i18n-aria-label>
+    <button class="pj-nav" id="pj-nav" data-act="mode" data-v="projects" data-i18n hidden>Projects</button>
+    <button class="step" data-act="mode" data-v="requests" data-i18n><span class="step-n" aria-hidden="true">1</span>Requests</button>
+    <button class="step" data-act="mode" data-v="plan" data-i18n><span class="step-n" aria-hidden="true">2</span>Plan</button>
+    <button class="step" data-act="mode" data-v="report" data-i18n><span class="step-n" aria-hidden="true">3</span>Report</button>
+    <span class="more-wrap" id="more">
+      <button class="more-btn" id="more-btn" aria-haspopup="menu" aria-expanded="false" aria-controls="more-menu" data-i18n>More<span class="caret" aria-hidden="true">▾</span></button>
+      <span class="pop-menu" id="more-menu" role="menu" aria-label="More" data-i18n-aria-label hidden>
+        <button class="more" id="more-leave" role="menuitem" tabindex="-1" data-act="mode" data-v="requests" data-i18n>Leave project</button>
+        <button class="more" role="menuitem" tabindex="-1" data-act="mode" data-v="capacity" data-i18n>Capacity map</button>
+        <button class="more" role="menuitem" tabindex="-1" data-act="mode" data-v="grid" data-i18n>Grid data</button>
+        <button class="more" role="menuitem" tabindex="-1" data-act="mode" data-v="research" data-i18n>Research</button>
+        <button class="more" role="menuitem" tabindex="-1" data-act="mode" data-v="reference" data-i18n>Reference circuit</button>
+        <button class="more" role="menuitem" tabindex="-1" data-act="mode" data-v="learn" data-i18n>Learn</button>
+        <a class="more studio-link" role="menuitem" tabindex="-1" href="/studio.html" data-i18n>Planning Studio</a>
+      </span>
+    </span>
+    <span class="ind" aria-hidden="true"></span>
+  </nav>
+  <div class="actions">
+    <div class="langsw" id="langsw"></div>
+    <div class="filemenu" id="filemenu"></div>
+    <div class="account" id="account" hidden></div>
+  </div>
+  <div class="pjbar" id="pjbar" hidden></div>
+  <div class="progress" aria-hidden="true"><i></i></div>
+</header>
+<main class="shell">
+  <aside class="panel left" id="left" aria-label="List" data-i18n-aria-label></aside>
+  <section class="stage" id="stage" aria-label="3D network view" data-i18n-aria-label>
+    <div class="scene" id="scene"><p class="no3d-msg" data-i18n>3D is not available in this browser. Every result is still in the side panels.</p></div>
+    <div class="stage-top" id="stage-top"></div>
+    <div class="legend" id="legend"></div>
+    <details class="layers" id="layers" hidden></details>
+    <section class="inspector" id="inspector" aria-label="Home details" data-i18n-aria-label hidden></section>
+    <div class="nav3d" role="group" aria-label="View controls" data-i18n-aria-label>
+      <button data-act="cam" data-v="left" aria-label="Rotate left" title="Rotate left" data-i18n-aria-label data-i18n-title>⟲</button>
+      <button data-act="cam" data-v="right" aria-label="Rotate right" title="Rotate right" data-i18n-aria-label data-i18n-title>⟳</button>
+      <button data-act="cam" data-v="in" aria-label="Zoom in" title="Zoom in" data-i18n-aria-label data-i18n-title>+</button>
+      <button data-act="cam" data-v="out" aria-label="Zoom out" title="Zoom out" data-i18n-aria-label data-i18n-title>−</button>
+      <button data-act="cam" data-v="fit" aria-label="Show whole network" title="Show whole network" data-i18n-aria-label data-i18n-title>⤢</button>
+    </div>
+    <p class="hint" data-i18n>Drag to move · scroll to zoom · click a home</p>
+    <div class="tip" id="tip" hidden></div>
+    <div class="busytext" id="busytext" aria-live="polite"></div>
+  </section>
+  <aside class="panel right" id="right" aria-label="Details" data-i18n-aria-label></aside>
+</main>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+<input id="file" type="file" accept=".csv,.xlsx" hidden>
+<input id="netfile" type="file" accept=".json,.xlsx" hidden>
+<dialog id="dlg" aria-labelledby="dlg-title"></dialog>
+<script type="module" src="gf-app.js"></script>
+</body>
+</html>

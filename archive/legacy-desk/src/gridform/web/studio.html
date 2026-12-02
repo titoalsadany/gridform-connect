@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Planning Studio · GRIDFORM</title>
+<meta name="description" content="Compare grid capacity, charging service and staged investment in a reproducible low-voltage planning study.">
+<meta name="color-scheme" content="dark">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="studio.css">
+<script type="module" src="studio.js"></script>
+</head>
+<body>
+<header class="top">
+ <a class="brand" href="/studio.html"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M2 8 11 3l9 5-9 5z" fill="#3DE0BE"/><path d="M2 13l9 5 9-5" fill="none" stroke="#3DE0BE" stroke-width="1.8"/></svg>GRIDFORM <span>Connect</span></a>
+ <span class="studio-name">Planning Studio</span>
+ <div class="actions"><a class="btn" id="back-requests" href="/"><span aria-hidden="true">←</span> Back to Requests</a></div>
+</header>
+<main>
+ <div class="page-head">
+  <h1>Charging connection study</h1>
+  <p class="lede">Compare full-power charging, a shared site power limit, a new cable and both together, then record your decision.</p>
+ </div>
+ <div class="layout">
+  <div class="side">
+   <section class="card inputs" aria-labelledby="inputs-title">
+    <h2 id="inputs-title">Study inputs</h2>
+    <form id="case-form">
+     <label>Run label<input name="label" id="label" maxlength="60" placeholder="e.g. Base case" autocomplete="off"></label>
+     <fieldset><legend>Network</legend>
+      <label>Model<select name="network_id" id="network" required><option value="five_house_v1">Five-house teaching feeder</option></select></label>
+      <label>Connection point<select name="bus_id" id="bus" required><option value="house_5">House 5</option></select></label>
+     </fieldset>
+     <figure class="map"><div id="map" class="diagram"></div><figcaption id="map-label">Selected connection point</figcaption></figure>
+     <fieldset><legend>Charging demand</legend>
+      <div class="pair"><label>Vehicles today<input name="vehicles" type="number" required min="1" max="8" value="2"></label>
+      <label>Future vehicles<input name="future_vehicles" type="number" required min="1" max="8" value="4"></label></div>
+      <div class="pair"><label>Max per charger (kW)<input name="charger_kw" type="number" required min=".1" max="22" step=".1" value="11"></label>
+      <div class="field"><label for="energy_kwh">Energy per car (kWh) <span class="prov" data-prov="energy_kwh">assumed</span></label>
+       <input id="energy_kwh" name="energy_kwh" type="number" required min=".1" max="120" step=".1" value="12">
+       <label class="check"><input type="checkbox" name="measured" value="energy_kwh">Measured</label></div></div>
+      <div class="pair"><label>Site power cap (kW)<input name="managed_kw" type="number" required min=".1" max="176" step=".1" value="4"></label>
+      <label>Cap with new cable (kW)<input name="combined_kw" type="number" required min=".1" max="176" step=".1" value="6"></label></div>
+     </fieldset>
+     <fieldset class="windows"><legend>Parking windows <span class="prov" data-prov="windows">assumed</span></legend>
+      <p class="hint">When cars arrive and leave. Every window must deliver the energy target.</p>
+      <ol id="windows"></ol>
+      <div class="row-actions"><button type="button" id="add-window">Add window</button>
+      <label class="check"><input type="checkbox" name="measured" value="windows">Measured</label></div>
+     </fieldset>
+     <details><summary>Demand and cost assumptions</summary>
+      <div class="pair"><div class="field"><label for="demand_low">Low demand multiplier <span class="prov" data-prov="demand_low">assumed</span></label>
+       <input id="demand_low" name="demand_low" type="number" required min="0" max="2" step=".05" value=".8">
+       <label class="check"><input type="checkbox" name="measured" value="demand_low">Measured</label></div>
+      <div class="field"><label for="demand_high">High demand multiplier <span class="prov" data-prov="demand_high">assumed</span></label>
+       <input id="demand_high" name="demand_high" type="number" required min="0" max="2" step=".05" value="1.2">
+       <label class="check"><input type="checkbox" name="measured" value="demand_high">Measured</label></div></div>
+      <div class="field"><label for="cable_cost_eur">Cable cost (€) <span class="prov" data-prov="cable_cost_eur">assumed</span></label>
+       <input id="cable_cost_eur" name="cable_cost_eur" type="number" required min="0" max="10000000" value="12000">
+       <label class="check"><input type="checkbox" name="measured" value="cable_cost_eur">Measured</label></div>
+     </details>
+     <button class="primary" id="run" type="submit">Run comparison <span aria-hidden="true">↗</span></button>
+    </form>
+   </section>
+   <section class="card runs" aria-labelledby="runs-title">
+    <div class="runs-head"><h2 id="runs-title">Saved runs</h2><button type="button" id="compare-btn" disabled>Compare</button></div>
+    <p class="hint" id="runs-hint">Tick two or three finished runs to compare them.</p>
+    <ul id="runs" class="run-list"></ul>
+   </section>
+  </div>
+  <section class="card output" aria-labelledby="out-title">
+   <div class="out-head"><h2 id="out-title">Study results</h2><button id="cancel" type="button" hidden>Cancel run</button></div>
+   <p id="status" role="status">Run the example to see which options meet the grid limits and charging target.</p>
+   <section id="compare-view" aria-labelledby="compare-title" hidden></section>
+   <div id="results"></div>
+  </section>
+ </div>
+ <footer>GRIDFORM Connect · Engineering portfolio project</footer>
+</main>
+</body>
+</html>

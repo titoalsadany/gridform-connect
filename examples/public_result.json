@@ -1,0 +1,1170 @@
+{
+  "schema_version": "1.0",
+  "status": "ok",
+  "provenance": {
+    "study_hash": "b36399d9f0ecce2113c2d5b6629d86873a4212c59fe62597352b4acb415a5af9",
+    "input": {
+      "network_id": "four_bus_example_v1",
+      "request": {
+        "kind": "ev",
+        "bus_id": "benchmark_2",
+        "p_kw": 5.0,
+        "q_kvar": 0.0
+      },
+      "limits": {
+        "min_voltage_pu": 0.95,
+        "max_voltage_pu": 1.05,
+        "max_line_loading_percent": 100.0,
+        "max_transformer_loading_percent": 100.0
+      },
+      "uncertainty": {
+        "load_scale_min": 0.8,
+        "load_scale_max": 1.2,
+        "samples": 3
+      }
+    },
+    "network": {
+      "id": "four_bus_example_v1",
+      "name": "Public four-bus example",
+      "description": "Small public reference circuit; not a realistic German utility feeder.",
+      "source": "pandapower.networks.simple_four_bus_system (3.2.1)",
+      "source_url": "https://github.com/e2nIEE/pandapower/blob/v3.2.1/pandapower/networks/simple_pandapower_test_networks.py",
+      "license": "BSD-3-Clause (pandapower code); see THIRD_PARTY_NOTICES.md",
+      "model_hash": "a38dc4008370851a2c8ad054aa0e19aa2c6299d9689cc025cbee9832e122faae",
+      "buses": [
+        {
+          "id": "benchmark_0",
+          "vn_kv": 10.0,
+          "connectable": false
+        },
+        {
+          "id": "benchmark_1",
+          "vn_kv": 0.4,
+          "connectable": false
+        },
+        {
+          "id": "benchmark_2",
+          "vn_kv": 0.4,
+          "connectable": true
+        },
+        {
+          "id": "benchmark_3",
+          "vn_kv": 0.4,
+          "connectable": true
+        }
+      ],
+      "edges": [
+        {
+          "id": "line1",
+          "from": "benchmark_1",
+          "to": "benchmark_2",
+          "kind": "line"
+        },
+        {
+          "id": "line2",
+          "from": "benchmark_2",
+          "to": "benchmark_3",
+          "kind": "line"
+        },
+        {
+          "id": "transformer",
+          "from": "benchmark_0",
+          "to": "benchmark_1",
+          "kind": "transformer"
+        }
+      ],
+      "connection_buses": [
+        "benchmark_2",
+        "benchmark_3"
+      ],
+      "bus_count": 4,
+      "line_count": 2,
+      "transformer_count": 1,
+      "layout": "schematic"
+    },
+    "scenarios": [
+      {
+        "id": "high_demand",
+        "load_scale": 1.0,
+        "pv_scale": 0.0,
+        "description": "100% model household demand before uncertainty; no PV; EV at full rating."
+      },
+      {
+        "id": "high_generation",
+        "load_scale": 0.2,
+        "pv_scale": 1.0,
+        "description": "20% household demand before uncertainty; existing and requested PV at full rating; EV at full rating."
+      }
+    ],
+    "solver": {
+      "algorithm": "nr",
+      "calculate_voltage_angles": true,
+      "init": "dc",
+      "max_iteration": 30,
+      "tolerance_mva": 1e-10,
+      "trafo_model": "t",
+      "trafo_loading": "current",
+      "numba": false
+    },
+    "engine_version": "0.2.0",
+    "pandapower_version": "3.2.1",
+    "numpy_version": "2.5.4",
+    "python_version": "3.12.14"
+  },
+  "cases": [
+    {
+      "scenario": "high_demand",
+      "load_multiplier": 0.8,
+      "baseline": {
+        "status": "ok",
+        "within_limits": false,
+        "buses": [
+          {
+            "id": "benchmark_0",
+            "vm_pu": 1.0
+          },
+          {
+            "id": "benchmark_1",
+            "vm_pu": 0.9945586543173949
+          },
+          {
+            "id": "benchmark_2",
+            "vm_pu": 0.8749769928280712
+          },
+          {
+            "id": "benchmark_3",
+            "vm_pu": 0.813126411171181
+          }
+        ],
+        "lines": [
+          {
+            "id": "line1",
+            "loading_percent": 61.010538777975256,
+            "current_a": 86.63496506472485,
+            "loss_kw": 7.227737308785481
+          },
+          {
+            "id": "line2",
+            "loading_percent": 31.624448186643324,
+            "current_a": 44.906716425033515,
+            "loss_kw": 1.941913791748795
+          }
+        ],
+        "transformers": [
+          {
+            "id": "transformer",
+            "loading_percent": 24.237442762675563,
+            "loss_kw": 0.7713000366909167
+          }
+        ],
+        "violations": [
+          {
+            "element": "benchmark_2",
+            "kind": "voltage_low",
+            "value": 0.8749769928280712,
+            "limit": 0.95,
+            "unit": "pu",
+            "margin": -0.07502300717192878,
+            "normalized_margin": -0.07897158649676714
+          },
+          {
+            "element": "benchmark_3",
+            "kind": "voltage_low",
+            "value": 0.813126411171181,
+            "limit": 0.95,
+            "unit": "pu",
+            "margin": -0.13687358882881895,
+            "normalized_margin": -0.1440774619250726
+          }
+        ],
+        "controlling_constraint": {
+          "element": "benchmark_3",
+          "kind": "voltage_low",
+          "value": 0.813126411171181,
+          "limit": 0.95,
+          "unit": "pu",
+          "margin": -0.13687358882881895,
+          "normalized_margin": -0.1440774619250726
+        },
+        "power_balance": {
+          "source_kw": 57.94095113511344,
+          "load_kw": 48.0,
+          "generation_kw": 0.0,
+          "loss_kw": 9.940951137225193,
+          "residual_kw": -2.11175610331793e-09
+        }
+      },
+      "proposed": {
+        "status": "ok",
+        "within_limits": false,
+        "buses": [
+          {
+            "id": "benchmark_0",
+            "vm_pu": 1.0
+          },
+          {
+            "id": "benchmark_1",
+            "vm_pu": 0.9941867165358418
+          },
+          {
+            "id": "benchmark_2",
+            "vm_pu": 0.8608386782406181
+          },
+          {
+            "id": "benchmark_3",
+            "vm_pu": 0.7977965423734685
+          }
+        ],
+        "lines": [
+          {
+            "id": "line1",
+            "loading_percent": 67.74013289980988,
+            "current_a": 96.19098871773002,
+            "loss_kw": 8.91018404451325
+          },
+          {
+            "id": "line2",
+            "loading_percent": 32.23212020698277,
+            "current_a": 45.76961069391553,
+            "loss_kw": 2.0172628433272366
+          }
+        ],
+        "transformers": [
+          {
+            "id": "transformer",
+            "loading_percent": 26.887380246968295,
+            "loss_kw": 0.8115229717675088
+          }
+        ],
+        "violations": [
+          {
+            "element": "benchmark_2",
+            "kind": "voltage_low",
+            "value": 0.8608386782406181,
+            "limit": 0.95,
+            "unit": "pu",
+            "margin": -0.08916132175938185,
+            "normalized_margin": -0.09385402290461248
+          },
+          {
+            "element": "benchmark_3",
+            "kind": "voltage_low",
+            "value": 0.7977965423734685,
+            "limit": 0.95,
+            "unit": "pu",
+            "margin": -0.15220345762653142,
+            "normalized_margin": -0.16021416592266466
+          }
+        ],
+        "controlling_constraint": {
+          "element": "benchmark_3",
+          "kind": "voltage_low",
+          "value": 0.7977965423734685,
+          "limit": 0.95,
+          "unit": "pu",
+          "margin": -0.15220345762653142,
+          "normalized_margin": -0.16021416592266466
+        },
+        "power_balance": {
+          "source_kw": 64.7389698522407,
+          "load_kw": 53.0,
+          "generation_kw": 0.0,
+          "loss_kw": 11.738969859607995,
+          "residual_kw": -7.367294330151708e-09
+        }
+      },
+      "delta": {
+        "bus_voltage_pu": {
+          "benchmark_0": 0.0,
+          "benchmark_1": -0.0003719377815530889,
+          "benchmark_2": -0.014138314587453071,
+          "benchmark_3": -0.015329868797712476
+        },
+        "line_loading_percentage_points": {
+          "line1": 6.729594121834623,
+          "line2": 0.6076720203394466
+        },
+        "transformer_loading_percentage_points": {
+          "transformer": 2.6499374842927317
+        }
+      }
+    },
+    {
+      "scenario": "high_demand",
+      "load_multiplier": 1.0,
+      "baseline": {
+        "status": "ok",
+        "within_limits": false,
+        "buses": [
+          {
+            "id": "benchmark_0",
+            "vm_pu": 1.0
+          },
+          {
+            "id": "benchmark_1",
+            "vm_pu": 0.9928298754513367
+          },
+          {
+            "id": "benchmark_2",
+            "vm_pu": 0.8328748424097294
+          },
+          {
+            "id": "benchmark_3",
+            "vm_pu": 0.7488804933387218
+          }
+        ],
+        "lines": [
+          {
+            "id": "line1",
+            "loading_percent": 81.50982794382932,
+            "current_a": 115.74395568023762,
+            "loss_kw": 12.900770108214775
+          },
+          {
+            "id": "line2",
+            "loading_percent": 42.921858510815476,
+            "current_a": 60.94903908535797,
+            "loss_kw": 3.577232427362742
+          }
+        ],
+        "transformers": [
+          {
+            "id": "transformer",
+            "loading_percent": 32.304773218709514,
+            "loss_kw": 0.9065438245857149
+          }
+        ],
+        "violations": [
+          {
+            "element": "benchmark_2",
+            "kind": "voltage_low",
+            "value": 0.8328748424097294,
+            "limit": 0.95,
+            "unit": "pu",
+            "margin": -0.11712515759027053,
+            "normalized_margin": -0.12328963956870582
+          },
+          {
+            "element": "benchmark_3",
+            "kind": "voltage_low",
+            "value": 0.7488804933387218,
+            "limit": 0.95,
+            "unit": "pu",
+            "margin": -0.2011195066612782,
+            "normalized_margin": -0.21170474385397706
+          }
+        ],
+        "controlling_constraint": {
+          "element": "benchmark_3",
+          "kind": "voltage_low",
+          "value": 0.7488804933387218,
+          "limit": 0.95,
+          "unit": "pu",
+          "margin": -0.2011195066612782,
+          "normalized_margin": -0.21170474385397706
+        },
+        "power_balance": {
+          "source_kw": 77.3845463601639,
+          "load_kw": 60.0,
+          "generation_kw": 0.0,
+          "loss_kw": 17.384546360163235,
+          "residual_kw": 6.608047442568932e-13
+        }
+      },
+      "proposed": {
+        "status": "ok",
+        "within_limits": false,
+        "buses": [
+          {
+            "id": "benchmark_0",
+            "vm_pu": 1.0
+          },
+          {
+            "id": "benchmark_1",
+            "vm_pu": 0.9923821862069441
+          },
+          {
+            "id": "benchmark_2",
+            "vm_pu": 0.8165165189640843
+          },
+          {
+            "id": "benchmark_3",
+            "vm_pu": 0.7303879091046744
+          }
+        ],
+        "lines": [
+          {
+            "id": "line1",
+            "loading_percent": 89.31570052132803,
+            "current_a": 126.82829474028578,
+            "loss_kw": 15.490039061819422
+          },
+          {
+            "id": "line2",
+            "loading_percent": 44.00859074460353,
+            "current_a": 62.49219885733701,
+            "loss_kw": 3.760673866130968
+          }
+        ],
+        "transformers": [
+          {
+            "id": "transformer",
+            "loading_percent": 35.377854186467026,
+            "loss_kw": 0.9684457432173055
+          }
+        ],
+        "violations": [
+          {
+            "element": "benchmark_2",
+            "kind": "voltage_low",
+            "value": 0.8165165189640843,
+            "limit": 0.95,
+            "unit": "pu",
+            "margin": -0.13348348103591567,
+            "normalized_margin": -0.14050892740622703
+          },
+          {
+            "element": "benchmark_3",
+            "kind": "voltage_low",
+            "value": 0.7303879091046744,
+            "limit": 0.95,
+            "unit": "pu",
+            "margin": -0.21961209089532552,
+            "normalized_margin": -0.2311706219950795
+          }
+        ],
+        "controlling_constraint": {
+          "element": "benchmark_3",
+          "kind": "voltage_low",
+          "value": 0.7303879091046744,
+          "limit": 0.95,
+          "unit": "pu",
+          "margin": -0.21961209089532552,
+          "normalized_margin": -0.2311706219950795
+        },
+        "power_balance": {
+          "source_kw": 85.21915867116725,
+          "load_kw": 65.0,
+          "generation_kw": 0.0,
+          "loss_kw": 20.219158671167694,
+          "residual_kw": -4.440892098500626e-13
+        }
+      },
+      "delta": {
+        "bus_voltage_pu": {
+          "benchmark_0": 0.0,
+          "benchmark_1": -0.0004476892443926461,
+          "benchmark_2": -0.01635832344564514,
+          "benchmark_3": -0.018492584234047316
+        },
+        "line_loading_percentage_points": {
+          "line1": 7.805872577498704,
+          "line2": 1.0867322337880552
+        },
+        "transformer_loading_percentage_points": {
+          "transformer": 3.0730809677575124
+        }
+      }
+    },
+    {
+      "scenario": "high_demand",
+      "load_multiplier": 1.2,
+      "baseline": {
+        "status": "ok",
+        "within_limits": false,
+        "buses": [
+          {
+            "id": "benchmark_0",
+            "vm_pu": 1.0
+          },
+          {
+            "id": "benchmark_1",
+            "vm_pu": 0.9907256127011225
+          },
+          {
+            "id": "benchmark_2",
+            "vm_pu": 0.77975393486881
+          },
+          {
+            "id": "benchmark_3",
+            "vm_pu": 0.6663871562657672
+          }
+        ],
+        "lines": [
+          {
+            "id": "line1",
+            "loading_percent": 107.33724080661082,
+            "current_a": 152.41888194538737,
+            "loss_kw": 22.371686499640344
+          },
+          {
+            "id": "line2",
+            "loading_percent": 57.88228468836796,
+            "current_a": 82.19284425748249,
+            "loss_kw": 6.505577033538621
+          }
+        ],
+        "transformers": [
+          {
+            "id": "transformer",
+            "loading_percent": 42.46896381940362,
+            "loss_kw": 1.1325718936272127
+          }
+        ],
+        "violations": [
+          {
+            "element": "benchmark_2",
+            "kind": "voltage_low",
+            "value": 0.77975393486881,
+            "limit": 0.95,
+            "unit": "pu",
+            "margin": -0.17024606513119,
+            "normalized_margin": -0.17920638434862107
+          },
+          {
+            "element": "benchmark_3",
+            "kind": "voltage_low",
+            "value": 0.6663871562657672,
+            "limit": 0.95,
+            "unit": "pu",
+            "margin": -0.2836128437342328,
+            "normalized_margin": -0.29853983550971874
+          },
+          {
+            "element": "line1",
+            "kind": "line_loading",
+            "value": 107.33724080661082,
+            "limit": 100.0,
+            "unit": "%",
+            "margin": -7.337240806610822,
+            "normalized_margin": -0.07337240806610822
+          }
+        ],
+        "controlling_constraint": {
+          "element": "benchmark_3",
+          "kind": "voltage_low",
+          "value": 0.6663871562657672,
+          "limit": 0.95,
+          "unit": "pu",
+          "margin": -0.2836128437342328,
+          "normalized_margin": -0.29853983550971874
+        },
+        "power_balance": {
+          "source_kw": 102.00983542653019,
+          "load_kw": 72.0,
+          "generation_kw": 0.0,
+          "loss_kw": 30.00983542680618,
+          "residual_kw": -2.759925621376169e-10
+        }
+      },
+      "proposed": {
+        "status": "ok",
+        "within_limits": false,
+        "buses": [
+          {
+            "id": "benchmark_0",
+            "vm_pu": 1.0
+          },
+          {
+            "id": "benchmark_1",
+            "vm_pu": 0.9901172584821033
+          },
+          {
+            "id": "benchmark_2",
+            "vm_pu": 0.7586808395244908
+          },
+          {
+            "id": "benchmark_3",
+            "vm_pu": 0.64075686699743
+          }
+        ],
+        "lines": [
+          {
+            "id": "line1",
+            "loading_percent": 117.4310214231794,
+            "current_a": 166.75205042091474,
+            "loss_kw": 26.77715147910903
+          },
+          {
+            "id": "line2",
+            "loading_percent": 60.19757738706364,
+            "current_a": 85.48055988963036,
+            "loss_kw": 7.036442793519858
+          }
+        ],
+        "transformers": [
+          {
+            "id": "transformer",
+            "loading_percent": 46.4421088070905,
+            "loss_kw": 1.2378912235612716
+          }
+        ],
+        "violations": [
+          {
+            "element": "benchmark_2",
+            "kind": "voltage_low",
+            "value": 0.7586808395244908,
+            "limit": 0.95,
+            "unit": "pu",
+            "margin": -0.19131916047550912,
+            "normalized_margin": -0.20138858997422013
+          },
+          {
+            "element": "benchmark_3",
+            "kind": "voltage_low",
+            "value": 0.64075686699743,
+            "limit": 0.95,
+            "unit": "pu",
+            "margin": -0.30924313300257,
+            "normalized_margin": -0.32551908737112634
+          },
+          {
+            "element": "line1",
+            "kind": "line_loading",
+            "value": 117.4310214231794,
+            "limit": 100.0,
+            "unit": "%",
+            "margin": -17.431021423179402,
+            "normalized_margin": -0.17431021423179402
+          }
+        ],
+        "controlling_constraint": {
+          "element": "benchmark_3",
+          "kind": "voltage_low",
+          "value": 0.64075686699743,
+          "limit": 0.95,
+          "unit": "pu",
+          "margin": -0.30924313300257,
+          "normalized_margin": -0.32551908737112634
+        },
+        "power_balance": {
+          "source_kw": 112.05148549134903,
+          "load_kw": 77.0,
+          "generation_kw": 0.0,
+          "loss_kw": 35.05148549619016,
+          "residual_kw": -4.841133716126933e-09
+        }
+      },
+      "delta": {
+        "bus_voltage_pu": {
+          "benchmark_0": 0.0,
+          "benchmark_1": -0.0006083542190191693,
+          "benchmark_2": -0.021073095344319115,
+          "benchmark_3": -0.025630289268337214
+        },
+        "line_loading_percentage_points": {
+          "line1": 10.09378061656858,
+          "line2": 2.3152926986956786
+        },
+        "transformer_loading_percentage_points": {
+          "transformer": 3.9731449876868794
+        }
+      }
+    },
+    {
+      "scenario": "high_generation",
+      "load_multiplier": 0.8,
+      "baseline": {
+        "status": "ok",
+        "within_limits": false,
+        "buses": [
+          {
+            "id": "benchmark_0",
+            "vm_pu": 1.0
+          },
+          {
+            "id": "benchmark_1",
+            "vm_pu": 1.0016852612303504
+          },
+          {
+            "id": "benchmark_2",
+            "vm_pu": 1.0507671856166265
+          },
+          {
+            "id": "benchmark_3",
+            "vm_pu": 1.0699886813562627
+          }
+        ],
+        "lines": [
+          {
+            "id": "line1",
+            "loading_percent": 24.667787392209156,
+            "current_a": 35.028258096937,
+            "loss_kw": 1.1815421698134383
+          },
+          {
+            "id": "line2",
+            "loading_percent": 9.697405722115588,
+            "current_a": 13.770316125404134,
+            "loss_kw": 0.18260157382382453
+          }
+        ],
+        "transformers": [
+          {
+            "id": "transformer",
+            "loading_percent": 9.707315636291835,
+            "loss_kw": 0.6285875693342012
+          }
+        ],
+        "violations": [
+          {
+            "element": "benchmark_2",
+            "kind": "voltage_high",
+            "value": 1.0507671856166265,
+            "limit": 1.05,
+            "unit": "pu",
+            "margin": -0.0007671856166264757,
+            "normalized_margin": -0.000730652968215691
+          },
+          {
+            "element": "benchmark_3",
+            "kind": "voltage_high",
+            "value": 1.0699886813562627,
+            "limit": 1.05,
+            "unit": "pu",
+            "margin": -0.01998868135626264,
+            "normalized_margin": -0.019036839386916797
+          }
+        ],
+        "controlling_constraint": {
+          "element": "benchmark_3",
+          "kind": "voltage_high",
+          "value": 1.0699886813562627,
+          "limit": 1.05,
+          "unit": "pu",
+          "margin": -0.01998868135626264,
+          "normalized_margin": -0.019036839386916797
+        },
+        "power_balance": {
+          "source_kw": -23.40726874615595,
+          "load_kw": 9.600000000000001,
+          "generation_kw": 35.0,
+          "loss_kw": 1.992731312971464,
+          "residual_kw": -5.9127415186210897e-08
+        }
+      },
+      "proposed": {
+        "status": "ok",
+        "within_limits": false,
+        "buses": [
+          {
+            "id": "benchmark_0",
+            "vm_pu": 1.0
+          },
+          {
+            "id": "benchmark_1",
+            "vm_pu": 1.0014749158187057
+          },
+          {
+            "id": "benchmark_2",
+            "vm_pu": 1.041359089707486
+          },
+          {
+            "id": "benchmark_3",
+            "vm_pu": 1.0607479950166425
+          }
+        ],
+        "lines": [
+          {
+            "id": "line1",
+            "loading_percent": 20.074261667336284,
+            "current_a": 28.50545156761752,
+            "loss_kw": 0.7824570028452694
+          },
+          {
+            "id": "line2",
+            "loading_percent": 9.781880509798405,
+            "current_a": 13.890270323913732,
+            "loss_kw": 0.18579681637238138
+          }
+        ],
+        "transformers": [
+          {
+            "id": "transformer",
+            "loading_percent": 7.899662465344191,
+            "loss_kw": 0.6190461838670135
+          }
+        ],
+        "violations": [
+          {
+            "element": "benchmark_3",
+            "kind": "voltage_high",
+            "value": 1.0607479950166425,
+            "limit": 1.05,
+            "unit": "pu",
+            "margin": -0.010747995016642475,
+            "normalized_margin": -0.01023618573013569
+          }
+        ],
+        "controlling_constraint": {
+          "element": "benchmark_3",
+          "kind": "voltage_high",
+          "value": 1.0607479950166425,
+          "limit": 1.05,
+          "unit": "pu",
+          "margin": -0.010747995016642475,
+          "normalized_margin": -0.01023618573013569
+        },
+        "power_balance": {
+          "source_kw": -18.812700017358797,
+          "load_kw": 14.600000000000001,
+          "generation_kw": 35.0,
+          "loss_kw": 1.5873000030846642,
+          "residual_kw": -2.044346225638094e-08
+        }
+      },
+      "delta": {
+        "bus_voltage_pu": {
+          "benchmark_0": 0.0,
+          "benchmark_1": -0.00021034541164466347,
+          "benchmark_2": -0.00940809590914049,
+          "benchmark_3": -0.009240686339620163
+        },
+        "line_loading_percentage_points": {
+          "line1": -4.5935257248728725,
+          "line2": 0.08447478768281691
+        },
+        "transformer_loading_percentage_points": {
+          "transformer": -1.8076531709476438
+        }
+      }
+    },
+    {
+      "scenario": "high_generation",
+      "load_multiplier": 1.0,
+      "baseline": {
+        "status": "ok",
+        "within_limits": false,
+        "buses": [
+          {
+            "id": "benchmark_0",
+            "vm_pu": 1.0
+          },
+          {
+            "id": "benchmark_1",
+            "vm_pu": 1.0014662747968248
+          },
+          {
+            "id": "benchmark_2",
+            "vm_pu": 1.0460445014457316
+          },
+          {
+            "id": "benchmark_3",
+            "vm_pu": 1.0630286030181695
+          }
+        ],
+        "lines": [
+          {
+            "id": "line1",
+            "loading_percent": 22.39941160994447,
+            "current_a": 31.807164486121142,
+            "loss_kw": 0.9742326288644034
+          },
+          {
+            "id": "line2",
+            "loading_percent": 8.60574745025048,
+            "current_a": 12.22016137935568,
+            "loss_kw": 0.1438070631926136
+          }
+        ],
+        "transformers": [
+          {
+            "id": "transformer",
+            "loading_percent": 8.814659989709337,
+            "loss_kw": 0.6235581992246713
+          }
+        ],
+        "violations": [
+          {
+            "element": "benchmark_3",
+            "kind": "voltage_high",
+            "value": 1.0630286030181695,
+            "limit": 1.05,
+            "unit": "pu",
+            "margin": -0.013028603018169438,
+            "normalized_margin": -0.012408193350637559
+          }
+        ],
+        "controlling_constraint": {
+          "element": "benchmark_3",
+          "kind": "voltage_high",
+          "value": 1.0630286030181695,
+          "limit": 1.05,
+          "unit": "pu",
+          "margin": -0.013028603018169438,
+          "normalized_margin": -0.012408193350637559
+        },
+        "power_balance": {
+          "source_kw": -21.258402134399113,
+          "load_kw": 12.0,
+          "generation_kw": 35.0,
+          "loss_kw": 1.7415978912816883,
+          "residual_kw": -2.5680800819216643e-08
+        }
+      },
+      "proposed": {
+        "status": "ok",
+        "within_limits": false,
+        "buses": [
+          {
+            "id": "benchmark_0",
+            "vm_pu": 1.0
+          },
+          {
+            "id": "benchmark_1",
+            "vm_pu": 1.001253207538754
+          },
+          {
+            "id": "benchmark_2",
+            "vm_pu": 1.0365560713668769
+          },
+          {
+            "id": "benchmark_3",
+            "vm_pu": 1.0536906337331764
+          }
+        ],
+        "lines": [
+          {
+            "id": "line1",
+            "loading_percent": 17.75174387213915,
+            "current_a": 25.20747629843759,
+            "loss_kw": 0.6118756041710929
+          },
+          {
+            "id": "line2",
+            "loading_percent": 8.682012904655425,
+            "current_a": 12.328458324610702,
+            "loss_kw": 0.14636723744124863
+          }
+        ],
+        "transformers": [
+          {
+            "id": "transformer",
+            "loading_percent": 6.985700748754244,
+            "loss_kw": 0.614894916193355
+          }
+        ],
+        "violations": [
+          {
+            "element": "benchmark_3",
+            "kind": "voltage_high",
+            "value": 1.0536906337331764,
+            "limit": 1.05,
+            "unit": "pu",
+            "margin": -0.0036906337331763517,
+            "normalized_margin": -0.0035148892696917635
+          }
+        ],
+        "controlling_constraint": {
+          "element": "benchmark_3",
+          "kind": "voltage_high",
+          "value": 1.0536906337331764,
+          "limit": 1.05,
+          "unit": "pu",
+          "margin": -0.0036906337331763517,
+          "normalized_margin": -0.0035148892696917635
+        },
+        "power_balance": {
+          "source_kw": -16.626862249817798,
+          "load_kw": 17.0,
+          "generation_kw": 35.0,
+          "loss_kw": 1.3731377578056967,
+          "residual_kw": -7.623494280295517e-09
+        }
+      },
+      "delta": {
+        "bus_voltage_pu": {
+          "benchmark_0": 0.0,
+          "benchmark_1": -0.0002130672580709092,
+          "benchmark_2": -0.009488430078854693,
+          "benchmark_3": -0.009337969284993086
+        },
+        "line_loading_percentage_points": {
+          "line1": -4.6476677378053175,
+          "line2": 0.07626545440494503
+        },
+        "transformer_loading_percentage_points": {
+          "transformer": -1.8289592409550934
+        }
+      }
+    },
+    {
+      "scenario": "high_generation",
+      "load_multiplier": 1.2,
+      "baseline": {
+        "status": "ok",
+        "within_limits": false,
+        "buses": [
+          {
+            "id": "benchmark_0",
+            "vm_pu": 1.0
+          },
+          {
+            "id": "benchmark_1",
+            "vm_pu": 1.0012455238949454
+          },
+          {
+            "id": "benchmark_2",
+            "vm_pu": 1.0412710027486591
+          },
+          {
+            "id": "benchmark_3",
+            "vm_pu": 1.0559890977397284
+          }
+        ],
+        "lines": [
+          {
+            "id": "line1",
+            "loading_percent": 20.116726355741196,
+            "current_a": 28.5657514251525,
+            "loss_kw": 0.7857878997208217
+          },
+          {
+            "id": "line2",
+            "loading_percent": 7.517899579503895,
+            "current_a": 10.67541740289553,
+            "loss_kw": 0.10974362895171084
+          }
+        ],
+        "transformers": [
+          {
+            "id": "transformer",
+            "loading_percent": 7.916373252023836,
+            "loss_kw": 0.6189797920436758
+          }
+        ],
+        "violations": [
+          {
+            "element": "benchmark_3",
+            "kind": "voltage_high",
+            "value": 1.0559890977397284,
+            "limit": 1.05,
+            "unit": "pu",
+            "margin": -0.005989097739728333,
+            "normalized_margin": -0.005703902609265079
+          }
+        ],
+        "controlling_constraint": {
+          "element": "benchmark_3",
+          "kind": "voltage_high",
+          "value": 1.0559890977397284,
+          "limit": 1.05,
+          "unit": "pu",
+          "margin": -0.005989097739728333,
+          "normalized_margin": -0.005703902609265079
+        },
+        "power_balance": {
+          "source_kw": -19.085488689458252,
+          "load_kw": 14.4,
+          "generation_kw": 35.0,
+          "loss_kw": 1.5145113207162084,
+          "residual_kw": -1.0174460829404097e-08
+        }
+      },
+      "proposed": {
+        "status": "ok",
+        "within_limits": true,
+        "buses": [
+          {
+            "id": "benchmark_0",
+            "vm_pu": 1.0
+          },
+          {
+            "id": "benchmark_1",
+            "vm_pu": 1.0010296499822147
+          },
+          {
+            "id": "benchmark_2",
+            "vm_pu": 1.031699765427434
+          },
+          {
+            "id": "benchmark_3",
+            "vm_pu": 1.0465505224617144
+          }
+        ],
+        "lines": [
+          {
+            "id": "line1",
+            "loading_percent": 15.41223601962803,
+            "current_a": 21.885375147871805,
+            "loss_kw": 0.4612251535194966
+          },
+          {
+            "id": "line2",
+            "loading_percent": 7.585701615872847,
+            "current_a": 10.771696294539442,
+            "loss_kw": 0.1117321315498715
+          }
+        ],
+        "transformers": [
+          {
+            "id": "transformer",
+            "loading_percent": 6.0650530718236455,
+            "loss_kw": 0.6112200998331149
+          }
+        ],
+        "violations": [],
+        "controlling_constraint": {
+          "element": "benchmark_3",
+          "kind": "voltage_high",
+          "value": 1.0465505224617144,
+          "limit": 1.05,
+          "unit": "pu",
+          "margin": 0.003449477538285617,
+          "normalized_margin": 0.0032852167031291587
+        },
+        "power_balance": {
+          "source_kw": -14.415822617583007,
+          "load_kw": 19.400000000000002,
+          "generation_kw": 35.0,
+          "loss_kw": 1.184177384902483,
+          "residual_kw": -2.4854924784989407e-09
+        }
+      },
+      "delta": {
+        "bus_voltage_pu": {
+          "benchmark_0": 0.0,
+          "benchmark_1": -0.0002158739127307019,
+          "benchmark_2": -0.009571237321225112,
+          "benchmark_3": -0.00943857527801395
+        },
+        "line_loading_percentage_points": {
+          "line1": -4.704490336113166,
+          "line2": 0.06780203636895177
+        },
+        "transformer_loading_percentage_points": {
+          "transformer": -1.8513201802001902
+        }
+      }
+    }
+  ],
+  "summary": {
+    "robustness": "violation_all_samples",
+    "sample_verdicts": [
+      {
+        "load_multiplier": 0.8,
+        "within_limits": false
+      },
+      {
+        "load_multiplier": 1.0,
+        "within_limits": false
+      },
+      {
+        "load_multiplier": 1.2,
+        "within_limits": false
+      }
+    ],
+    "next_information": "No demand-driven decision reversal demonstrated by the selected samples; other uncertainties remain untested.",
+    "verdict_label": "Engineering review required; no connection approval."
+  },
+  "limitations": [
+    "Selected allowlisted example network; not a German operator model.",
+    "Balanced three-phase steady-state PQ model; no neutral, phase imbalance, harmonics, protection or short-circuit study.",
+    "Limits are user-selected study thresholds, not VDE/TAB compliance or a connection approval.",
+    "Finite load-scaling samples are sensitivity cases, not probabilities or proof over the continuous interval.",
+    "Scenario assumptions are illustrative and are not verified worst-case operating conditions.",
+    "Cable current rating is an assumed input, not an installation-specific ampacity calculation."
+  ],
+  "constraint_ranking": "controlling_constraint selects the smallest margin/limit across checks; this dimensionless display heuristic is not an engineering risk score. Inspect all violations.",
+  "sign_convention": "EV positive P/Q consumes; PV positive P/Q injects. Values are total three-phase kW/kvar."
+}

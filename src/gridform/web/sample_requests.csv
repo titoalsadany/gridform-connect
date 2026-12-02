@@ -1,0 +1,9 @@
+id,kind,bus,p_kw
+R1,ev,5,11
+R2,ev,3,11
+R3,ev,1,11
+R4,ev,5,4.2
+R5,pv,5,10
+R6,pv,2,8
+R7,ev,1,3.7
+R8,pv,5,30

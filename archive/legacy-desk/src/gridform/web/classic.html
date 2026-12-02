@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GRIDFORM Connect</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500&display=swap">
+<style>
+:root{--bg:#0A0E0F;--panel:#111719;--panel2:#161E21;--line:#222D31;--hair:#1A2327;--tx:#E6EFED;--mu:#93A6A3;--ok:#3DE0BE;--req:#F5B454;--bad:#FF7A6B;
+--disp:"Barlow Semi Condensed","DIN Alternate","Bahnschrift",system-ui,sans-serif;--sans:"IBM Plex Sans",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;--ease:cubic-bezier(.22,1,.36,1)}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--tx);font:14px/1.45 var(--sans)}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0}
+button:focus-visible{outline:2px solid var(--ok);outline-offset:2px}
+#app{min-height:100%;padding-bottom:76px}
+.eyebrow{font:500 11px/1.3 var(--disp);letter-spacing:.14em;text-transform:uppercase;color:var(--mu)}
+.num{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.mu{color:var(--mu)}.ok{color:var(--ok)}.bad{color:var(--bad)}.req{color:var(--req)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:4px}
+.brand{font:600 15px var(--disp);letter-spacing:.08em}.brand span{color:var(--mu);font-weight:400}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:4px;overflow:hidden;background:var(--bg)}
+.seg button{min-height:40px;padding:0 12px;color:var(--mu);font:500 13px var(--disp);letter-spacing:.04em;border-right:1px solid var(--line);transition:background-color .12s ease-out,color .12s ease-out}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed=true]{background:#1C2629;color:var(--tx)}
+@media(hover:hover){.seg button:hover{color:var(--tx)}}
+.ctl{display:flex;flex-direction:column;gap:4px}
+.kv{display:grid;grid-template-columns:1fr auto;gap:4px 16px}
+.kv>*:nth-child(odd){color:var(--mu)}
+.verdict{display:flex;gap:10px;align-items:flex-start}
+.verdict b{font:500 19px/1.2 var(--disp);letter-spacing:.01em}
+.glyph{font-family:var(--mono)}
+.band{position:relative;height:18px;background:var(--bg);border:1px solid var(--line);display:flex;overflow:hidden}
+.band i{display:block;height:100%}.band .lim{position:absolute;top:0;bottom:0;border-left:2px dashed var(--bad)}
+.drops{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border:1px solid var(--line)}
+.drops div{padding:5px 6px;border-right:1px solid var(--line);font:12px var(--mono)}.drops div:last-child{border:0}
+.drops span{display:block;color:var(--mu);font:500 10px var(--disp);letter-spacing:.1em}
+.tblock{display:grid;grid-template-columns:auto 1fr;border:1px solid var(--line);font:11px/1.35 var(--mono)}
+.tblock>*{padding:4px 8px;border-bottom:1px solid var(--line)}.tblock>*:nth-child(odd){color:var(--mu);border-right:1px solid var(--line);font-family:var(--disp);letter-spacing:.1em;text-transform:uppercase}
+.tblock>*:nth-last-child(-n+2){border-bottom:0}
+.scene{position:relative;overflow:hidden;background:radial-gradient(120% 90% at 50% 30%,#10171A 0,#0A0E0F 70%)}
+.scene canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+.scene .lb{position:absolute;left:0;top:0;transform:translate(-50%,-100%);white-space:nowrap;font:12px var(--mono);padding:2px 6px;background:rgba(10,14,15,.92);border:1px solid var(--line);border-radius:2px;pointer-events:none;will-change:transform}
+.scene .lb em{font-style:normal;color:var(--mu);margin-right:6px;font-family:var(--disp);letter-spacing:.06em}
+.scene .lb.bad{border-color:var(--bad);color:var(--bad)}.scene .lb.req{border-color:var(--req);color:var(--req)}.scene .lb.sel{border-color:var(--tx)}
+.scene .lb.drop{border:0;background:none;color:var(--mu);font-size:11px}
+.scale{position:absolute;left:16px;bottom:14px;font:11px var(--mono);color:var(--mu);display:flex;align-items:center;gap:8px}
+.scale i{width:56px;height:5px;border:1px solid var(--mu);border-top:0}
+.fallback{padding:16px;color:var(--mu)}
+/* 1 Spatial */
+.sp{position:relative;height:100vh;min-height:640px}
+.sp .scene{position:absolute;inset:0}
+.sp .hud{position:absolute;display:flex;flex-direction:column;gap:10px;padding:14px;max-width:calc(100% - 32px)}
+.sp .tl{left:16px;top:16px;width:330px}.sp .tr{right:16px;top:16px;width:340px;max-height:calc(100% - 110px);overflow:auto}.sp .bl{left:16px;bottom:92px;flex-direction:row;flex-wrap:wrap;gap:14px}
+.sp h1{margin:0;font:500 26px/1.1 var(--disp)}
+@media(max-width:1020px){.sp{height:auto}.sp .scene{position:relative;height:56vh;inset:auto}.sp .hud{position:static;width:auto;max-width:none;margin:12px 16px 0}.sp .tr{max-height:none}}
+/* 2 Ledger */
+.lg{padding:16px 20px;display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:16px;align-items:start}
+.lg header{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:flex-end}
+.lg h1{margin:0;font:500 22px/1.15 var(--disp)}
+.lg table{width:100%;border-collapse:collapse;font-size:13px}
+.lg th{font:500 10px var(--disp);letter-spacing:.12em;text-transform:uppercase;color:var(--mu);text-align:right;padding:8px 10px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--panel)}
+.lg th:first-child,.lg td:first-child{text-align:left}
+.lg td{padding:0 10px;height:34px;border-bottom:1px solid var(--hair);text-align:right;font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+.lg td:first-child{font-family:var(--sans)}
+.lg tr[data-set]{cursor:pointer}
+@media(hover:hover){.lg tr[data-set]:hover td{background:#141B1E}}
+.lg tr.on td{background:#18211F;box-shadow:inset 0 1px 0 var(--ok),inset 0 -1px 0 var(--ok)}
+.lg .grp td{height:26px;font:500 10px var(--disp);letter-spacing:.14em;text-transform:uppercase;color:var(--mu);background:var(--bg)}
+.lg .cur{background:#141B1E}
+.mbar{display:inline-block;vertical-align:middle;width:70px;height:6px;background:var(--bg);border:1px solid var(--line);margin-right:8px;position:relative}
+.mbar i{position:absolute;left:0;top:0;bottom:0}
+.lg aside{display:flex;flex-direction:column;gap:12px}.lg aside .panel{padding:14px;display:flex;flex-direction:column;gap:10px}
+.scroll{overflow-x:auto}
+@media(max-width:1020px){.lg{grid-template-columns:minmax(0,1fr)}}
+/* 3 Briefing */
+.bf{display:grid;grid-template-columns:minmax(360px,5fr) 7fr;min-height:100vh}
+.bf .txt{padding:28px 32px 96px;display:flex;flex-direction:column;gap:20px;border-right:1px solid var(--line)}
+.bf .scene{min-height:520px}
+.bf .steps{display:flex;gap:6px}.bf .steps button{flex:1;min-height:44px;text-align:left;border-top:2px solid var(--line);padding-top:8px;color:var(--mu);font:500 12px var(--disp);letter-spacing:.1em;text-transform:uppercase}
+.bf .steps button[aria-current=step]{border-color:var(--ok);color:var(--tx)}
+.bf h1{margin:0;font:500 clamp(30px,3.4vw,46px)/1.08 var(--disp);letter-spacing:-.005em;text-wrap:balance}
+.bf h1 .num{font-size:.86em}
+.bf .body{display:flex;flex-direction:column;gap:14px;max-width:520px}
+.bf .nav{display:flex;gap:10px;margin-top:auto;flex-wrap:wrap;align-items:center}
+.btn{min-height:44px;padding:0 18px;border:1px solid var(--line);border-radius:4px;font:500 14px var(--disp);letter-spacing:.06em;transition:transform .12s ease-out,background-color .12s ease-out}
+.btn:active{transform:scale(.97)}.btn.pri{background:var(--ok);border-color:var(--ok);color:#06231D}.btn[disabled]{opacity:.35;cursor:default}
+.opt{display:grid;grid-template-columns:1fr auto auto;gap:4px 14px;align-items:center;width:100%;text-align:left;min-height:48px;padding:6px 12px;border:1px solid var(--line);border-radius:4px}
+.opt[aria-pressed=true]{border-color:var(--tx);background:var(--panel2)}
+.opts{display:flex;flex-direction:column;gap:6px}
+@media(max-width:900px){.bf{grid-template-columns:1fr}.bf .txt{border-right:0;padding-bottom:24px}.bf .scene{height:56vh;min-height:360px;order:-1}}
+/* picker: prototype chrome, not part of the design */
+#pk{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:99;display:flex;align-items:center;gap:4px;padding:5px;background:#F2F2F0;color:#111;border-radius:999px;font:500 13px system-ui,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.5)}
+#pk button{min-height:36px;padding:0 14px;border-radius:999px;color:#444}#pk button[aria-pressed=true]{background:#111;color:#fff}
+#pk kbd{font:11px ui-monospace,monospace;opacity:.6;margin-right:6px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* learn + 3D navigation */
+.plain{border-left:2px solid var(--line);padding:2px 0 2px 14px;max-width:520px}.plain p{margin:4px 0 0;color:var(--mu)}
+.lnk{color:var(--tx);text-decoration:underline;margin-left:6px;min-height:28px}
+.nav3d{position:absolute;right:16px;bottom:14px;display:flex;align-items:center;gap:6px;font:11px var(--mono);color:var(--mu)}
+.nav3d button{width:44px;height:44px;border:1px solid var(--line);border-radius:4px;background:rgba(17,23,25,.9);font:500 18px var(--disp);color:var(--tx);transition:transform .12s ease-out,background-color .12s ease-out}
+.nav3d button:active{transform:scale(.95)}
+@media(hover:hover){.nav3d button:hover{background:#1C2629}}
+.sp .nav3d{right:auto;left:16px;bottom:44px}
+/* app bar */
+#pk{background:#111719;color:var(--tx);border:1px solid var(--line);border-radius:6px;font:500 13px var(--disp);letter-spacing:.04em;gap:10px;padding:6px 8px;flex-wrap:wrap;max-width:calc(100% - 24px);justify-content:center;left:0;right:0;margin:0 auto;width:max-content;transform:none}
+#pk button,#pk .up,#pk a{min-height:36px;padding:0 12px;border-radius:4px;color:var(--mu);display:inline-flex;align-items:center;cursor:pointer;text-decoration:none}
+#pk .up{background:var(--ok);color:#06231D;font-weight:600}#pk a,#pk [data-csv],#pk [data-err]{border:1px solid var(--line)}
+#pk button[aria-pressed=true]{background:#1C2629;color:var(--tx)}#pk .cnt{color:var(--mu);font-family:var(--mono);font-size:12px}#pk .cnt b{font-weight:500;margin-left:6px}
+#pk .views{display:inline-flex;border-left:1px solid var(--line);padding-left:8px}#pk kbd{opacity:.5}
+#errs{position:fixed;left:50%;bottom:74px;transform:translateX(-50%);z-index:99;background:#111719;border:1px solid var(--bad);border-radius:4px;padding:10px 14px;font:12px/1.6 var(--mono);max-width:calc(100% - 24px);max-height:40vh;overflow:auto}
+.sel{min-height:40px;background:var(--bg);color:var(--tx);border:1px solid var(--line);border-radius:4px;padding:0 10px;font:500 13px var(--disp);max-width:100%}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<nav id="pk" aria-label="Workspace"></nav><div id="errs" hidden></div>
+<script>
+let DATA=null;
+const THREE_URL='https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+const LIM={lo:.95,hi:1.05};
+const S={v:0,sc:'last',m:'1.0',variant:null,sel:5,step:0,fix:null};const FIX={};
+const NAMES=['LV busbar','House 1','House 2','House 3','House 4','House 5'],SHORT=['LV','H1','H2','H3','H4','H5'];
+let VLAB={};const KIND={ev:'EV charger',pv:'PV system'};
+const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const reduced=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const de=(x,n)=>x.toFixed(n).replace('-','−');
+const f3=v=>de(v,3),f4=v=>de(v,4),pc=v=>de(v,1)+' %',pp=v=>de(v,2),sg=(v,n)=>(v>0?'+':'')+de(v,n);
+const worst=a=>a.reduce((x,y)=>Math.abs(y-1)>Math.abs(x-1)?y:x);const bad=v=>v<LIM.lo||v>LIM.hi, key=()=>S.sc+'_'+S.m;
+function D(){
+  const vr=S.fix||DATA.variants[S.variant],b=(vr.base&&vr.base[key()])||DATA.base[key()],p=vr.cases[key()];
+  let w=0;p.V.forEach((v,i)=>{if(Math.abs(v-1)>Math.abs(p.V[w]-1))w=i});
+  const used=(1-b.V[w])*100,add=(b.V[w]-p.V[w])*100;
+  const drops=[(1-p.V[0])*100,...p.V.slice(1).map((v,i)=>(p.V[i]-v)*100)];
+  return{vr,b,p,w,used,add,drops,req:+vr.bus.slice(-1),flag:p.V.map(bad)};
+}
+function verdict(vr){
+  if(vr.rob.startsWith('violation'))return{c:'bad',g:'▲',t:'Limit violated in all load samples'};
+  if(vr.rob.startsWith('mixed'))return{c:'req',g:'◆',t:'Mixed: depends on the load assumption'};
+  return{c:'ok',g:'●',t:'Within limits in all load samples'};
+}
+const caseLine=d=>d.p.ok?`<span class="ok glyph">●</span> This operating case is within the selected limits.`:`<span class="bad glyph">▲</span> ${d.flag.map((f,i)=>f?NAMES[i]:0).filter(Boolean).join(' and ')} outside ${de(LIM.lo,2)}–${de(LIM.hi,2)} p.u.`;
+function why(d){
+  if(d.used<=0)return`<p class="mu" style="margin:0">${NAMES[d.w]} is above nominal before the request (<span class="num">${f4(d.b.V[d.w])}</span>). The request ${d.add>=0?'lowers':'raises'} the voltage by <span class="num req">${pp(Math.abs(d.add))}</span> percentage points; the margin to the limit stays <span class="num">${pp(Math.min(d.p.V[d.w]-LIM.lo,LIM.hi-d.p.V[d.w])*100)}</span>.</p>`;
+  const u=Math.max(d.used,0),a=Math.max(d.add,0),sc=Math.max(6,u+a+.4);
+  return`<p style="margin:0" class="mu">${NAMES[d.w]}: the feeder already uses <span class="num" style="color:var(--tx)">${pp(u)}</span> of <span class="num">5.00</span> percentage points of voltage band. The request needs another <span class="num req">${pp(a)}</span>.</p>
+  <div class="band" aria-hidden="true"><i style="width:${u/sc*100}%;background:#5A6B68"></i><i style="width:${a/sc*100}%;background:var(--req)"></i><span class="lim" style="left:${5/sc*100}%"></span></div>
+  <div class="num" style="font-size:12px;display:flex;gap:14px;flex-wrap:wrap"><span class="mu">Existing ${pp(u)}</span><span class="req">+ Request ${pp(a)}</span><span class="bad">┆ Limit 5.00</span></div>`;
+}
+const dropsRow=d=>`<div class="drops">${['Tr','L1','L2','L3','L4','L5'].map((n,i)=>`<div><span>${n}</span>${pp(d.drops[i])}</div>`).join('')}</div>`;
+const tblock=d=>`<div class="tblock"><div>Model</div><div>five_house_v1 · synthetic</div><div>Study</div><div>${d.vr.hash}</div><div>Solver</div><div>pandapower ${esc(DATA.meta.pandapower)} · NR</div><div>Scope</div><div>balanced power flow</div><div>Note</div><div>Educational model · not an approval</div></div>`;
+const seg=(k,opts,lab)=>`<div class="ctl"><span class="eyebrow">${lab}</span><div class="seg" role="group" aria-label="${lab}">${opts.map(([v,t])=>`<button data-set="${k}:${v}" aria-pressed="${String(S[k])===String(v)}">${t}</button>`).join('')}</div></div>`;
+const cSc=()=>seg('sc',[['last','High load'],['pv','High PV feed-in']],'Operating case');
+const cM=()=>seg('m',[['0.8','80 %'],['1.0','100 %'],['1.2','120 %']],'Household load');
+const cVar=()=>`<div class="ctl"><span class="eyebrow">Request</span><select class="sel" data-sel="variant" aria-label="Request">${DATA.order.map(k=>`<option value="${esc(k)}" ${k===S.variant?'selected':''}>${esc(k)} · ${esc(VLAB[k])}</option>`).join('')}</select></div>`;
+function profile(d,W=300,H=120){
+  const all=[...d.b.V,...d.p.V],lo=Math.min(.93,Math.min(...all)-.004),hi=Math.max(1,Math.max(...all)+.004);
+  const x=i=>24+i*(W-48)/5,y=v=>10+(hi-v)/(hi-lo)*(H-34),pts=a=>a.map((v,i)=>x(i)+','+y(v).toFixed(1)).join(' ');
+  const lim=v=>v>lo&&v<hi?`<path d="M24,${y(v)}H${W-24}" stroke="#FF7A6B" stroke-dasharray="4 4"/><text x="${W-22}" y="${y(v)+3}" fill="#FF7A6B" font-size="9">${de(v,2)}</text>`:'';
+  return`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Voltage profile, existing and with request" style="width:100%;height:auto;display:block;font-family:var(--mono)">
+  ${lim(LIM.lo)}${lim(LIM.hi)}<polyline points="${pts(d.b.V)}" fill="none" stroke="#5A6B68" stroke-width="1.5"/><polyline points="${pts(d.p.V)}" fill="none" stroke="#3DE0BE" stroke-width="2"/>
+  ${d.p.V.map((v,i)=>bad(v)?`<rect x="${x(i)-3.5}" y="${y(v)-3.5}" width="7" height="7" fill="#0A0E0F" stroke="#FF7A6B" stroke-width="1.5"/>`:`<circle cx="${x(i)}" cy="${y(v)}" r="3" fill="#0A0E0F" stroke="#3DE0BE" stroke-width="1.5"/>`).join('')}
+  ${S.sel!=null?`<path d="M${x(S.sel)},6V${H-22}" stroke="#E6EFED" stroke-width=".75"/>`:''}
+  ${SHORT.map((n,i)=>`<text x="${x(i)}" y="${H-6}" fill="#93A6A3" font-size="9" text-anchor="middle">${n}</text>`).join('')}</svg>`;
+}
+function sld(d,W=1000){
+  const x=i=>180+i*140,y=64,col=l=>l>100?'#FF7A6B':l>80?'#F5B454':'#3DE0BE';
+  return`<svg viewBox="0 0 ${W} 190" role="img" aria-label="Single-line diagram of the feeder" style="width:100%;min-width:720px;height:auto;display:block;font-family:var(--mono);font-size:11px">
+  <path d="M30,${y}H70" stroke="#93A6A3" stroke-width="1.5"/><rect x="14" y="${y-9}" width="18" height="18" fill="none" stroke="#93A6A3"/><text x="12" y="${y+28}" fill="#93A6A3">20 kV</text>
+  <circle cx="82" cy="${y}" r="12" fill="none" stroke="#E6EFED"/><circle cx="98" cy="${y}" r="12" fill="none" stroke="#E6EFED"/><text x="68" y="${y+34}" fill="#93A6A3">Transformer ${pc(d.p.T)}</text>
+  <path d="M110,${y}H${x(0)}" stroke="${col(d.p.T)}" stroke-width="2"/>
+  ${d.p.L.map((l,i)=>`<path d="M${x(i)},${y}H${x(i+1)}" stroke="${col(l)}" stroke-width="2"/><text x="${x(i)+70}" y="${y-10}" fill="#93A6A3" text-anchor="middle">L${i+1} ${pc(l)}</text>`).join('')}
+  ${d.p.V.map((v,i)=>{const b=bad(v),c=b?'#FF7A6B':'#3DE0BE',on=S.sel===i;return`<g data-set="sel:${i}" style="cursor:pointer">
+   <rect x="${x(i)-60}" y="${y-30}" width="120" height="124" fill="${on?'#18211F':'transparent'}" stroke="${on?'#3DE0BE':'none'}"/>
+   ${i?`<path d="M${x(i)},${y}V${y+22}" stroke="#93A6A3"/><path d="M${x(i)-5},${y+22}h10l-5,8z" fill="#93A6A3"/>`:`<path d="M${x(i)},${y-18}V${y+18}" stroke="#E6EFED" stroke-width="4"/>`}
+   ${b?`<rect x="${x(i)-5}" y="${y-5}" width="10" height="10" fill="#0A0E0F" stroke="${c}" stroke-width="2"/>`:`<circle cx="${x(i)}" cy="${y}" r="5" fill="#0A0E0F" stroke="${c}" stroke-width="2"/>`}
+   <text x="${x(i)}" y="${y+50}" fill="#93A6A3" text-anchor="middle" style="font-family:var(--disp);letter-spacing:.08em">${SHORT[i]}</text>
+   <text x="${x(i)}" y="${y+66}" fill="${c}" text-anchor="middle">${f4(v)}${b?(v>1?' ↑':' ↓'):''}</text>
+   <text x="${x(i)}" y="${y+82}" fill="#93A6A3" text-anchor="middle">${sg((v-d.b.V[i])*100,2)} pp</text>
+   ${i===d.req?`<path d="M${x(i)+14},${y}h20v-16" fill="none" stroke="#F5B454" stroke-width="2"/><rect x="${x(i)+24}" y="${y-34}" width="20" height="18" fill="#F5B454"/><text x="${x(i)+24}" y="${y-40}" fill="#F5B454">${de(d.vr.p,1)} kW</text>`:''}</g>`}).join('')}</svg>`;
+}
+
+/* ---------- 3D scene (shared by Spatial and Briefing) ---------- */
+let THREEP;
+function Scene3D(el,onSelect,z0=1){
+  const api={ready:false,update(){},focus(){},dispose(){}};let dead=false,pend=null,pendF=null;
+  THREEP=THREEP||import(THREE_URL);
+  THREEP.then(T=>{ if(dead)return;
+    const r=new T.WebGLRenderer({antialias:true,alpha:true});r.setPixelRatio(Math.min(devicePixelRatio,2));el.prepend(r.domElement);
+    const sc=new T.Scene(),cam=new T.OrthographicCamera(-1,1,1,-1,.1,400);
+    sc.add(new T.HemisphereLight(0xcfe3de,0x0a0e0f,.75));const sun=new T.DirectionalLight(0xffffff,1.5);sun.position.set(6,16,12);sc.add(sun);
+    const M=(c,o={})=>new T.MeshStandardMaterial({color:c,roughness:.92,metalness:0,...o});
+    const box=(w,h,dp,m,x,y,z)=>{const o=new T.Mesh(new T.BoxGeometry(w,h,dp),m);o.position.set(x,y,z);sc.add(o);return o};
+    const ground=box(40,.2,18,M(0x0d1315),10,-.1,-1.5);box(30,.02,2.2,M(0x151c1f),10,.01,0);
+    const grid=new T.GridHelper(40,20,0x1a2327,0x141b1e);grid.position.set(10,.02,-1.5);grid.scale.z=.45;sc.add(grid);
+    const bodyM=M(0x2b3539),roofM=M(0x384449);
+    box(2.2,1.9,1.9,bodyM,0,.95,-3.1);box(2.3,.08,2,M(0x3DE0BE,{emissive:0x3DE0BE,emissiveIntensity:.6}),0,1.1,-3.1);
+    const houses=[],panels=[],edges=[],selEdges=[];
+    for(let i=1;i<=5;i++){const x=4*i,h=box(2.6,1.7,2.2,bodyM,x,.85,-3.2);h.userData.i=i;houses.push(h);
+      box(2.8,.12,2.4,roofM,x,1.76,-3.2);box(.5,.9,.04,M(0x0e1315),x-.5,.45,-2.08);box(.7,.5,.04,M(0x11191b,{roughness:.3}),x+.55,1,-2.08);
+      const pm=M(0x0f2a26,{emissive:0x3DE0BE,emissiveIntensity:0,roughness:.4});panels.push(pm);
+      for(let a=0;a<3;a++)for(let b=0;b<2;b++)box(.74,.05,.92,pm,x-.82+a*.82,1.86,-3.7+b*1.0);
+      const eg=new T.EdgesGeometry(new T.BoxGeometry(2.86,1.9,2.46));
+      const e1=new T.LineSegments(eg,new T.LineBasicMaterial({color:0xFF7A6B}));e1.position.set(x,.95,-3.2);sc.add(e1);edges.push(e1);
+      const e2=new T.LineSegments(eg,new T.LineBasicMaterial({color:0xE6EFED}));e2.position.set(x,.95,-3.2);e2.scale.setScalar(1.06);sc.add(e2);selEdges.push(e2);
+    }
+    const segs=[{a:[0,-2.1],b:[0,0]}];for(let i=1;i<=5;i++)segs.push({a:[4*(i-1),0],b:[4*i,0]});
+    segs.forEach((s,k)=>{const dx=s.b[0]-s.a[0],dz=s.b[1]-s.a[1],len=Math.hypot(dx,dz);
+      s.mat=M(0x1f4f47,{emissive:0x3DE0BE,emissiveIntensity:.08});box(dx?len:.16,.05,dz?len:.16,s.mat,(s.a[0]+s.b[0])/2,.05,(s.a[1]+s.b[1])/2);
+      s.pm=new T.MeshBasicMaterial({color:0x3DE0BE});s.pulses=[0,1,2].map(()=>{const o=new T.Mesh(new T.BoxGeometry(dx?.5:.2,.1,dz?.5:.2),s.pm);sc.add(o);return o});s.ph=k*.21;s.speed=0;s.dir=1});
+    for(let i=1;i<=5;i++)box(.1,.04,2.1,M(0x1f4f47),4*i,.04,-1.05);
+    for(let i=0;i<=5;i++){const n=new T.Mesh(new T.CylinderGeometry(.22,.22,.12,20),M(0x0a0e0f,{emissive:0x3DE0BE,emissiveIntensity:.5}));n.position.set(4*i,.1,0);sc.add(n)}
+    const reqM=M(0xF5B454,{emissive:0xF5B454,emissiveIntensity:.45}),car=new T.Group();
+    [[.85,.42,1.7,0,.34,0],[.8,.3,.9,0,.68,-.1],[.14,.9,.14,-.75,.45,.9]].forEach(([w,h,dp,x,y,z])=>{const o=new T.Mesh(new T.BoxGeometry(w,h,dp),reqM);o.position.set(x,y,z);car.add(o)});sc.add(car);
+    const lbs=[];const mk=(pos)=>{const e=document.createElement('div');e.className='lb';el.appendChild(e);const o={e,pos:new T.Vector3(...pos)};lbs.push(o);return o};
+    const nodeL=[mk([0,2.5,-3.1]),...[1,2,3,4,5].map(i=>mk([4*i,2.5,-3.2]))],reqL=mk([0,0,0]),dropL=segs.map(s=>mk([(s.a[0]+s.b[0])/2+.2,.2,(s.a[1]+s.b[1])/2+1.1]));
+    const view={tx:z0>1?12.5:10.5,tz:-1.4,zoom:z0,az:Math.PI/4},goal={...view};let w=1,h=1,fit=8,t0=0,from=null;
+    function size(){w=el.clientWidth;h=el.clientHeight;if(!w||!h)return;r.setSize(w,h,false);fit=Math.max(7.4,13/(w/h))}
+    function place(){const a=w/h,z=fit*view.zoom;cam.left=-z*a;cam.right=z*a;cam.top=z;cam.bottom=-z;cam.updateProjectionMatrix();
+      const elv=.62;cam.position.set(view.tx+Math.cos(view.az)*Math.cos(elv)*60,Math.sin(elv)*60,view.tz+Math.sin(view.az)*Math.cos(elv)*60);cam.lookAt(view.tx,0,view.tz)}
+    const v=new T.Vector3();
+    function labels(){for(const o of lbs){if(o.e.hidden)continue;v.copy(o.pos).project(cam);o.e.style.transform=`translate(-50%,-100%) translate(${((v.x*.5+.5)*w).toFixed(1)}px,${((-v.y*.5+.5)*h).toFixed(1)}px)`}}
+    let last=performance.now(),raf;
+    function frame(now){raf=requestAnimationFrame(frame);const dt=Math.min(.05,(now-last)/1000);last=now;
+      if(from){const k=Math.min(1,(now-t0)/300),e=1-Math.pow(1-k,3);for(const q in goal)view[q]=from[q]+(goal[q]-from[q])*e;if(k===1)from=null}
+      for(const s of segs){if(!reduced)s.ph=(s.ph+s.dir*s.speed*dt+1)%1;s.pulses.forEach((p,j)=>{const t=(s.ph+j/3)%1;p.visible=s.speed>0;p.position.set(s.a[0]+(s.b[0]-s.a[0])*t,.14,s.a[1]+(s.b[1]-s.a[1])*t)})}
+      place();r.render(sc,cam);labels()}
+    const ro=new ResizeObserver(size);ro.observe(el);size();raf=requestAnimationFrame(frame);
+    let drag=null;const cv=r.domElement,ray=new T.Raycaster(),m2=new T.Vector2();
+    cv.addEventListener('pointerdown',e=>{drag={x:e.clientX,az:view.az,moved:false};cv.setPointerCapture(e.pointerId);cv.style.cursor='grabbing'});
+    cv.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x;if(Math.abs(dx)>4)drag.moved=true;from=null;view.az=goal.az=Math.max(.15,Math.min(1.42,drag.az+dx*.005))});
+    cv.addEventListener('pointerup',e=>{cv.style.cursor='grab';if(drag&&!drag.moved){const b=cv.getBoundingClientRect();m2.set((e.clientX-b.left)/b.width*2-1,-(e.clientY-b.top)/b.height*2+1);ray.setFromCamera(m2,cam);const hit=ray.intersectObjects(houses)[0];if(hit&&onSelect)onSelect(hit.object.userData.i)}drag=null});
+    const tween=()=>{if(reduced){Object.assign(view,goal);from=null}else{from={...view};t0=performance.now()}};
+    cv.addEventListener('wheel',e=>{e.preventDefault();goal.zoom=Math.max(.45*z0,Math.min(1.4*z0,goal.zoom*(e.deltaY>0?1.12:.89)));tween()},{passive:false});
+    api.cam=a=>{if(a==='reset')Object.assign(goal,{tx:z0>1?12.5:10.5,tz:-1.4,zoom:z0,az:Math.PI/4});else goal.zoom=Math.max(.45*z0,Math.min(1.4*z0,goal.zoom*(a==='in'?.8:1.25)));tween()};
+    api.update=o=>{const col=l=>l>100?0xFF7A6B:l>80?0xF5B454:0x3DE0BE;
+      panels.forEach(p=>{p.emissiveIntensity=o.pv?1.15:0;p.color.set(o.pv?0x1f6b5e:0x10201e)});
+      segs.forEach((s,k)=>{const l=k?o.L[k-1]:o.T,amp=l*1.42;s.pm.color.set(col(l));s.mat.emissive.set(col(l));s.speed=amp<1.5?0:Math.min(2.2,.25+amp/38);
+        s.dir=k?(o.V[k-1]>=o.V[k]?1:-1):(o.src>=0?1:-1);dropL[k].e.hidden=!o.drops;if(o.drops)dropL[k].e.className='lb drop',dropL[k].e.textContent=(k?'L'+k:'Tr')+' '+pp(o.drops[k])+' pp'});
+      nodeL.forEach((n,i)=>{const b=bad(o.V[i]);n.e.className='lb'+(b?' bad':'')+(o.sel===i?' sel':'');n.e.innerHTML=`<em>${SHORT[i]}</em>${f3(o.V[i])}${b?(o.V[i]>1?' ↑ limit':' ↓ limit'):''}`;if(i){edges[i-1].visible=b;selEdges[i-1].visible=o.sel===i}});
+      car.visible=!!o.req;reqL.e.hidden=!o.req;if(o.req){car.position.set(4*o.req+2,0,-2.7);reqL.pos.set(4*o.req+2.7,.9,-1.8);reqL.e.className='lb req';reqL.e.textContent=o.reqText}};
+    api.focus=n=>{const P={over:{tx:z0>1?12.5:10.5,tz:-1.4,zoom:z0},end:{tx:17.5,tz:-1.8,zoom:.58*z0},feeder:{tx:10.5,tz:-.4,zoom:.92*z0}}[n]||{};Object.assign(goal,P,{az:view.az});if(reduced){Object.assign(view,goal);from=null}else{from={...view};t0=performance.now()}};
+    api.dispose=()=>{cancelAnimationFrame(raf);ro.disconnect();r.dispose();r.forceContextLoss();cv.remove();lbs.forEach(o=>o.e.remove())};
+    api.ready=true;if(pend)api.update(pend);if(pendF)api.focus(pendF);
+  }).catch(()=>{if(dead)return;el.innerHTML='<div class="fallback">3D is not available on this device. Diagram view:<div class="scroll" id="fb"></div></div>';api.update=()=>{const f=el.querySelector('#fb');if(f)f.innerHTML=sld(D())};api.update()});
+  const u=api.update,f=api.focus;
+  return{update:o=>api.ready||api.update!==u?api.update(o):(pend=o),focus:n=>api.ready?api.focus(n):(pendF=n),cam:a=>{if(api.ready)api.cam(a)},dispose:()=>{dead=true;api.dispose()}};
+}
+const sceneState=(d,o={})=>({V:d.p.V,L:d.p.L,T:d.p.T,src:d.p.src,pv:S.sc==='pv',req:d.req,reqText:'Request '+de(d.vr.p,1)+' kW',sel:S.sel,...o});
+const sceneBox=`<div class="scene" data-scene><div class="scale"><i></i>80 m · schematic</div><div class="nav3d"><button data-cam="in" aria-label="Zoom in">+</button><button data-cam="out" aria-label="Zoom out">−</button><button data-cam="reset" aria-label="Reset view" title="Reset view">⟲</button><span>drag to rotate</span></div></div>`;
+
+/* ---------- Variant 1: Spatial ---------- */
+const Spatial={name:'3D',html:()=>`<div class="sp">${sceneBox}
+ <div class="hud tl panel"><div class="brand">GRIDFORM <span>/ CONNECT</span></div><div data-slot="req"></div></div>
+ <div class="hud tr panel" data-slot="insp" aria-live="polite"></div>
+ <div class="hud bl panel" data-slot="ctl"></div></div>`,
+ mount(root){this.sc=Scene3D(root.querySelector('[data-scene]'),i=>set('sel',i),innerWidth>1020?1.6:1)},
+ update(root){const d=D(),vd=verdict(d.vr),i=S.sel;
+  root.querySelector('[data-slot=req]').innerHTML=`<div class="eyebrow">Connection check · ${KIND[d.vr.kind]}</div><h1>${esc(S.fix?S.fix.label:VLAB[S.variant])}</h1>${S.fix?`<div class="req">Fix preview: ${esc(S.fix.title)} <button class="lnk" data-set="fix:none">back to original</button></div>`:''}${cVar()}
+   <div class="verdict ${vd.c}"><span class="glyph" style="font-size:18px">${vd.g}</span><b>${vd.t}</b></div><div>${caseLine(d)}</div>`;
+  root.querySelector('[data-slot=ctl]').innerHTML=cSc()+cM()+`<div class="ctl"><span class="eyebrow">Legend</span><div class="mu" style="font-size:12px;max-width:280px">Pulses show flow direction; speed follows current. PV glows only when feeding in. Click a house for details.</div></div>`;
+  const dv=(d.p.V[i]-d.b.V[i])*100,res=Math.min(d.p.V[i]-LIM.lo,LIM.hi-d.p.V[i])*100;
+  root.querySelector('[data-slot=insp]').innerHTML=`<div class="eyebrow">Evidence · selected</div><div style="font:500 20px var(--disp)">${NAMES[i]}</div>
+   <div class="kv num"><span>Existing</span><span>${f4(d.b.V[i])} p.u.</span><span>With request</span><span class="${bad(d.p.V[i])?'bad':''}">${f4(d.p.V[i])} p.u.</span><span>Change</span><span>${sg(dv,2)} pp</span><span>Margin to limit</span><span class="${res<0?'bad':'ok'}">${res<0?'▲':'●'} ${sg(res,2)} pp</span></div>
+   ${profile(d)}<div class="eyebrow">Why?</div>${why(d)}${dropsRow(d)}${tblock(d)}`;
+  this.sc.update(sceneState(d))},
+ unmount(){this.sc.dispose()}};
+
+/* ---------- Variant 2: Ledger ---------- */
+const Ledger={name:'Table',html:()=>`<div class="lg"><header><div><div class="brand">GRIDFORM <span>/ CONNECT</span></div><h1 data-slot="h"></h1></div><div data-slot="ctl" style="display:flex;flex-wrap:wrap;gap:12px 16px;margin-left:auto"></div></header>
+ <div style="display:flex;flex-direction:column;gap:16px;min-width:0"><div class="panel scroll" style="padding:8px 4px 0" data-slot="sld"></div><div class="panel scroll" data-slot="tbl"></div></div>
+ <aside data-slot="side"></aside></div>`,
+ mount(){},unmount(){},
+ update(root){const d=D(),vd=verdict(d.vr),ms=['0.8','1.0','1.2'];
+  root.querySelector('[data-slot=h]').textContent='Connection check · '+(S.fix?S.fix.label+' (fix preview: '+S.fix.title+')':VLAB[S.variant]);
+  root.querySelector('[data-slot=ctl]').innerHTML=cVar()+cSc()+cM();
+  root.querySelector('[data-slot=sld]').innerHTML=sld(d);
+  const cell=(v,isV,m)=>{const b=isV?bad(v):v>100;return`<td class="${m===S.m?'cur':''} ${b?'bad':''}">${b?'▲':'<span class="ok">●</span>'} ${isV?f4(v):pc(v)}</td>`};
+  const bar=(res,max)=>`<span class="mbar"><i style="width:${Math.max(0,Math.min(1,res/max))*100}%;background:${res<0?'var(--bad)':'var(--ok)'}"></i></span>`;
+  const vrows=d.p.V.map((v,i)=>{const res=Math.min(v-LIM.lo,LIM.hi-v)*100;return`<tr data-set="sel:${i}" class="${S.sel===i?'on':''}"><td>${NAMES[i]}</td><td>${f4(d.b.V[i])}</td><td class="${bad(v)?'bad':''}">${f4(v)}</td><td>${sg((v-d.b.V[i])*100,2)}</td><td class="${res<0?'bad':''}">${bar(res,5)}${sg(res,2)} pp</td>${ms.map(m=>cell(d.vr.cases[S.sc+'_'+m].V[i],1,m)).join('')}</tr>`}).join('');
+  const lrow=(n,b,p,get)=>`<tr><td>${n}</td><td>${pc(b)}</td><td>${pc(p)}</td><td>${sg(p-b,1)}</td><td>${bar(100-p,100)}${de(100-p,1)} %</td>${ms.map(m=>cell(get(d.vr.cases[S.sc+'_'+m]),0,m)).join('')}</tr>`;
+  root.querySelector('[data-slot=tbl]').innerHTML=`<table><thead><tr><th>Element</th><th>Existing</th><th>Request</th><th>Δ</th><th>Margin to limit</th><th>80 %</th><th>100 %</th><th>120 %</th></tr></thead><tbody>
+   <tr class="grp"><td colspan="8">Bus voltage · p.u. · limit 0.95–1.05</td></tr>${vrows}
+   <tr class="grp"><td colspan="8">Loading · limit 100 %</td></tr>${d.p.L.map((l,i)=>lrow('Line '+(i+1),d.b.L[i],l,c=>c.L[i])).join('')}${lrow('Transformer',d.b.T,d.p.T,c=>c.T)}
+   <tr class="grp"><td colspan="8">Balance</td></tr><tr><td>Network losses</td><td>${de(d.b.loss,2)} kW</td><td>${de(d.p.loss,2)} kW</td><td>${sg(d.p.loss-d.b.loss,2)}</td><td colspan="4" style="text-align:left;color:var(--mu);font-family:var(--sans)">Import from 20 kV: ${de(d.p.src,2)} kW</td></tr></tbody></table>`;
+  root.querySelector('[data-slot=side]').innerHTML=`<div class="panel" style="border-color:var(--${vd.c==='ok'?'line':vd.c})"><div class="eyebrow">Result</div><div class="verdict ${vd.c}"><span class="glyph" style="font-size:18px">${vd.g}</span><b>${vd.t}</b></div><div>${caseLine(d)}</div></div>
+   <div class="panel"><div class="eyebrow">Why?</div>${why(d)}${profile(d,300,130)}</div>
+   <div class="panel"><div class="eyebrow">Open points</div><ul class="mu" style="margin:0;padding-left:18px"><li>Household load of 6 kW per house is an assumption</li><li>Phase imbalance, protection and short circuit not checked</li><li>Limits are a demo preset, not an operator's rules</li></ul>${tblock(d)}</div>`},
+};
+
+/* ---------- Variant 3: Briefing ---------- */
+const STEPS=['Request','Impact','Cause','Fixes'];
+const PLAIN=['Someone wants to connect a new device to the street. We check whether the cable and the transformer can supply it without the voltage leaving its allowed band.',
+ 'Voltage works like water pressure. The further a house is from the station and the more power is drawn, the lower it gets. Here 1.000 is normal. Below 0.950 or above 1.050 is outside the limits chosen for this study.',
+ 'Every section of cable loses a little voltage, and the losses add up along the street. That is why the last house is the weakest point, and why the same device can be fine near the station and a problem at the end.',
+ 'A fix is only listed with its own calculation. A green circle means it stays inside the limits at every tested load level. An amber diamond means it helps but is not enough on its own.'];
+const Briefing={name:'Explain',html:()=>`<div class="bf"><div class="txt"><div class="brand">GRIDFORM <span>/ CONNECT</span></div>
+ <div class="steps" role="tablist" data-slot="steps"></div><div class="body" data-slot="body" aria-live="polite"></div>
+ <div class="nav" data-slot="nav"></div></div>${sceneBox}</div>`,
+ mount(root){this.sc=Scene3D(root.querySelector('[data-scene]'),i=>set('sel',i))},
+ update(root){const d=D(),vd=verdict(d.vr),s=S.step,w=d.w;
+  root.querySelector('[data-slot=steps]').innerHTML=STEPS.map((n,i)=>`<button data-set="step:${i}" ${i===s?'aria-current="step"':''}><span class="num">0${i+1}</span> ${n}</button>`).join('');
+  let h='';
+  if(s===0)h=`<h1>${de(d.vr.p,1)} kW ${KIND[d.vr.kind]} at ${NAMES[d.req]}, ${d.req*80} m from the station.</h1>
+   <div class="kv"><span>Network model</span><span class="num">five_house_v1 · synthetic</span><span>Feeder</span><span class="num">5 × 80 m · 0.642 Ω/km</span><span>Transformer</span><span class="num">100 kVA · 20/0.4 kV</span><span>Selected limits</span><span class="num">0.95–1.05 p.u. · ≤ 100 %</span><span>Load samples</span><span class="num">80 · 100 · 120 %</span></div>${cVar()}`;
+  if(s===1)h=`<h1>Voltage at ${NAMES[w]} ${d.add>=0?'falls':'rises'} from <span class="num">${f3(d.b.V[w])}</span> to <span class="num ${bad(d.p.V[w])?'bad':'ok'}">${f3(d.p.V[w])}</span> p.u.</h1>
+   <div>${caseLine(d)}</div><div class="kv num"><span>Highest line loading</span><span>${pc(Math.max(...d.b.L))} → ${pc(Math.max(...d.p.L))}</span><span>Transformer</span><span>${pc(d.b.T)} → ${pc(d.p.T)}</span><span>Network losses</span><span>${de(d.b.loss,2)} → ${de(d.p.loss,2)} kW</span></div>${profile(d,420,150)}`;
+  if(s===2)h=`<h1>${d.used>0?`The feeder already uses <span class="num">${pp(d.used)}</span> of <span class="num">5.00</span> points. The request needs <span class="num req">${pp(Math.max(d.add,0))}</span>.`:`With high PV feed-in the voltage is above nominal. The request lowers it.`}</h1>
+   ${why(d)}<div class="eyebrow">Voltage drop per section · percentage points</div>${dropsRow(d)}<div class="mu">Cables and transformer are not the bottleneck: at most ${pc(Math.max(...d.p.L,d.p.T))}.</div>`;
+  if(s===3){const F=FIX[S.variant],o=DATA.variants[S.variant];
+   if(o.rob.startsWith('within'))h=`<h1>This request holds in every tested case. No fix is needed.</h1>`;
+   else if(!F||F==='loading'){h=`<h1>Calculating fix options…</h1>`;if(!F)loadFixes(S.variant)}
+   else if(F==='error')h=`<h1>Fix options could not be calculated.</h1>`;
+   else{const n=F.fixes.filter(f=>f.holds).length;
+    h=`<h1>${n?n+' calculated fix'+(n>1?'es hold':' holds')+' in every tested case.':'No calculated fix holds in every tested case.'}</h1>
+    <div class="opts">${F.fixes.map((f,i)=>`<button class="opt" data-set="fix:${i}" aria-pressed="${S.fix===f}"><span><b style="font:500 15px var(--disp)">${esc(f.title)}</b><br><span class="mu" style="font-size:12px">${esc(f.why)}</span></span><span class="num">V worst ${f4(worst(Object.values(f.cases).flatMap(c=>c.V)))}</span><span class="${f.holds?'ok':'req'}">${f.holds?'● holds':'◆ not enough'}</span></button>`).join('')}</div>
+    <div class="mu">${S.fix?'Previewing this fix in the scene and in the other views. Click it again to return to the original request.':'Click a fix to preview its calculated result.'}</div>`}}
+  root.querySelector('[data-slot=body]').innerHTML=`<div class="eyebrow"><span class="num">0${s+1} / 04</span> · ${STEPS[s]}${S.fix?' · <span class="req">previewing fix</span>':''}</div>`+h+`<div class="plain"><span class="eyebrow">In plain words</span><p>${PLAIN[s]}</p></div>`;
+  root.querySelector('[data-slot=nav]').innerHTML=`<button class="btn" data-set="step:${s-1}" ${s?'':'disabled'}>Back</button><button class="btn pri" data-set="step:${s+1}" ${s<3?'':'disabled'}>${s<3?'Next: '+STEPS[s+1]:'End'}</button><span style="flex:1"></span>${cSc()}${cM()}`;
+  const st=s===0?{V:d.b.V,L:d.b.L,T:d.b.T,src:d.b.src}:{};this.sc.update(sceneState(d,{...st,drops:s===2?d.drops:null,sel:s===1?w:S.sel}));
+  if(this.last!==s){this.sc.focus(['over','end','feeder','over'][s]);this.last=s}},
+ unmount(){this.sc.dispose();this.last=null}};
+
+/* ---------- app shell ---------- */
+const VARS=[Spatial,Ledger,Briefing],app=document.getElementById('app'),pk=document.getElementById('pk'),errs=document.getElementById('errs');let cur=null,note='';
+function bar(){const c=DATA&&DATA.summary;
+ pk.innerHTML=`<label class="up" tabindex="0"><input type="file" accept=".csv,.xlsx" hidden>Upload requests</label><a href="sample_requests.csv" download>Sample file</a>`
+ +(c?`<span class="cnt">${c.total} checked <b class="ok">● ${c.within}</b> <b class="req">◆ ${c.mixed}</b> <b class="bad">▲ ${c.violation}</b></span>${DATA.errors.length?`<button data-err>${DATA.errors.length} row${DATA.errors.length>1?'s':''} skipped</button>`:''}<button data-csv>Export CSV</button>`:'')
+ +(note?`<span class="cnt" role="status">${esc(note)}</span>`:'')
+ +(DATA?`<span class="views">${VARS.map((v,j)=>`<button data-pk="${j}" aria-pressed="${j===S.v}"><kbd>${j+1}</kbd>${v.name}</button>`).join('')}</span>`:'')}
+function show(i){if(cur)cur.unmount();S.v=i;cur=VARS[i];app.innerHTML=cur.html();cur.mount(app);cur.update(app);bar()}
+function set(k,v){if(k==='step')v=Math.max(0,Math.min(3,+v));if(k==='sel')v=+v;
+ if(k==='variant'){if(!DATA.variants[v])return;S.fix=null}
+ if(k==='fix'){const F=FIX[S.variant],f=F&&F.fixes&&F.fixes[+v];v=(!f||S.fix===f)?null:f}
+ S[k]=v;cur.update(app)}
+async function loadFixes(id){FIX[id]='loading';const v=DATA.variants[id];
+ try{const r=await fetch('/api/fixes',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({request:{kind:v.kind,bus_id:v.bus,p_kw:v.p}})});FIX[id]=r.ok?await r.json():'error'}
+ catch(e){FIX[id]='error'}
+ if(cur&&S.variant===id)cur.update(app)}
+function adopt(d){for(const k in FIX)delete FIX[k];S.fix=null;DATA=d;VLAB={};d.order.forEach(k=>VLAB[k]=d.variants[k].label);S.variant=d.order[0];S.step=0;S.m='1.0';errs.hidden=true;show(S.v)}
+async function load(url,opt){note='Calculating…';bar();
+ try{const r=await fetch(url,opt),j=await r.json();if(!r.ok){note=(j.error&&j.error.message)||'The file could not be checked.';bar();return}note='';adopt(j)}
+ catch(e){note='The calculation service is not reachable.';bar()}}
+function exportCsv(){const rows=[['id','kind','connection_point','p_kw','verdict','worst_voltage_pu_all_cases','study']];
+ DATA.order.forEach(k=>{const v=DATA.variants[k];rows.push([k,v.kind,v.bus,v.p,v.rob,worst(Object.values(v.cases).flatMap(c=>c.V)),v.hash])});
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([rows.map(r=>r.join(',')).join('\n')],{type:'text/csv'}));a.download='gridform-results.csv';a.click();URL.revokeObjectURL(a.href)}
+document.addEventListener('click',e=>{const p=e.target.closest('[data-pk]');if(p)return show(+p.dataset.pk);
+ if(e.target.closest('[data-csv]'))return exportCsv();
+ const cm=e.target.closest('[data-cam]');if(cm){if(cur&&cur.sc)cur.sc.cam(cm.dataset.cam);return}
+ if(e.target.closest('[data-err]')){errs.hidden=!errs.hidden;errs.innerHTML='<b>Skipped rows</b>'+DATA.errors.map(x=>`<div>Row ${+x.row} (${esc(x.id)}): ${esc(x.message)}</div>`).join('');return}
+ const t=e.target.closest('[data-set]');if(!t||t.disabled||!cur)return;const k=t.dataset.set,i=k.indexOf(':');set(k.slice(0,i),k.slice(i+1))});
+document.addEventListener('change',e=>{const t=e.target;if(t.matches('[data-sel]'))return set(t.dataset.sel,t.value);
+ if(t.type==='file'&&t.files[0]){const f=t.files[0];load('/api/batch?filename='+encodeURIComponent(f.name),{method:'POST',body:f})}});
+document.addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||e.altKey||!DATA||e.target.matches('select,input'))return;
+ if(e.key>='1'&&e.key<='3')show(+e.key-1);else if(e.key==='Enter'&&e.target.matches('.up'))e.target.click()});
+bar();load('/api/batch/sample');
+</script>
+</body>
+</html>

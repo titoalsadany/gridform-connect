@@ -1,0 +1,109 @@
+{
+ "source_code": "1-LV-rural3--0-sw",
+ "simbench_version": "1.6.1",
+ "scenario": {
+  "simbench": 0,
+  "year": 2016
+ },
+ "load_cases": {
+  "hL": {
+   "pload": 1.0,
+   "qload": 1.0,
+   "Wind_p": 0.0,
+   "PV_p": 0.0,
+   "RES_p": 0.0,
+   "Slack_vm": 0.965
+  },
+  "lPV": {
+   "pload": 0.1,
+   "qload": 0.122543,
+   "Wind_p": 0.85,
+   "PV_p": 0.95,
+   "RES_p": 1.0,
+   "Slack_vm": 1.055
+  }
+ },
+ "loadcases": {
+  "hL": {
+   "pload": 1.0,
+   "qload": 1.0,
+   "Wind_p": 0.0,
+   "PV_p": 0.0,
+   "RES_p": 0.0,
+   "Slack_vm": 0.965
+  },
+  "n1": {
+   "pload": 1.0,
+   "qload": 1.0,
+   "Wind_p": 0.0,
+   "PV_p": 0.0,
+   "RES_p": 0.0,
+   "Slack_vm": 0.965
+  },
+  "hW": {
+   "pload": 1.0,
+   "qload": 1.0,
+   "Wind_p": 1.0,
+   "PV_p": 0.8,
+   "RES_p": 1.0,
+   "Slack_vm": 0.965
+  },
+  "hPV": {
+   "pload": 1.0,
+   "qload": 1.0,
+   "Wind_p": 0.85,
+   "PV_p": 0.95,
+   "RES_p": 1.0,
+   "Slack_vm": 0.965
+  },
+  "lW": {
+   "pload": 0.1,
+   "qload": 0.122543,
+   "Wind_p": 1.0,
+   "PV_p": 0.8,
+   "RES_p": 1.0,
+   "Slack_vm": 1.055
+  },
+  "lPV": {
+   "pload": 0.1,
+   "qload": 0.122543,
+   "Wind_p": 0.85,
+   "PV_p": 0.95,
+   "RES_p": 1.0,
+   "Slack_vm": 1.055
+  }
+ },
+ "storage": [],
+ "import_report": [
+  {
+   "check": "Load voltage-dependence columns",
+   "found": "118 loads without values",
+   "action": "Treated as constant-power loads (0 % constant impedance / current)."
+  },
+  {
+   "check": "Switches",
+   "found": "256 switches, all closed",
+   "action": "Removed; a closed switch does not change the calculation."
+  },
+  {
+   "check": "Line routes",
+   "found": "127 of 127 lines without a drawn route",
+   "action": "Drawn as straight segments between their two end points."
+  },
+  {
+   "check": "Bus coordinates",
+   "found": "129 of 129 buses have coordinates",
+   "action": "Used as published."
+  }
+ ],
+ "counts": {
+  "buses": 129,
+  "homes": 118,
+  "customers": 118,
+  "junctions": 9,
+  "lines": 127,
+  "loads": 118,
+  "existing_pv": 17,
+  "storage": 0
+ }
+}

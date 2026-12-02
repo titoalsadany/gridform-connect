@@ -1,0 +1,17 @@
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+*.egg-info/
+build/
+dist/
+node_modules/
+/data/
+*.sqlite3
+.scratch/
+.claude/
+
+.env
+.env.*
+*.sqlite3-wal
+*.sqlite3-shm

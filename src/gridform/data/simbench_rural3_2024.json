@@ -1,0 +1,3474 @@
+{
+  "_module": "pandapower.auxiliary",
+  "_class": "pandapowerNet",
+  "_object": {
+    "bus": {
+      "_module": "pandas.core.frame",
+      "_class": "DataFrame",
+      "_object": "{\"columns\":[\"name\",\"vn_kv\",\"type\",\"zone\",\"in_service\",\"geo\",\"source_name\"],\"index\":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95,96,97,98,99,100,101,102,103,104,105,106,107,108,109,110,111,112,113,114,115,116,117,118,119,120,121,122,123,124,125,126,127,128],\"data\":[[\"station_mv\",20.0,\"b\",null,true,\"{\\\"coordinates\\\":[11.4096,53.6531], \\\"type\\\":\\\"Point\\\"}\",\"MV1.101 Bus 12\"],[\"station_lv\",0.4,\"b\",null,true,\"{\\\"coordinates\\\":[11.4107,53.6569], \\\"type\\\":\\\"Point\\\"}\",\"LV3.101 Bus 16\"],[\"home_1\",0.4,\"b\",null,true,\"{\\\"coordinates\\\":[11.4165,53.6559], \\\"type\\\":\\\"Point\\\"}\",\"LV3.101 Bus 132\"],[\"home_2\",0.4,\"b\",null,true,\"{\\\"coordinates\\\":[11.4165,53.6554], \\\"type\\\":\\\"Point\\\"}\",\"LV3.101 Bus 123\"],[\"home_3\",0.4,\"b\",null,true,\"{\\\"coordinates\\\":[11.4165,53.6549], \\\"type\\\":\\\"Point\\\"}\",\"LV3.101 Bus 5\"],[\"home_4\",0.4,\"b\",null,true,\"{\\\"coordinates\\\":[11.4165,53.6545], \\\"type\\\":\\\"Point\\\"}\",\"LV3.101 Bus 115\"],[\"home_5\",0.4,\"b\",null,true,\"{\\\"coordinates\\\":[11.4165,53.654], \\\"type\\\":\\\"Point\\\"}\",\"LV3.101 Bus 52\"],[\"home_6\",0.4,\"b\",null,true,\"{\\\"coordinates\\\":[11.4165,53.6536], \\\"type\\\":\\\"Point\\\"}\",\"LV3.101 Bus 20\"],[\"home_7\",0.4,\"b\",null,true,\"{\\\"coordinates\\\":[11.4174,53.6528], \\\"type\\\":\\\"Point\\\"}\",\"LV3.101 Bus 68\"],[\"home_8\",0.4,\"b\",null,true,\"{\\\"coordinates\\\":[11.4162,53.6528], \\\"type\\\":\\\"Point\\\"}\",\"LV3.101 Bus 122\"],[\"home_9\",0.4,\"b\",null,true,\"{\\\"coordinates\\\":[11.4174,53.6523], \\\"type\\\":\\\"Point\\\"}\",\"LV3.101 Bus 26\"],[\"home_10\",0.4,\"b\",null,true,\"{\\\"coordinates\\\":[11.4162,53.6523], \\\"type\\\":\\\"Point\\\"}\",\"LV3.101 Bus 28\"],[\"home_11\",0.4,\"b\",null,true,\"{\\\"coordinates\\\":[11.4174,53.6518], \\\"type\\\":\\\"Point\\\"}\",\"LV3.101 Bus 127\"],[\"home_12\",0.4,\"b\",null,true,\"{\\\"coordinates\\\":[11.4162,53.6518], \\\"type\\\":\\\"Point\\\"}\",\"LV3.101 Bus 10\"],[\"home_13\",0.4,\"b\",null,true,\"{\\\"coordinates\\\":[11.4174,53.6514], \\\"type\\\":\\\"Point\\\"}\",\"LV3.101 Bus 9\"],[\"home_14\",0.4,\"b\",null,true,\"{\\\"coordinates\\\":[11.4162,53.6514], \\\"type\\\":\\\"Point\\\"}\",\"LV3.101 Bus 55\"],[\"home_15\",0.4,\"b\",null,true,\"{\\\"coordinates\\\":[11.4174,53.6509], \\\"type\\\":\\\"Point\\\"}\",\"LV3.101 Bus 22\"],[\"home_16\",0.4,\"b\",null,true,\"{\\\"coordinates\\\":[11.4163,53.6509], \\\"type\\\":\\\"Point\\\"}\",\"LV3.101 Bus 73\"],[\"home_17\",0.4,\"b\",null,true,\"{\\\"coordinates\\\":[11.4173,53.6505], \\\"type\\\":\\\"Point\\\"}\",\"LV3.101 Bus 80\"],[\"home_18\",0.4,\"b\",null,true,\"{\\\"coordinates\\\":[11.4174,53.65], \\\"type\\\":\\\"Point\\\"}\",\"LV3.101 Bus 107\"],[\"home_19\",0.4,\"b\",null,true,\"{\\\"coordinates\\\":[11.4174,53.6496], \\\"type\\\":\\\"Point\\\"}\",\"LV3.101 Bus 39\"],[\"home_20\",0.4,\"b\",null,true,\"{\\\"coordinates\\\":[11.4174,53.6491], \\\"type\\\":\\\"Point\\\"}\",\"LV3.101 Bus 38\"],[\"home_21\",0.4,\"b\",null,true,\"{\\\"coordinates\\\":[11.4174,53.6487], \\\"type\\\":\\\"Point\\\"}\",\"LV3.101 Bus 32\"],[\"home_22\",0.4,\"b\",null,true,\"{\\\"coordinates\\\":[11.4174,53.6483], \\\"type\\\":\\\"Point\\\"}\",\"LV3.101 Bus 133\"],[\"home_23\",0.4,\"b\",null,true,\"{\\\"coordinates\\\":[11.4174,53.6479], \\\"type\\\":\\\"Point\\\"}\",\"LV3.101 Bus 74\"],[\"home_24\",0.4,\"b\",null,true,\"{\\\"coordinates\\\":[11.4174,53.6475], \\\"type\\\":\\\"Point\\\"}\",\"LV3.101 Bus 125\"],[\"home_25\",0.4,\"b\",null,true,\"{\\\"coordinates\\\":[11.414,53.6559], \\\"type\\\":\\\"Point\\\"}\",\"LV3.101 Bus 119\"],[\"home_26\",0.4,\"b\",null,true,\"{\\\"coordinates\\\":[11.414,53.6555], \\\"type\\\":\\\"Point\\\"}\",\"LV3.101 Bus 57\"],[\"home_27\",0.4,\"b\",null,true,\"{\\\"coordinates\\\":[11.414,53.6551], \\\"type\\\":\\\"Point\\\"}\",\"LV3.101 Bus 102\"],[\"home_28\",0.4,\"b\",null,true,\"{\\\"coordinates\\\":[11.4139,53.6547], \\\"type\\\":\\\"Point\\\"}\",\"LV3.101 Bus 48\"],[\"home_29\",0.4,\"b\",null,true,\"{\\\"coordinates\\\":[11.414,53.6543], \\\"type\\\":\\\"Point\\\"}\",\"LV3.101 Bus 79\"],[\"home_30\",0.4,\"b\",null,true,\"{\\\"coordinates\\\":[11.414,53.6538], \\\"type\\\":\\\"Point\\\"}\",\"LV3.101 Bus 14\"],[\"home_31\",0.4,\"b\",null,true,\"{\\\"coordinates\\\":[11.414,53.6533], \\\"type\\\":\\\"Point\\\"}\",\"LV3.101 Bus 83\"],[\"home_32\",0.4,\"b\",null,true,\"{\\\"coordinates\\\":[11.414,53.6529], \\\"type\\\":\\\"Point\\\"}\",\"LV3.101 Bus 69\"],[\"home_33\",0.4,\"b\",null,true,\"{\\\"coordinates\\\":[11.414,53.6524], \\\"type\\\":\\\"Point\\\"}\",\"LV3.101 Bus 72\"],[\"home_34\",0.4,\"b\",null,true,\"{\\\"coordinates\\\":[11.4146,53.6515], \\\"type\\\":\\\"Point\\\"}\",\"LV3.101 Bus 6\"],[\"home_35\",0.4,\"b\",null,true,\"{\\\"coordinates\\\":[11.4133,53.6515], \\\"type\\\":\\\"Point\\\"}\",\"LV3.101 Bus 18\"],[\"home_36\",0.4,\"b\",null,true,\"{\\\"coordinates\\\":[11.4146,53.6511], \\\"type\\\":\\\"Point\\\"}\",\"LV3.101 Bus 15\"],[\"home_37\",0.4,\"b\",null,true,\"{\\\"coordinates\\\":[11.4146,53.6507], \\\"type\\\":\\\"Point\\\"}\",\"LV3.101 Bus 49\"],[\"home_38\",0.4,\"b\",null,true,\"{\\\"coordinates\\\":[11.4146,53.6502], \\\"type\\\":\\\"Point\\\"}\",\"LV3.101 Bus 7\"],[\"home_39\",0.4,\"b\",null,true,\"{\\\"coordinates\\\":[11.4146,53.6493], \\\"type\\\":\\\"Point\\\"}\",\"LV3.101 Bus 128\"],[\"home_40\",0.4,\"b\",null,true,\"{\\\"coordinates\\\":[11.4136,53.6494], \\\"type\\\":\\\"Point\\\"}\",\"LV3.101 Bus 17\"],[\"home_41\",0.4,\"b\",null,true,\"{\\\"coordinates\\\":[11.4142,53.6484], \\\"type\\\":\\\"Point\\\"}\",\"LV3.101 Bus 58\"],[\"home_42\",0.4,\"b\",null,true,\"{\\\"coordinates\\\":[11.4149,53.6485], \\\"type\\\":\\\"Point\\\"}\",\"LV3.101 Bus 71\"],[\"home_43\",0.4,\"b\",null,true,\"{\\\"coordinates\\\":[11.4142,53.648], \\\"type\\\":\\\"Point\\\"}\",\"LV3.101 Bus 45\"],[\"home_44\",0.4,\"b\",null,true,\"{\\\"coordinates\\\":[11.415,53.648], \\\"type\\\":\\\"Point\\\"}\",\"LV3.101 Bus 62\"],[\"home_45\",0.4,\"b\",null,true,\"{\\\"coordinates\\\":[11.4149,53.6475], \\\"type\\\":\\\"Point\\\"}\",\"LV3.101 Bus 46\"],[\"home_46\",0.4,\"b\",null,true,\"{\\\"coordinates\\\":[11.4122,53.6559], \\\"type\\\":\\\"Point\\\"}\",\"LV3.101 Bus 112\"],[\"home_47\",0.4,\"b\",null,true,\"{\\\"coordinates\\\":[11.4122,53.6555], \\\"type\\\":\\\"Point\\\"}\",\"LV3.101 Bus 120\"],[\"home_48\",0.4,\"b\",null,true,\"{\\\"coordinates\\\":[11.4123,53.6551], \\\"type\\\":\\\"Point\\\"}\",\"LV3.101 Bus 81\"],[\"home_49\",0.4,\"b\",null,true,\"{\\\"coordinates\\\":[11.4122,53.6546], \\\"type\\\":\\\"Point\\\"}\",\"LV3.101 Bus 91\"],[\"home_50\",0.4,\"b\",null,true,\"{\\\"coordinates\\\":[11.4122,53.6542], \\\"type\\\":\\\"Point\\\"}\",\"LV3.101 Bus 59\"],[\"home_51\",0.4,\"b\",null,true,\"{\\\"coordinates\\\":[11.4122,53.6538], \\\"type\\\":\\\"Point\\\"}\",\"LV3.101 Bus 78\"],[\"home_52\",0.4,\"b\",null,true,\"{\\\"coordinates\\\":[11.4122,53.653], \\\"type\\\":\\\"Point\\\"}\",\"LV3.101 Bus 65\"],[\"home_53\",0.4,\"b\",null,true,\"{\\\"coordinates\\\":[11.4111,53.653], \\\"type\\\":\\\"Point\\\"}\",\"LV3.101 Bus 105\"],[\"home_54\",0.4,\"b\",null,true,\"{\\\"coordinates\\\":[11.4122,53.6526], \\\"type\\\":\\\"Point\\\"}\",\"LV3.101 Bus 92\"],[\"home_55\",0.4,\"b\",null,true,\"{\\\"coordinates\\\":[11.4111,53.6526], \\\"type\\\":\\\"Point\\\"}\",\"LV3.101 Bus 31\"],[\"home_56\",0.4,\"b\",null,true,\"{\\\"coordinates\\\":[11.4122,53.6521], \\\"type\\\":\\\"Point\\\"}\",\"LV3.101 Bus 41\"],[\"home_57\",0.4,\"b\",null,true,\"{\\\"coordinates\\\":[11.4122,53.6516], \\\"type\\\":\\\"Point\\\"}\",\"LV3.101 Bus 110\"],[\"home_58\",0.4,\"b\",null,true,\"{\\\"coordinates\\\":[11.4122,53.6512], \\\"type\\\":\\\"Point\\\"}\",\"LV3.101 Bus 89\"],[\"home_59\",0.4,\"b\",null,true,\"{\\\"coordinates\\\":[11.4122,53.6507], \\\"type\\\":\\\"Point\\\"}\",\"LV3.101 Bus 131\"],[\"home_60\",0.4,\"b\",null,true,\"{\\\"coordinates\\\":[11.4122,53.6502], \\\"type\\\":\\\"Point\\\"}\",\"LV3.101 Bus 129\"],[\"home_61\",0.4,\"b\",null,true,\"{\\\"coordinates\\\":[11.4122,53.6498], \\\"type\\\":\\\"Point\\\"}\",\"LV3.101 Bus 124\"],[\"home_62\",0.4,\"b\",null,true,\"{\\\"coordinates\\\":[11.4122,53.6493], \\\"type\\\":\\\"Point\\\"}\",\"LV3.101 Bus 93\"],[\"home_63\",0.4,\"b\",null,true,\"{\\\"coordinates\\\":[11.4122,53.6487], \\\"type\\\":\\\"Point\\\"}\",\"LV3.101 Bus 40\"],[\"home_64\",0.4,\"b\",null,true,\"{\\\"coordinates\\\":[11.4122,53.6483], \\\"type\\\":\\\"Point\\\"}\",\"LV3.101 Bus 70\"],[\"home_65\",0.4,\"b\",null,true,\"{\\\"coordinates\\\":[11.4122,53.6478], \\\"type\\\":\\\"Point\\\"}\",\"LV3.101 Bus 21\"],[\"home_66\",0.4,\"b\",null,true,\"{\\\"coordinates\\\":[11.4122,53.6473], \\\"type\\\":\\\"Point\\\"}\",\"LV3.101 Bus 111\"],[\"home_67\",0.4,\"b\",null,true,\"{\\\"coordinates\\\":[11.4122,53.6469], \\\"type\\\":\\\"Point\\\"}\",\"LV3.101 Bus 13\"],[\"home_68\",0.4,\"b\",null,true,\"{\\\"coordinates\\\":[11.4122,53.6465], \\\"type\\\":\\\"Point\\\"}\",\"LV3.101 Bus 113\"],[\"home_69\",0.4,\"b\",null,true,\"{\\\"coordinates\\\":[11.4122,53.646], \\\"type\\\":\\\"Point\\\"}\",\"LV3.101 Bus 44\"],[\"home_70\",0.4,\"b\",null,true,\"{\\\"coordinates\\\":[11.4122,53.6456], \\\"type\\\":\\\"Point\\\"}\",\"LV3.101 Bus 33\"],[\"home_71\",0.4,\"b\",null,true,\"{\\\"coordinates\\\":[11.4122,53.6451], \\\"type\\\":\\\"Point\\\"}\",\"LV3.101 Bus 96\"],[\"home_72\",0.4,\"b\",null,true,\"{\\\"coordinates\\\":[11.4122,53.6447], \\\"type\\\":\\\"Point\\\"}\",\"LV3.101 Bus 50\"],[\"home_73\",0.4,\"b\",null,true,\"{\\\"coordinates\\\":[11.4122,53.6442], \\\"type\\\":\\\"Point\\\"}\",\"LV3.101 Bus 36\"],[\"home_74\",0.4,\"b\",null,true,\"{\\\"coordinates\\\":[11.4092,53.6559], \\\"type\\\":\\\"Point\\\"}\",\"LV3.101 Bus 77\"],[\"home_75\",0.4,\"b\",null,true,\"{\\\"coordinates\\\":[11.4092,53.6555], \\\"type\\\":\\\"Point\\\"}\",\"LV3.101 Bus 4\"],[\"home_76\",0.4,\"b\",null,true,\"{\\\"coordinates\\\":[11.4091,53.6546], \\\"type\\\":\\\"Point\\\"}\",\"LV3.101 Bus 2\"],[\"home_77\",0.4,\"b\",null,true,\"{\\\"coordinates\\\":[11.4096,53.6546], \\\"type\\\":\\\"Point\\\"}\",\"LV3.101 Bus 85\"],[\"home_78\",0.4,\"b\",null,true,\"{\\\"coordinates\\\":[11.4084,53.6546], \\\"type\\\":\\\"Point\\\"}\",\"LV3.101 Bus 121\"],[\"home_79\",0.4,\"b\",null,true,\"{\\\"coordinates\\\":[11.4096,53.6542], \\\"type\\\":\\\"Point\\\"}\",\"LV3.101 Bus 1\"],[\"home_80\",0.4,\"b\",null,true,\"{\\\"coordinates\\\":[11.4084,53.6542], \\\"type\\\":\\\"Point\\\"}\",\"LV3.101 Bus 27\"],[\"home_81\",0.4,\"b\",null,true,\"{\\\"coordinates\\\":[11.4096,53.6538], \\\"type\\\":\\\"Point\\\"}\",\"LV3.101 Bus 99\"],[\"home_82\",0.4,\"b\",null,true,\"{\\\"coordinates\\\":[11.4096,53.6535], \\\"type\\\":\\\"Point\\\"}\",\"LV3.101 Bus 53\"],[\"home_83\",0.4,\"b\",null,true,\"{\\\"coordinates\\\":[11.4096,53.6531], \\\"type\\\":\\\"Point\\\"}\",\"LV3.101 Bus 104\"],[\"home_84\",0.4,\"b\",null,true,\"{\\\"coordinates\\\":[11.4076,53.6558], \\\"type\\\":\\\"Point\\\"}\",\"LV3.101 Bus 63\"],[\"home_85\",0.4,\"b\",null,true,\"{\\\"coordinates\\\":[11.4067,53.6558], \\\"type\\\":\\\"Point\\\"}\",\"LV3.101 Bus 8\"],[\"home_86\",0.4,\"b\",null,true,\"{\\\"coordinates\\\":[11.4067,53.6554], \\\"type\\\":\\\"Point\\\"}\",\"LV3.101 Bus 12\"],[\"home_87\",0.4,\"b\",null,true,\"{\\\"coordinates\\\":[11.4067,53.655], \\\"type\\\":\\\"Point\\\"}\",\"LV3.101 Bus 37\"],[\"home_88\",0.4,\"b\",null,true,\"{\\\"coordinates\\\":[11.4067,53.6546], \\\"type\\\":\\\"Point\\\"}\",\"LV3.101 Bus 56\"],[\"home_89\",0.4,\"b\",null,true,\"{\\\"coordinates\\\":[11.4067,53.6541], \\\"type\\\":\\\"Point\\\"}\",\"LV3.101 Bus 95\"],[\"home_90\",0.4,\"b\",null,true,\"{\\\"coordinates\\\":[11.4059,53.6558], \\\"type\\\":\\\"Point\\\"}\",\"LV3.101 Bus 90\"],[\"home_91\",0.4,\"b\",null,true,\"{\\\"coordinates\\\":[11.4059,53.6554], \\\"type\\\":\\\"Point\\\"}\",\"LV3.101 Bus 103\"],[\"home_92\",0.4,\"b\",null,true,\"{\\\"coordinates\\\":[11.4051,53.6558], \\\"type\\\":\\\"Point\\\"}\",\"LV3.101 Bus 24\"],[\"home_93\",0.4,\"b\",null,true,\"{\\\"coordinates\\\":[11.4051,53.6554], \\\"type\\\":\\\"Point\\\"}\",\"LV3.101 Bus 136\"],[\"home_94\",0.4,\"b\",null,true,\"{\\\"coordinates\\\":[11.4051,53.655], \\\"type\\\":\\\"Point\\\"}\",\"LV3.101 Bus 109\"],[\"home_95\",0.4,\"b\",null,true,\"{\\\"coordinates\\\":[11.4052,53.6546], \\\"type\\\":\\\"Point\\\"}\",\"LV3.101 Bus 97\"],[\"home_96\",0.4,\"b\",null,true,\"{\\\"coordinates\\\":[11.4052,53.6542], \\\"type\\\":\\\"Point\\\"}\",\"LV3.101 Bus 88\"],[\"home_97\",0.4,\"b\",null,true,\"{\\\"coordinates\\\":[11.4044,53.6558], \\\"type\\\":\\\"Point\\\"}\",\"LV3.101 Bus 94\"],[\"home_98\",0.4,\"b\",null,true,\"{\\\"coordinates\\\":[11.4044,53.6554], \\\"type\\\":\\\"Point\\\"}\",\"LV3.101 Bus 47\"],[\"home_99\",0.4,\"b\",null,true,\"{\\\"coordinates\\\":[11.4038,53.6546], \\\"type\\\":\\\"Point\\\"}\",\"LV3.101 Bus 75\"],[\"home_100\",0.4,\"b\",null,true,\"{\\\"coordinates\\\":[11.4045,53.6546], \\\"type\\\":\\\"Point\\\"}\",\"LV3.101 Bus 34\"],[\"home_101\",0.4,\"b\",null,true,\"{\\\"coordinates\\\":[11.4038,53.6541], \\\"type\\\":\\\"Point\\\"}\",\"LV3.101 Bus 25\"],[\"home_102\",0.4,\"b\",null,true,\"{\\\"coordinates\\\":[11.4045,53.6542], \\\"type\\\":\\\"Point\\\"}\",\"LV3.101 Bus 76\"],[\"home_103\",0.4,\"b\",null,true,\"{\\\"coordinates\\\":[11.4038,53.6535], \\\"type\\\":\\\"Point\\\"}\",\"LV3.101 Bus 114\"],[\"home_104\",0.4,\"b\",null,true,\"{\\\"coordinates\\\":[11.4045,53.6538], \\\"type\\\":\\\"Point\\\"}\",\"LV3.101 Bus 11\"],[\"home_105\",0.4,\"b\",null,true,\"{\\\"coordinates\\\":[11.4038,53.653], \\\"type\\\":\\\"Point\\\"}\",\"LV3.101 Bus 130\"],[\"home_106\",0.4,\"b\",null,true,\"{\\\"coordinates\\\":[11.4038,53.6526], \\\"type\\\":\\\"Point\\\"}\",\"LV3.101 Bus 98\"],[\"home_107\",0.4,\"b\",null,true,\"{\\\"coordinates\\\":[11.4031,53.6516], \\\"type\\\":\\\"Point\\\"}\",\"LV3.101 Bus 118\"],[\"home_108\",0.4,\"b\",null,true,\"{\\\"coordinates\\\":[11.404,53.6516], \\\"type\\\":\\\"Point\\\"}\",\"LV3.101 Bus 29\"],[\"home_109\",0.4,\"b\",null,true,\"{\\\"coordinates\\\":[11.4031,53.6512], \\\"type\\\":\\\"Point\\\"}\",\"LV3.101 Bus 116\"],[\"home_110\",0.4,\"b\",null,true,\"{\\\"coordinates\\\":[11.4039,53.6512], \\\"type\\\":\\\"Point\\\"}\",\"LV3.101 Bus 64\"],[\"home_111\",0.4,\"b\",null,true,\"{\\\"coordinates\\\":[11.4039,53.6507], \\\"type\\\":\\\"Point\\\"}\",\"LV3.101 Bus 100\"],[\"home_112\",0.4,\"b\",null,true,\"{\\\"coordinates\\\":[11.4033,53.6503], \\\"type\\\":\\\"Point\\\"}\",\"LV3.101 Bus 82\"],[\"home_113\",0.4,\"b\",null,true,\"{\\\"coordinates\\\":[11.4026,53.6503], \\\"type\\\":\\\"Point\\\"}\",\"LV3.101 Bus 84\"],[\"home_114\",0.4,\"b\",null,true,\"{\\\"coordinates\\\":[11.4033,53.6499], \\\"type\\\":\\\"Point\\\"}\",\"LV3.101 Bus 43\"],[\"home_115\",0.4,\"b\",null,true,\"{\\\"coordinates\\\":[11.4026,53.6499], \\\"type\\\":\\\"Point\\\"}\",\"LV3.101 Bus 60\"],[\"home_116\",0.4,\"b\",null,true,\"{\\\"coordinates\\\":[11.4033,53.6495], \\\"type\\\":\\\"Point\\\"}\",\"LV3.101 Bus 51\"],[\"home_117\",0.4,\"b\",null,true,\"{\\\"coordinates\\\":[11.4026,53.6495], \\\"type\\\":\\\"Point\\\"}\",\"LV3.101 Bus 135\"],[\"home_118\",0.4,\"b\",null,true,\"{\\\"coordinates\\\":[11.4026,53.6491], \\\"type\\\":\\\"Point\\\"}\",\"LV3.101 Bus 86\"],[\"node_1\",0.4,\"b\",null,true,\"{\\\"coordinates\\\":[11.4168,53.6532], \\\"type\\\":\\\"Point\\\"}\",\"LV3.101 Bus 87\"],[\"node_2\",0.4,\"b\",null,true,\"{\\\"coordinates\\\":[11.414,53.652], \\\"type\\\":\\\"Point\\\"}\",\"LV3.101 Bus 3\"],[\"node_3\",0.4,\"b\",null,true,\"{\\\"coordinates\\\":[11.4142,53.6498], \\\"type\\\":\\\"Point\\\"}\",\"LV3.101 Bus 61\"],[\"node_4\",0.4,\"b\",null,true,\"{\\\"coordinates\\\":[11.4146,53.6489], \\\"type\\\":\\\"Point\\\"}\",\"LV3.101 Bus 30\"],[\"node_5\",0.4,\"b\",null,true,\"{\\\"coordinates\\\":[11.4117,53.6533], \\\"type\\\":\\\"Point\\\"}\",\"LV3.101 Bus 54\"],[\"node_6\",0.4,\"b\",null,true,\"{\\\"coordinates\\\":[11.409,53.655], \\\"type\\\":\\\"Point\\\"}\",\"LV3.101 Bus 101\"],[\"node_7\",0.4,\"b\",null,true,\"{\\\"coordinates\\\":[11.4041,53.655], \\\"type\\\":\\\"Point\\\"}\",\"LV3.101 Bus 42\"],[\"node_8\",0.4,\"b\",null,true,\"{\\\"coordinates\\\":[11.4035,53.6521], \\\"type\\\":\\\"Point\\\"}\",\"LV3.101 Bus 117\"],[\"node_9\",0.4,\"b\",null,true,\"{\\\"coordinates\\\":[11.4029,53.6507], \\\"type\\\":\\\"Point\\\"}\",\"LV3.101 Bus 126\"]]}",
+      "orient": "split",
+      "dtype": {
+        "name": "object",
+        "vn_kv": "float64",
+        "type": "object",
+        "zone": "object",
+        "in_service": "bool",
+        "geo": "object",
+        "source_name": "object"
+      },
+      "is_multiindex": false,
+      "is_multicolumn": false
+    },
+    "bus_dc": {
+      "_module": "pandas.core.frame",
+      "_class": "DataFrame",
+      "_object": "{\"columns\":[\"name\",\"vn_kv\",\"type\",\"zone\",\"in_service\",\"geo\"],\"index\":[],\"data\":[]}",
+      "orient": "split",
+      "dtype": {
+        "name": "object",
+        "vn_kv": "float64",
+        "type": "object",
+        "zone": "object",
+        "in_service": "bool",
+        "geo": "object"
+      },
+      "is_multiindex": false,
+      "is_multicolumn": false
+    },
+    "load": {
+      "_module": "pandas.core.frame",
+      "_class": "DataFrame",
+      "_object": "{\"columns\":[\"name\",\"bus\",\"p_mw\",\"q_mvar\",\"const_z_p_percent\",\"const_i_p_percent\",\"const_z_q_percent\",\"const_i_q_percent\",\"sn_mva\",\"scaling\",\"in_service\",\"type\",\"profile\"],\"index\":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95,96,97,98,99,100,101,102,103,104,105,106,107,108,109,110,111,112,113,114,115,116,117,118,119,120,121,122,123,124,125,126,127,128,129,130,131,132,133,134,135,136,137,138,139,140,141,142,143,144],\"data\":[[\"load_1\",2,0.0139,0.0055,0.0,0.0,0.0,0.0,null,1.0,true,\"wye\",\"G4-A\"],[\"load_2\",3,0.002,0.0008,0.0,0.0,0.0,0.0,null,1.0,true,\"wye\",\"H0-L\"],[\"load_3\",4,0.002,0.0008,0.0,0.0,0.0,0.0,null,1.0,true,\"wye\",\"H0-C\"],[\"load_4\",5,0.003,0.0012,0.0,0.0,0.0,0.0,null,1.0,true,\"wye\",\"H0-C\"],[\"load_5\",6,0.002,0.0008,0.0,0.0,0.0,0.0,null,1.0,true,\"wye\",\"H0-C\"],[\"load_6\",7,0.002,0.0008,0.0,0.0,0.0,0.0,null,1.0,true,\"wye\",\"H0-B\"],[\"load_7\",8,0.002,0.0008,0.0,0.0,0.0,0.0,null,1.0,true,\"wye\",\"H0-B\"],[\"load_8\",9,0.003,0.0012,0.0,0.0,0.0,0.0,null,1.0,true,\"wye\",\"H0-A\"],[\"load_9\",9,0.003,0.0012,0.0,0.0,0.0,0.0,null,1.0,true,\"wye\",\"Air_Semi-Parallel_1\"],[\"load_10\",10,0.003,0.0012,0.0,0.0,0.0,0.0,null,1.0,true,\"wye\",\"H0-A\"],[\"load_11\",10,0.004,0.0016,0.0,0.0,0.0,0.0,null,1.0,true,\"wye\",\"Air_Alternative_1\"],[\"load_12\",11,0.002,0.0008,0.0,0.0,0.0,0.0,null,1.0,true,\"wye\",\"H0-A\"],[\"load_13\",11,0.0037,0.0015,0.0,0.0,0.0,0.0,null,1.0,true,\"wye\",\"HLS_A_3.7\"],[\"load_14\",12,0.003,0.0012,0.0,0.0,0.0,0.0,null,1.0,true,\"wye\",\"H0-C\"],[\"load_15\",13,0.004,0.0016,0.0,0.0,0.0,0.0,null,1.0,true,\"wye\",\"H0-C\"],[\"load_16\",13,0.0037,0.0015,0.0,0.0,0.0,0.0,null,1.0,true,\"wye\",\"HLS_C_3.7\"],[\"load_17\",14,0.002,0.0008,0.0,0.0,0.0,0.0,null,1.0,true,\"wye\",\"H0-A\"],[\"load_18\",14,0.004,0.0016,0.0,0.0,0.0,0.0,null,1.0,true,\"wye\",\"Soil_Alternative_1\"],[\"load_19\",15,0.003,0.0012,0.0,0.0,0.0,0.0,null,1.0,true,\"wye\",\"H0-B\"],[\"load_20\",16,0.003,0.0012,0.0,0.0,0.0,0.0,null,1.0,true,\"wye\",\"H0-A\"],[\"load_21\",16,0.0037,0.0015,0.0,0.0,0.0,0.0,null,1.0,true,\"wye\",\"HLS_C_3.7\"],[\"load_22\",17,0.002,0.0008,0.0,0.0,0.0,0.0,null,1.0,true,\"wye\",\"H0-A\"],[\"load_23\",17,0.003,0.0012,0.0,0.0,0.0,0.0,null,1.0,true,\"wye\",\"Air_Parallel_1\"],[\"load_24\",18,0.003,0.0012,0.0,0.0,0.0,0.0,null,1.0,true,\"wye\",\"H0-B\"],[\"load_25\",19,0.003,0.0012,0.0,0.0,0.0,0.0,null,1.0,true,\"wye\",\"H0-A\"],[\"load_26\",20,0.003,0.0012,0.0,0.0,0.0,0.0,null,1.0,true,\"wye\",\"H0-A\"],[\"load_27\",21,0.004,0.0016,0.0,0.0,0.0,0.0,null,1.0,true,\"wye\",\"H0-C\"],[\"load_28\",22,0.003,0.0012,0.0,0.0,0.0,0.0,null,1.0,true,\"wye\",\"H0-L\"],[\"load_29\",23,0.003,0.0012,0.0,0.0,0.0,0.0,null,1.0,true,\"wye\",\"H0-A\"],[\"load_30\",24,0.002,0.0008,0.0,0.0,0.0,0.0,null,1.0,true,\"wye\",\"H0-L\"],[\"load_31\",24,0.004,0.0016,0.0,0.0,0.0,0.0,null,1.0,true,\"wye\",\"Air_Semi-Parallel_1\"],[\"load_32\",25,0.002,0.0008,0.0,0.0,0.0,0.0,null,1.0,true,\"wye\",\"H0-A\"],[\"load_33\",26,0.002,0.0008,0.0,0.0,0.0,0.0,null,1.0,true,\"wye\",\"H0-B\"],[\"load_34\",26,0.0037,0.0015,0.0,0.0,0.0,0.0,null,1.0,true,\"wye\",\"HLS_A_3.7\"],[\"load_35\",26,0.011,0.0043,0.0,0.0,0.0,0.0,null,1.0,true,\"wye\",\"HLS_A_11.0\"],[\"load_36\",27,0.002,0.0008,0.0,0.0,0.0,0.0,null,1.0,true,\"wye\",\"H0-L\"],[\"load_37\",28,0.002,0.0008,0.0,0.0,0.0,0.0,null,1.0,true,\"wye\",\"H0-B\"],[\"load_38\",29,0.002,0.0008,0.0,0.0,0.0,0.0,null,1.0,true,\"wye\",\"H0-L\"],[\"load_39\",30,0.002,0.0008,0.0,0.0,0.0,0.0,null,1.0,true,\"wye\",\"H0-A\"],[\"load_40\",30,0.003,0.0012,0.0,0.0,0.0,0.0,null,1.0,true,\"wye\",\"Air_Semi-Parallel_1\"],[\"load_41\",31,0.002,0.0008,0.0,0.0,0.0,0.0,null,1.0,true,\"wye\",\"H0-A\"],[\"load_42\",32,0.002,0.0008,0.0,0.0,0.0,0.0,null,1.0,true,\"wye\",\"H0-A\"],[\"load_43\",33,0.002,0.0008,0.0,0.0,0.0,0.0,null,1.0,true,\"wye\",\"H0-G\"],[\"load_44\",34,0.002,0.0008,0.0,0.0,0.0,0.0,null,1.0,true,\"wye\",\"H0-B\"],[\"load_45\",35,0.002,0.0008,0.0,0.0,0.0,0.0,null,1.0,true,\"wye\",\"H0-G\"],[\"load_46\",36,0.002,0.0008,0.0,0.0,0.0,0.0,null,1.0,true,\"wye\",\"H0-A\"],[\"load_47\",37,0.002,0.0008,0.0,0.0,0.0,0.0,null,1.0,true,\"wye\",\"H0-A\"],[\"load_48\",38,0.002,0.0008,0.0,0.0,0.0,0.0,null,1.0,true,\"wye\",\"H0-B\"],[\"load_49\",39,0.002,0.0008,0.0,0.0,0.0,0.0,null,1.0,true,\"wye\",\"H0-G\"],[\"load_50\",40,0.002,0.0008,0.0,0.0,0.0,0.0,null,1.0,true,\"wye\",\"H0-L\"],[\"load_51\",41,0.008,0.0031,0.0,0.0,0.0,0.0,null,1.0,true,\"wye\",\"G5-A\"],[\"load_52\",42,0.009,0.0035,0.0,0.0,0.0,0.0,null,1.0,true,\"wye\",\"G1-C\"],[\"load_53\",43,0.002,0.0008,0.0,0.0,0.0,0.0,null,1.0,true,\"wye\",\"H0-B\"],[\"load_54\",44,0.002,0.0008,0.0,0.0,0.0,0.0,null,1.0,true,\"wye\",\"H0-G\"],[\"load_55\",45,0.002,0.0008,0.0,0.0,0.0,0.0,null,1.0,true,\"wye\",\"H0-L\"],[\"load_56\",46,0.002,0.0008,0.0,0.0,0.0,0.0,null,1.0,true,\"wye\",\"H0-B\"],[\"load_57\",46,0.003,0.0012,0.0,0.0,0.0,0.0,null,1.0,true,\"wye\",\"Air_Alternative_1\"],[\"load_58\",47,0.003,0.0012,0.0,0.0,0.0,0.0,null,1.0,true,\"wye\",\"H0-C\"],[\"load_59\",48,0.003,0.0012,0.0,0.0,0.0,0.0,null,1.0,true,\"wye\",\"H0-L\"],[\"load_60\",49,0.002,0.0008,0.0,0.0,0.0,0.0,null,1.0,true,\"wye\",\"H0-G\"],[\"load_61\",50,0.002,0.0008,0.0,0.0,0.0,0.0,null,1.0,true,\"wye\",\"H0-B\"],[\"load_62\",51,0.002,0.0008,0.0,0.0,0.0,0.0,null,1.0,true,\"wye\",\"H0-C\"],[\"load_63\",52,0.003,0.0012,0.0,0.0,0.0,0.0,null,1.0,true,\"wye\",\"H0-B\"],[\"load_64\",53,0.002,0.0008,0.0,0.0,0.0,0.0,null,1.0,true,\"wye\",\"H0-C\"],[\"load_65\",54,0.002,0.0008,0.0,0.0,0.0,0.0,null,1.0,true,\"wye\",\"H0-B\"],[\"load_66\",55,0.002,0.0008,0.0,0.0,0.0,0.0,null,1.0,true,\"wye\",\"H0-C\"],[\"load_67\",56,0.003,0.0012,0.0,0.0,0.0,0.0,null,1.0,true,\"wye\",\"H0-C\"],[\"load_68\",57,0.003,0.0012,0.0,0.0,0.0,0.0,null,1.0,true,\"wye\",\"H0-B\"],[\"load_69\",58,0.002,0.0008,0.0,0.0,0.0,0.0,null,1.0,true,\"wye\",\"H0-L\"],[\"load_70\",59,0.003,0.0012,0.0,0.0,0.0,0.0,null,1.0,true,\"wye\",\"H0-A\"],[\"load_71\",60,0.003,0.0012,0.0,0.0,0.0,0.0,null,1.0,true,\"wye\",\"H0-L\"],[\"load_72\",61,0.003,0.0012,0.0,0.0,0.0,0.0,null,1.0,true,\"wye\",\"H0-G\"],[\"load_73\",62,0.002,0.0008,0.0,0.0,0.0,0.0,null,1.0,true,\"wye\",\"H0-L\"],[\"load_74\",63,0.003,0.0012,0.0,0.0,0.0,0.0,null,1.0,true,\"wye\",\"H0-G\"],[\"load_75\",63,0.004,0.0016,0.0,0.0,0.0,0.0,null,1.0,true,\"wye\",\"Air_Semi-Parallel_1\"],[\"load_76\",64,0.003,0.0012,0.0,0.0,0.0,0.0,null,1.0,true,\"wye\",\"H0-A\"],[\"load_77\",65,0.002,0.0008,0.0,0.0,0.0,0.0,null,1.0,true,\"wye\",\"H0-B\"],[\"load_78\",65,0.005,0.002,0.0,0.0,0.0,0.0,null,1.0,true,\"wye\",\"Soil_Alternative_1\"],[\"load_79\",66,0.003,0.0012,0.0,0.0,0.0,0.0,null,1.0,true,\"wye\",\"H0-A\"],[\"load_80\",67,0.003,0.0012,0.0,0.0,0.0,0.0,null,1.0,true,\"wye\",\"H0-A\"],[\"load_81\",68,0.003,0.0012,0.0,0.0,0.0,0.0,null,1.0,true,\"wye\",\"H0-A\"],[\"load_82\",69,0.003,0.0012,0.0,0.0,0.0,0.0,null,1.0,true,\"wye\",\"H0-A\"],[\"load_83\",70,0.003,0.0012,0.0,0.0,0.0,0.0,null,1.0,true,\"wye\",\"H0-A\"],[\"load_84\",71,0.003,0.0012,0.0,0.0,0.0,0.0,null,1.0,true,\"wye\",\"H0-B\"],[\"load_85\",72,0.003,0.0012,0.0,0.0,0.0,0.0,null,1.0,true,\"wye\",\"H0-A\"],[\"load_86\",73,0.002,0.0008,0.0,0.0,0.0,0.0,null,1.0,true,\"wye\",\"H0-L\"],[\"load_87\",74,0.002,0.0008,0.0,0.0,0.0,0.0,null,1.0,true,\"wye\",\"H0-G\"],[\"load_88\",75,0.003,0.0012,0.0,0.0,0.0,0.0,null,1.0,true,\"wye\",\"H0-G\"],[\"load_89\",75,0.0037,0.0015,0.0,0.0,0.0,0.0,null,1.0,true,\"wye\",\"APLS_A_3.7\"],[\"load_90\",76,0.002,0.0008,0.0,0.0,0.0,0.0,null,1.0,true,\"wye\",\"H0-B\"],[\"load_91\",77,0.003,0.0012,0.0,0.0,0.0,0.0,null,1.0,true,\"wye\",\"H0-A\"],[\"load_92\",77,0.0037,0.0015,0.0,0.0,0.0,0.0,null,1.0,true,\"wye\",\"HLS_A_3.7\"],[\"load_93\",78,0.002,0.0008,0.0,0.0,0.0,0.0,null,1.0,true,\"wye\",\"H0-B\"],[\"load_94\",79,0.002,0.0008,0.0,0.0,0.0,0.0,null,1.0,true,\"wye\",\"H0-L\"],[\"load_95\",80,0.003,0.0012,0.0,0.0,0.0,0.0,null,1.0,true,\"wye\",\"H0-B\"],[\"load_96\",81,0.003,0.0012,0.0,0.0,0.0,0.0,null,1.0,true,\"wye\",\"H0-C\"],[\"load_97\",82,0.002,0.0008,0.0,0.0,0.0,0.0,null,1.0,true,\"wye\",\"H0-G\"],[\"load_98\",83,0.002,0.0008,0.0,0.0,0.0,0.0,null,1.0,true,\"wye\",\"H0-C\"],[\"load_99\",84,0.002,0.0008,0.0,0.0,0.0,0.0,null,1.0,true,\"wye\",\"H0-G\"],[\"load_100\",85,0.003,0.0012,0.0,0.0,0.0,0.0,null,1.0,true,\"wye\",\"H0-L\"],[\"load_101\",85,0.004,0.0016,0.0,0.0,0.0,0.0,null,1.0,true,\"wye\",\"Air_Parallel_1\"],[\"load_102\",86,0.012,0.0047,0.0,0.0,0.0,0.0,null,1.0,true,\"wye\",\"G6-A\"],[\"load_103\",86,0.0037,0.0015,0.0,0.0,0.0,0.0,null,1.0,true,\"wye\",\"APLS_A_3.7\"],[\"load_104\",87,0.002,0.0008,0.0,0.0,0.0,0.0,null,1.0,true,\"wye\",\"H0-L\"],[\"load_105\",87,0.002,0.0008,0.0,0.0,0.0,0.0,null,1.0,true,\"wye\",\"Air_Semi-Parallel_1\"],[\"load_106\",88,0.003,0.0012,0.0,0.0,0.0,0.0,null,1.0,true,\"wye\",\"H0-L\"],[\"load_107\",89,0.002,0.0008,0.0,0.0,0.0,0.0,null,1.0,true,\"wye\",\"H0-A\"],[\"load_108\",90,0.002,0.0008,0.0,0.0,0.0,0.0,null,1.0,true,\"wye\",\"H0-B\"],[\"load_109\",91,0.003,0.0012,0.0,0.0,0.0,0.0,null,1.0,true,\"wye\",\"H0-A\"],[\"load_110\",92,0.003,0.0012,0.0,0.0,0.0,0.0,null,1.0,true,\"wye\",\"H0-B\"],[\"load_111\",93,0.002,0.0008,0.0,0.0,0.0,0.0,null,1.0,true,\"wye\",\"H0-C\"],[\"load_112\",94,0.002,0.0008,0.0,0.0,0.0,0.0,null,1.0,true,\"wye\",\"H0-A\"],[\"load_113\",95,0.002,0.0008,0.0,0.0,0.0,0.0,null,1.0,true,\"wye\",\"H0-A\"],[\"load_114\",96,0.003,0.0012,0.0,0.0,0.0,0.0,null,1.0,true,\"wye\",\"H0-C\"],[\"load_115\",96,0.0037,0.0015,0.0,0.0,0.0,0.0,null,1.0,true,\"wye\",\"HLS_B_3.7\"],[\"load_116\",97,0.002,0.0008,0.0,0.0,0.0,0.0,null,1.0,true,\"wye\",\"H0-G\"],[\"load_117\",98,0.002,0.0008,0.0,0.0,0.0,0.0,null,1.0,true,\"wye\",\"H0-A\"],[\"load_118\",98,0.0037,0.0015,0.0,0.0,0.0,0.0,null,1.0,true,\"wye\",\"HLS_A_3.7\"],[\"load_119\",99,0.002,0.0008,0.0,0.0,0.0,0.0,null,1.0,true,\"wye\",\"H0-G\"],[\"load_120\",100,0.003,0.0012,0.0,0.0,0.0,0.0,null,1.0,true,\"wye\",\"H0-G\"],[\"load_121\",100,0.0189,0.0075,0.0,0.0,0.0,0.0,null,1.0,true,\"wye\",\"Air_Alternative_1\"],[\"load_122\",101,0.003,0.0012,0.0,0.0,0.0,0.0,null,1.0,true,\"wye\",\"H0-G\"],[\"load_123\",102,0.002,0.0008,0.0,0.0,0.0,0.0,null,1.0,true,\"wye\",\"H0-L\"],[\"load_124\",103,0.002,0.0008,0.0,0.0,0.0,0.0,null,1.0,true,\"wye\",\"H0-G\"],[\"load_125\",104,0.002,0.0008,0.0,0.0,0.0,0.0,null,1.0,true,\"wye\",\"H0-C\"],[\"load_126\",105,0.003,0.0012,0.0,0.0,0.0,0.0,null,1.0,true,\"wye\",\"H0-C\"],[\"load_127\",106,0.002,0.0008,0.0,0.0,0.0,0.0,null,1.0,true,\"wye\",\"H0-L\"],[\"load_128\",107,0.003,0.0012,0.0,0.0,0.0,0.0,null,1.0,true,\"wye\",\"H0-C\"],[\"load_129\",108,0.003,0.0012,0.0,0.0,0.0,0.0,null,1.0,true,\"wye\",\"H0-C\"],[\"load_130\",109,0.003,0.0012,0.0,0.0,0.0,0.0,null,1.0,true,\"wye\",\"H0-B\"],[\"load_131\",109,0.0037,0.0015,0.0,0.0,0.0,0.0,null,1.0,true,\"wye\",\"HLS_B_3.7\"],[\"load_132\",110,0.002,0.0008,0.0,0.0,0.0,0.0,null,1.0,true,\"wye\",\"H0-L\"],[\"load_133\",111,0.002,0.0008,0.0,0.0,0.0,0.0,null,1.0,true,\"wye\",\"H0-C\"],[\"load_134\",111,0.011,0.0043,0.0,0.0,0.0,0.0,null,1.0,true,\"wye\",\"HLS_A_11.0\"],[\"load_135\",112,0.004,0.0016,0.0,0.0,0.0,0.0,null,1.0,true,\"wye\",\"H0-A\"],[\"load_136\",112,0.0279,0.011,0.0,0.0,0.0,0.0,null,1.0,true,\"wye\",\"Soil_Alternative_1\"],[\"load_137\",113,0.003,0.0012,0.0,0.0,0.0,0.0,null,1.0,true,\"wye\",\"H0-L\"],[\"load_138\",114,0.002,0.0008,0.0,0.0,0.0,0.0,null,1.0,true,\"wye\",\"H0-L\"],[\"load_139\",115,0.004,0.0016,0.0,0.0,0.0,0.0,null,1.0,true,\"wye\",\"H0-A\"],[\"load_140\",116,0.002,0.0008,0.0,0.0,0.0,0.0,null,1.0,true,\"wye\",\"H0-G\"],[\"load_141\",116,0.004,0.0016,0.0,0.0,0.0,0.0,null,1.0,true,\"wye\",\"Air_Semi-Parallel_1\"],[\"load_142\",117,0.008,0.0031,0.0,0.0,0.0,0.0,null,1.0,true,\"wye\",\"G1-C\"],[\"load_143\",117,0.002,0.0008,0.0,0.0,0.0,0.0,null,1.0,true,\"wye\",\"Air_Alternative_1\"],[\"load_144\",118,0.003,0.0012,0.0,0.0,0.0,0.0,null,1.0,true,\"wye\",\"H0-B\"],[\"load_145\",119,0.003,0.0012,0.0,0.0,0.0,0.0,null,1.0,true,\"wye\",\"H0-L\"]]}",
+      "orient": "split",
+      "dtype": {
+        "name": "object",
+        "bus": "uint32",
+        "p_mw": "float64",
+        "q_mvar": "float64",
+        "const_z_p_percent": "float64",
+        "const_i_p_percent": "float64",
+        "const_z_q_percent": "float64",
+        "const_i_q_percent": "float64",
+        "sn_mva": "float64",
+        "scaling": "float64",
+        "in_service": "bool",
+        "type": "object",
+        "profile": "object"
+      },
+      "is_multiindex": false,
+      "is_multicolumn": false
+    },
+    "sgen": {
+      "_module": "pandas.core.frame",
+      "_class": "DataFrame",
+      "_object": "{\"columns\":[\"name\",\"bus\",\"p_mw\",\"q_mvar\",\"min_q_mvar\",\"max_q_mvar\",\"sn_mva\",\"scaling\",\"controllable\",\"id_q_capability_characteristic\",\"reactive_capability_curve\",\"curve_style\",\"in_service\",\"type\",\"current_source\"],\"index\":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24],\"data\":[[\"existing_pv_1\",22,0.014,0.0,null,null,null,1.0,false,null,false,null,true,\"wye\",true],[\"existing_pv_2\",24,0.0028,0.0,null,null,null,1.0,false,null,false,null,true,\"wye\",true],[\"existing_pv_3\",25,0.017,0.0,null,null,null,1.0,false,null,false,null,true,\"wye\",true],[\"existing_pv_4\",31,0.0091,0.0,null,null,null,1.0,false,null,false,null,true,\"wye\",true],[\"existing_pv_5\",36,0.0068,0.0,null,null,null,1.0,false,null,false,null,true,\"wye\",true],[\"existing_pv_6\",41,0.0018,0.0,null,null,null,1.0,false,null,false,null,true,\"wye\",true],[\"existing_pv_7\",45,0.0083,0.0,null,null,null,1.0,false,null,false,null,true,\"wye\",true],[\"existing_pv_8\",49,0.0066,0.0,null,null,null,1.0,false,null,false,null,true,\"wye\",true],[\"existing_pv_9\",50,0.0043,0.0,null,null,null,1.0,false,null,false,null,true,\"wye\",true],[\"existing_pv_10\",61,0.0092,0.0,null,null,null,1.0,false,null,false,null,true,\"wye\",true],[\"existing_pv_11\",65,0.018,0.0,null,null,null,1.0,false,null,false,null,true,\"wye\",true],[\"existing_pv_12\",69,0.0103,0.0,null,null,null,1.0,false,null,false,null,true,\"wye\",true],[\"existing_pv_13\",70,0.0066,0.0,null,null,null,1.0,false,null,false,null,true,\"wye\",true],[\"existing_pv_14\",72,0.0103,0.0,null,null,null,1.0,false,null,false,null,true,\"wye\",true],[\"existing_pv_15\",74,0.0076,0.0,null,null,null,1.0,false,null,false,null,true,\"wye\",true],[\"existing_pv_16\",79,0.0076,0.0,null,null,null,1.0,false,null,false,null,true,\"wye\",true],[\"existing_pv_17\",80,0.027,0.0,null,null,null,1.0,false,null,false,null,true,\"wye\",true],[\"existing_pv_18\",81,0.0087,0.0,null,null,null,1.0,false,null,false,null,true,\"wye\",true],[\"existing_pv_19\",85,0.0069,0.0,null,null,null,1.0,false,null,false,null,true,\"wye\",true],[\"existing_pv_20\",87,0.0028,0.0,null,null,null,1.0,false,null,false,null,true,\"wye\",true],[\"existing_pv_21\",91,0.0326,0.0,null,null,null,1.0,false,null,false,null,true,\"wye\",true],[\"existing_pv_22\",93,0.0058,0.0,null,null,null,1.0,false,null,false,null,true,\"wye\",true],[\"existing_pv_23\",97,0.0067,0.0,null,null,null,1.0,false,null,false,null,true,\"wye\",true],[\"existing_pv_24\",109,0.0036,0.0,null,null,null,1.0,false,null,false,null,true,\"wye\",true],[\"existing_pv_25\",119,0.0078,0.0,null,null,null,1.0,false,null,false,null,true,\"wye\",true]]}",
+      "orient": "split",
+      "dtype": {
+        "name": "object",
+        "bus": "int64",
+        "p_mw": "float64",
+        "q_mvar": "float64",
+        "min_q_mvar": "float64",
+        "max_q_mvar": "float64",
+        "sn_mva": "float64",
+        "scaling": "float64",
+        "controllable": "bool",
+        "id_q_capability_characteristic": "Int64",
+        "reactive_capability_curve": "bool",
+        "curve_style": "object",
+        "in_service": "bool",
+        "type": "object",
+        "current_source": "bool"
+      },
+      "is_multiindex": false,
+      "is_multicolumn": false
+    },
+    "motor": {
+      "_module": "pandas.core.frame",
+      "_class": "DataFrame",
+      "_object": "{\"columns\":[\"name\",\"bus\",\"pn_mech_mw\",\"loading_percent\",\"cos_phi\",\"cos_phi_n\",\"efficiency_percent\",\"efficiency_n_percent\",\"lrc_pu\",\"vn_kv\",\"scaling\",\"in_service\",\"rx\"],\"index\":[],\"data\":[]}",
+      "orient": "split",
+      "dtype": {
+        "name": "object",
+        "bus": "int64",
+        "pn_mech_mw": "float64",
+        "loading_percent": "float64",
+        "cos_phi": "float64",
+        "cos_phi_n": "float64",
+        "efficiency_percent": "float64",
+        "efficiency_n_percent": "float64",
+        "lrc_pu": "float64",
+        "vn_kv": "float64",
+        "scaling": "float64",
+        "in_service": "bool",
+        "rx": "float64"
+      },
+      "is_multiindex": false,
+      "is_multicolumn": false
+    },
+    "asymmetric_load": {
+      "_module": "pandas.core.frame",
+      "_class": "DataFrame",
+      "_object": "{\"columns\":[\"name\",\"bus\",\"p_a_mw\",\"q_a_mvar\",\"p_b_mw\",\"q_b_mvar\",\"p_c_mw\",\"q_c_mvar\",\"sn_mva\",\"scaling\",\"in_service\",\"type\"],\"index\":[],\"data\":[]}",
+      "orient": "split",
+      "dtype": {
+        "name": "object",
+        "bus": "uint32",
+        "p_a_mw": "float64",
+        "q_a_mvar": "float64",
+        "p_b_mw": "float64",
+        "q_b_mvar": "float64",
+        "p_c_mw": "float64",
+        "q_c_mvar": "float64",
+        "sn_mva": "float64",
+        "scaling": "float64",
+        "in_service": "bool",
+        "type": "object"
+      },
+      "is_multiindex": false,
+      "is_multicolumn": false
+    },
+    "asymmetric_sgen": {
+      "_module": "pandas.core.frame",
+      "_class": "DataFrame",
+      "_object": "{\"columns\":[\"name\",\"bus\",\"p_a_mw\",\"q_a_mvar\",\"p_b_mw\",\"q_b_mvar\",\"p_c_mw\",\"q_c_mvar\",\"sn_mva\",\"scaling\",\"in_service\",\"type\",\"current_source\"],\"index\":[],\"data\":[]}",
+      "orient": "split",
+      "dtype": {
+        "name": "object",
+        "bus": "int64",
+        "p_a_mw": "float64",
+        "q_a_mvar": "float64",
+        "p_b_mw": "float64",
+        "q_b_mvar": "float64",
+        "p_c_mw": "float64",
+        "q_c_mvar": "float64",
+        "sn_mva": "float64",
+        "scaling": "float64",
+        "in_service": "bool",
+        "type": "object",
+        "current_source": "bool"
+      },
+      "is_multiindex": false,
+      "is_multicolumn": false
+    },
+    "storage": {
+      "_module": "pandas.core.frame",
+      "_class": "DataFrame",
+      "_object": "{\"columns\":[\"name\",\"bus\",\"p_mw\",\"q_mvar\",\"sn_mva\",\"soc_percent\",\"min_e_mwh\",\"max_e_mwh\",\"scaling\",\"in_service\",\"type\"],\"index\":[],\"data\":[]}",
+      "orient": "split",
+      "dtype": {
+        "name": "object",
+        "bus": "int64",
+        "p_mw": "float64",
+        "q_mvar": "float64",
+        "sn_mva": "float64",
+        "soc_percent": "float64",
+        "min_e_mwh": "float64",
+        "max_e_mwh": "float64",
+        "scaling": "float64",
+        "in_service": "bool",
+        "type": "object"
+      },
+      "is_multiindex": false,
+      "is_multicolumn": false
+    },
+    "gen": {
+      "_module": "pandas.core.frame",
+      "_class": "DataFrame",
+      "_object": "{\"columns\":[\"name\",\"bus\",\"p_mw\",\"vm_pu\",\"sn_mva\",\"min_q_mvar\",\"max_q_mvar\",\"scaling\",\"slack\",\"controllable\",\"id_q_capability_characteristic\",\"reactive_capability_curve\",\"curve_style\",\"in_service\",\"slack_weight\",\"type\"],\"index\":[],\"data\":[]}",
+      "orient": "split",
+      "dtype": {
+        "name": "object",
+        "bus": "uint32",
+        "p_mw": "float64",
+        "vm_pu": "float64",
+        "sn_mva": "float64",
+        "min_q_mvar": "float64",
+        "max_q_mvar": "float64",
+        "scaling": "float64",
+        "slack": "bool",
+        "controllable": "bool",
+        "id_q_capability_characteristic": "uint32",
+        "reactive_capability_curve": "bool",
+        "curve_style": "object",
+        "in_service": "bool",
+        "slack_weight": "float64",
+        "type": "object"
+      },
+      "is_multiindex": false,
+      "is_multicolumn": false
+    },
+    "switch": {
+      "_module": "pandas.core.frame",
+      "_class": "DataFrame",
+      "_object": "{\"columns\":[\"bus\",\"element\",\"et\",\"type\",\"closed\",\"name\",\"z_ohm\",\"in_ka\"],\"index\":[],\"data\":[]}",
+      "orient": "split",
+      "dtype": {
+        "bus": "int64",
+        "element": "int64",
+        "et": "object",
+        "type": "object",
+        "closed": "bool",
+        "name": "object",
+        "z_ohm": "float64",
+        "in_ka": "float64"
+      },
+      "is_multiindex": false,
+      "is_multicolumn": false
+    },
+    "shunt": {
+      "_module": "pandas.core.frame",
+      "_class": "DataFrame",
+      "_object": "{\"columns\":[\"bus\",\"name\",\"q_mvar\",\"p_mw\",\"vn_kv\",\"step\",\"max_step\",\"id_characteristic_table\",\"step_dependency_table\",\"in_service\"],\"index\":[],\"data\":[]}",
+      "orient": "split",
+      "dtype": {
+        "bus": "uint32",
+        "name": "object",
+        "q_mvar": "float64",
+        "p_mw": "float64",
+        "vn_kv": "float64",
+        "step": "uint32",
+        "max_step": "uint32",
+        "id_characteristic_table": "uint32",
+        "step_dependency_table": "bool",
+        "in_service": "bool"
+      },
+      "is_multiindex": false,
+      "is_multicolumn": false
+    },
+    "svc": {
+      "_module": "pandas.core.frame",
+      "_class": "DataFrame",
+      "_object": "{\"columns\":[\"name\",\"bus\",\"x_l_ohm\",\"x_cvar_ohm\",\"set_vm_pu\",\"thyristor_firing_angle_degree\",\"controllable\",\"in_service\",\"min_angle_degree\",\"max_angle_degree\"],\"index\":[],\"data\":[]}",
+      "orient": "split",
+      "dtype": {
+        "name": "object",
+        "bus": "uint32",
+        "x_l_ohm": "float64",
+        "x_cvar_ohm": "float64",
+        "set_vm_pu": "float64",
+        "thyristor_firing_angle_degree": "float64",
+        "controllable": "bool",
+        "in_service": "bool",
+        "min_angle_degree": "float64",
+        "max_angle_degree": "float64"
+      },
+      "is_multiindex": false,
+      "is_multicolumn": false
+    },
+    "ssc": {
+      "_module": "pandas.core.frame",
+      "_class": "DataFrame",
+      "_object": "{\"columns\":[\"name\",\"bus\",\"r_ohm\",\"x_ohm\",\"vm_internal_pu\",\"va_internal_degree\",\"set_vm_pu\",\"controllable\",\"in_service\"],\"index\":[],\"data\":[]}",
+      "orient": "split",
+      "dtype": {
+        "name": "object",
+        "bus": "uint32",
+        "r_ohm": "float64",
+        "x_ohm": "float64",
+        "vm_internal_pu": "float64",
+        "va_internal_degree": "float64",
+        "set_vm_pu": "float64",
+        "controllable": "bool",
+        "in_service": "bool"
+      },
+      "is_multiindex": false,
+      "is_multicolumn": false
+    },
+    "vsc": {
+      "_module": "pandas.core.frame",
+      "_class": "DataFrame",
+      "_object": "{\"columns\":[\"name\",\"bus\",\"bus_dc\",\"r_ohm\",\"x_ohm\",\"r_dc_ohm\",\"pl_dc_mw\",\"control_mode_ac\",\"control_value_ac\",\"control_mode_dc\",\"control_value_dc\",\"controllable\",\"in_service\",\"ref_bus\"],\"index\":[],\"data\":[]}",
+      "orient": "split",
+      "dtype": {
+        "name": "object",
+        "bus": "uint32",
+        "bus_dc": "uint32",
+        "r_ohm": "float64",
+        "x_ohm": "float64",
+        "r_dc_ohm": "float64",
+        "pl_dc_mw": "float64",
+        "control_mode_ac": "object",
+        "control_value_ac": "float64",
+        "control_mode_dc": "object",
+        "control_value_dc": "float64",
+        "controllable": "bool",
+        "in_service": "bool",
+        "ref_bus": "uint32"
+      },
+      "is_multiindex": false,
+      "is_multicolumn": false
+    },
+    "ext_grid": {
+      "_module": "pandas.core.frame",
+      "_class": "DataFrame",
+      "_object": "{\"columns\":[\"name\",\"bus\",\"vm_pu\",\"va_degree\",\"slack_weight\",\"in_service\",\"controllable\"],\"index\":[0],\"data\":[[\"external_grid\",0,1.0,0.0,1.0,true,false]]}",
+      "orient": "split",
+      "dtype": {
+        "name": "object",
+        "bus": "uint32",
+        "vm_pu": "float64",
+        "va_degree": "float64",
+        "slack_weight": "float64",
+        "in_service": "bool",
+        "controllable": "bool"
+      },
+      "is_multiindex": false,
+      "is_multicolumn": false
+    },
+    "line": {
+      "_module": "pandas.core.frame",
+      "_class": "DataFrame",
+      "_object": "{\"columns\":[\"name\",\"std_type\",\"from_bus\",\"to_bus\",\"length_km\",\"r_ohm_per_km\",\"x_ohm_per_km\",\"c_nf_per_km\",\"g_us_per_km\",\"max_i_ka\",\"df\",\"parallel\",\"type\",\"in_service\",\"geo\",\"source_name\",\"cable_type\"],\"index\":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95,96,97,98,99,100,101,102,103,104,105,106,107,108,109,110,111,112,113,114,115,116,117,118,119,120,121,122,123,124,125,126],\"data\":[[\"line_1\",null,2,3,0.0585342,0.2067,0.0804248,829.999394421957845,0.0,0.27,1.0,1,null,true,null,\"LV3.101 Line 21\",\"NAYY 4x150SE 0.6\\/1kV\"],[\"line_2\",null,1,2,0.0822515,0.2067,0.0804248,829.999394421957845,0.0,0.27,1.0,1,null,true,null,\"LV3.101 Line 104\",\"NAYY 4x150SE 0.6\\/1kV\"],[\"line_3\",null,11,13,0.0232896,0.2067,0.0804248,829.999394421957845,0.0,0.27,1.0,1,null,true,null,\"LV3.101 Line 7\",\"NAYY 4x150SE 0.6\\/1kV\"],[\"line_4\",null,9,11,0.0224202,0.2067,0.0804248,829.999394421957845,0.0,0.27,1.0,1,null,true,null,\"LV3.101 Line 3\",\"NAYY 4x150SE 0.6\\/1kV\"],[\"line_5\",null,101,103,0.00270991,0.2067,0.0804248,829.999394421957845,0.0,0.27,1.0,1,null,true,null,\"LV3.101 Line 63\",\"NAYY 4x150SE 0.6\\/1kV\"],[\"line_6\",null,126,101,0.015993,0.2067,0.0804248,829.999394421957845,0.0,0.27,1.0,1,null,true,null,\"LV3.101 Line 38\",\"NAYY 4x150SE 0.6\\/1kV\"],[\"line_7\",null,104,102,0.00128597,0.2067,0.0804248,829.999394421957845,0.0,0.27,1.0,1,null,true,null,\"LV3.101 Line 8\",\"NAYY 4x150SE 0.6\\/1kV\"],[\"line_8\",null,102,100,0.0128602,0.2067,0.0804248,829.999394421957845,0.0,0.27,1.0,1,null,true,null,\"LV3.101 Line 126\",\"NAYY 4x150SE 0.6\\/1kV\"],[\"line_9\",null,103,105,0.00123807,0.2067,0.0804248,829.999394421957845,0.0,0.27,1.0,1,null,true,null,\"LV3.101 Line 12\",\"NAYY 4x150SE 0.6\\/1kV\"],[\"line_10\",null,106,104,0.00463777,0.2067,0.0804248,829.999394421957845,0.0,0.27,1.0,1,null,true,null,\"LV3.101 Line 42\",\"NAYY 4x150SE 0.6\\/1kV\"],[\"line_11\",null,107,106,0.0111255,0.2067,0.0804248,829.999394421957845,0.0,0.27,1.0,1,null,true,null,\"LV3.101 Line 115\",\"NAYY 4x150SE 0.6\\/1kV\"],[\"line_12\",null,127,107,0.0157887,0.2067,0.0804248,829.999394421957845,0.0,0.27,1.0,1,null,true,null,\"LV3.101 Line 84\",\"NAYY 4x150SE 0.6\\/1kV\"],[\"line_13\",null,110,108,0.0101905,0.2067,0.0804248,829.999394421957845,0.0,0.27,1.0,1,null,true,null,\"LV3.101 Line 83\",\"NAYY 4x150SE 0.6\\/1kV\"],[\"line_14\",null,108,127,0.0353475,0.2067,0.0804248,829.999394421957845,0.0,0.27,1.0,1,null,true,null,\"LV3.101 Line 77\",\"NAYY 4x150SE 0.6\\/1kV\"],[\"line_15\",null,109,111,0.0108022,0.2067,0.0804248,829.999394421957845,0.0,0.27,1.0,1,null,true,null,\"LV3.101 Line 31\",\"NAYY 4x150SE 0.6\\/1kV\"],[\"line_16\",null,127,109,0.01781,0.2067,0.0804248,829.999394421957845,0.0,0.27,1.0,1,null,true,null,\"LV3.101 Line 135\",\"NAYY 4x150SE 0.6\\/1kV\"],[\"line_17\",null,128,110,0.0255392,0.2067,0.0804248,829.999394421957845,0.0,0.27,1.0,1,null,true,null,\"LV3.101 Line 30\",\"NAYY 4x150SE 0.6\\/1kV\"],[\"line_18\",null,12,14,0.00151298,0.2067,0.0804248,829.999394421957845,0.0,0.27,1.0,1,null,true,null,\"LV3.101 Line 121\",\"NAYY 4x150SE 0.6\\/1kV\"],[\"line_19\",null,10,12,0.0229465,0.2067,0.0804248,829.999394421957845,0.0,0.27,1.0,1,null,true,null,\"LV3.101 Line 93\",\"NAYY 4x150SE 0.6\\/1kV\"],[\"line_20\",null,111,112,0.00119689,0.2067,0.0804248,829.999394421957845,0.0,0.27,1.0,1,null,true,null,\"LV3.101 Line 97\",\"NAYY 4x150SE 0.6\\/1kV\"],[\"line_21\",null,115,113,0.0157142,0.2067,0.0804248,829.999394421957845,0.0,0.27,1.0,1,null,true,null,\"LV3.101 Line 17\",\"NAYY 4x150SE 0.6\\/1kV\"],[\"line_22\",null,113,128,0.0361795,0.2067,0.0804248,829.999394421957845,0.0,0.27,1.0,1,null,true,null,\"LV3.101 Line 91\",\"NAYY 4x150SE 0.6\\/1kV\"],[\"line_23\",null,114,116,0.00161497,0.2067,0.0804248,829.999394421957845,0.0,0.27,1.0,1,null,true,null,\"LV3.101 Line 86\",\"NAYY 4x150SE 0.6\\/1kV\"],[\"line_24\",null,128,114,0.0122898,0.2067,0.0804248,829.999394421957845,0.0,0.27,1.0,1,null,true,null,\"LV3.101 Line 35\",\"NAYY 4x150SE 0.6\\/1kV\"],[\"line_25\",null,117,115,0.00994912,0.2067,0.0804248,829.999394421957845,0.0,0.27,1.0,1,null,true,null,\"LV3.101 Line 56\",\"NAYY 4x150SE 0.6\\/1kV\"],[\"line_26\",null,116,118,0.0075508,0.2067,0.0804248,829.999394421957845,0.0,0.27,1.0,1,null,true,null,\"LV3.101 Line 20\",\"NAYY 4x150SE 0.6\\/1kV\"],[\"line_27\",null,118,119,0.0242906,0.2067,0.0804248,829.999394421957845,0.0,0.27,1.0,1,null,true,null,\"LV3.101 Line 51\",\"NAYY 4x150SE 0.6\\/1kV\"],[\"line_28\",null,13,15,0.0504014,0.2067,0.0804248,829.999394421957845,0.0,0.27,1.0,1,null,true,null,\"LV3.101 Line 10\",\"NAYY 4x150SE 0.6\\/1kV\"],[\"line_29\",null,14,16,0.0403499,0.2067,0.0804248,829.999394421957845,0.0,0.27,1.0,1,null,true,null,\"LV3.101 Line 132\",\"NAYY 4x150SE 0.6\\/1kV\"],[\"line_30\",null,15,17,0.0225228,0.2067,0.0804248,829.999394421957845,0.0,0.27,1.0,1,null,true,null,\"LV3.101 Line 120\",\"NAYY 4x150SE 0.6\\/1kV\"],[\"line_31\",null,16,18,0.0226867,0.2067,0.0804248,829.999394421957845,0.0,0.27,1.0,1,null,true,null,\"LV3.101 Line 2\",\"NAYY 4x150SE 0.6\\/1kV\"],[\"line_32\",null,18,19,0.0235563,0.2067,0.0804248,829.999394421957845,0.0,0.27,1.0,1,null,true,null,\"LV3.101 Line 67\",\"NAYY 4x150SE 0.6\\/1kV\"],[\"line_33\",null,19,20,0.00362851,0.2067,0.0804248,829.999394421957845,0.0,0.27,1.0,1,null,true,null,\"LV3.101 Line 53\",\"NAYY 4x150SE 0.6\\/1kV\"],[\"line_34\",null,20,21,0.0144843,0.2067,0.0804248,829.999394421957845,0.0,0.27,1.0,1,null,true,null,\"LV3.101 Line 89\",\"NAYY 4x150SE 0.6\\/1kV\"],[\"line_35\",null,3,4,0.0353929,0.2067,0.0804248,829.999394421957845,0.0,0.27,1.0,1,null,true,null,\"LV3.101 Line 113\",\"NAYY 4x150SE 0.6\\/1kV\"],[\"line_36\",null,21,22,0.0190418,0.2067,0.0804248,829.999394421957845,0.0,0.27,1.0,1,null,true,null,\"LV3.101 Line 65\",\"NAYY 4x150SE 0.6\\/1kV\"],[\"line_37\",null,22,23,0.0168444,0.2067,0.0804248,829.999394421957845,0.0,0.27,1.0,1,null,true,null,\"LV3.101 Line 60\",\"NAYY 4x150SE 0.6\\/1kV\"],[\"line_38\",null,23,24,0.00403932,0.2067,0.0804248,829.999394421957845,0.0,0.27,1.0,1,null,true,null,\"LV3.101 Line 43\",\"NAYY 4x150SE 0.6\\/1kV\"],[\"line_39\",null,24,25,0.0238476,0.2067,0.0804248,829.999394421957845,0.0,0.27,1.0,1,null,true,null,\"LV3.101 Line 100\",\"NAYY 4x150SE 0.6\\/1kV\"],[\"line_40\",null,27,26,0.00409388,0.2067,0.0804248,829.999394421957845,0.0,0.27,1.0,1,null,true,null,\"LV3.101 Line 29\",\"NAYY 4x150SE 0.6\\/1kV\"],[\"line_41\",null,1,26,0.0820309,0.2067,0.0804248,829.999394421957845,0.0,0.27,1.0,1,null,true,null,\"LV3.101 Line 127\",\"NAYY 4x150SE 0.6\\/1kV\"],[\"line_42\",null,28,27,0.00490359,0.2067,0.0804248,829.999394421957845,0.0,0.27,1.0,1,null,true,null,\"LV3.101 Line 134\",\"NAYY 4x150SE 0.6\\/1kV\"],[\"line_43\",null,29,28,0.00715753,0.2067,0.0804248,829.999394421957845,0.0,0.27,1.0,1,null,true,null,\"LV3.101 Line 28\",\"NAYY 4x150SE 0.6\\/1kV\"],[\"line_44\",null,30,29,0.00532133,0.2067,0.0804248,829.999394421957845,0.0,0.27,1.0,1,null,true,null,\"LV3.101 Line 130\",\"NAYY 4x150SE 0.6\\/1kV\"],[\"line_45\",null,31,30,0.00396229,0.2067,0.0804248,829.999394421957845,0.0,0.27,1.0,1,null,true,null,\"LV3.101 Line 15\",\"NAYY 4x150SE 0.6\\/1kV\"],[\"line_46\",null,4,5,0.0138869,0.2067,0.0804248,829.999394421957845,0.0,0.27,1.0,1,null,true,null,\"LV3.101 Line 95\",\"NAYY 4x150SE 0.6\\/1kV\"],[\"line_47\",null,32,31,0.00876997,0.2067,0.0804248,829.999394421957845,0.0,0.27,1.0,1,null,true,null,\"LV3.101 Line 59\",\"NAYY 4x150SE 0.6\\/1kV\"],[\"line_48\",null,33,32,0.0114533,0.2067,0.0804248,829.999394421957845,0.0,0.27,1.0,1,null,true,null,\"LV3.101 Line 45\",\"NAYY 4x150SE 0.6\\/1kV\"],[\"line_49\",null,34,33,0.00422241,0.2067,0.0804248,829.999394421957845,0.0,0.27,1.0,1,null,true,null,\"LV3.101 Line 106\",\"NAYY 4x150SE 0.6\\/1kV\"],[\"line_50\",null,121,34,0.0412435,0.2067,0.0804248,829.999394421957845,0.0,0.27,1.0,1,null,true,null,\"LV3.101 Line 27\",\"NAYY 4x150SE 0.6\\/1kV\"],[\"line_51\",null,35,37,0.00797061,0.2067,0.0804248,829.999394421957845,0.0,0.27,1.0,1,null,true,null,\"LV3.101 Line 73\",\"NAYY 4x150SE 0.6\\/1kV\"],[\"line_52\",null,121,35,0.0342991,0.2067,0.0804248,829.999394421957845,0.0,0.27,1.0,1,null,true,null,\"LV3.101 Line 72\",\"NAYY 4x150SE 0.6\\/1kV\"],[\"line_53\",null,121,36,0.053218,0.2067,0.0804248,829.999394421957845,0.0,0.27,1.0,1,null,true,null,\"LV3.101 Line 13\",\"NAYY 4x150SE 0.6\\/1kV\"],[\"line_54\",null,37,38,0.00368286,0.2067,0.0804248,829.999394421957845,0.0,0.27,1.0,1,null,true,null,\"LV3.101 Line 119\",\"NAYY 4x150SE 0.6\\/1kV\"],[\"line_55\",null,38,39,0.00766335,0.2067,0.0804248,829.999394421957845,0.0,0.27,1.0,1,null,true,null,\"LV3.101 Line 70\",\"NAYY 4x150SE 0.6\\/1kV\"],[\"line_56\",null,39,122,0.139526,0.2067,0.0804248,829.999394421957845,0.0,0.27,1.0,1,null,true,null,\"LV3.101 Line 76\",\"NAYY 4x150SE 0.6\\/1kV\"],[\"line_57\",null,40,122,0.0283,0.2067,0.0804248,829.999394421957845,0.0,0.27,1.0,1,null,true,null,\"LV3.101 Line 18\",\"NAYY 4x150SE 0.6\\/1kV\"],[\"line_58\",null,123,40,0.00153052,0.2067,0.0804248,829.999394421957845,0.0,0.27,1.0,1,null,true,null,\"LV3.101 Line 112\",\"NAYY 4x150SE 0.6\\/1kV\"],[\"line_59\",null,5,6,0.00481371,0.2067,0.0804248,829.999394421957845,0.0,0.27,1.0,1,null,true,null,\"LV3.101 Line 4\",\"NAYY 4x150SE 0.6\\/1kV\"],[\"line_60\",null,122,41,0.0564,0.2067,0.0804248,829.999394421957845,0.0,0.27,1.0,1,null,true,null,\"LV3.101 Line 61\",\"NAYY 4x150SE 0.6\\/1kV\"],[\"line_61\",null,44,42,0.0216051,0.2067,0.0804248,829.999394421957845,0.0,0.27,1.0,1,null,true,null,\"LV3.101 Line 107\",\"NAYY 4x150SE 0.6\\/1kV\"],[\"line_62\",null,42,123,0.0096864,0.2067,0.0804248,829.999394421957845,0.0,0.27,1.0,1,null,true,null,\"LV3.101 Line 9\",\"NAYY 4x150SE 0.6\\/1kV\"],[\"line_63\",null,43,45,0.01597,0.2067,0.0804248,829.999394421957845,0.0,0.27,1.0,1,null,true,null,\"LV3.101 Line 78\",\"NAYY 4x150SE 0.6\\/1kV\"],[\"line_64\",null,123,43,0.0403745,0.2067,0.0804248,829.999394421957845,0.0,0.27,1.0,1,null,true,null,\"LV3.101 Line 32\",\"NAYY 4x150SE 0.6\\/1kV\"],[\"line_65\",null,45,46,0.0155897,0.2067,0.0804248,829.999394421957845,0.0,0.27,1.0,1,null,true,null,\"LV3.101 Line 44\",\"NAYY 4x150SE 0.6\\/1kV\"],[\"line_66\",null,48,47,0.00195877,0.2067,0.0804248,829.999394421957845,0.0,0.27,1.0,1,null,true,null,\"LV3.101 Line 16\",\"NAYY 4x150SE 0.6\\/1kV\"],[\"line_67\",null,47,1,0.0452348,0.2067,0.0804248,829.999394421957845,0.0,0.27,1.0,1,null,true,null,\"LV3.101 Line 64\",\"NAYY 4x150SE 0.6\\/1kV\"],[\"line_68\",null,49,48,0.0110807,0.2067,0.0804248,829.999394421957845,0.0,0.27,1.0,1,null,true,null,\"LV3.101 Line 128\",\"NAYY 4x150SE 0.6\\/1kV\"],[\"line_69\",null,50,49,0.00330877,0.2067,0.0804248,829.999394421957845,0.0,0.27,1.0,1,null,true,null,\"LV3.101 Line 26\",\"NAYY 4x150SE 0.6\\/1kV\"],[\"line_70\",null,51,50,0.00491506,0.2067,0.0804248,829.999394421957845,0.0,0.27,1.0,1,null,true,null,\"LV3.101 Line 125\",\"NAYY 4x150SE 0.6\\/1kV\"],[\"line_71\",null,6,7,0.0240211,0.2067,0.0804248,829.999394421957845,0.0,0.27,1.0,1,null,true,null,\"LV3.101 Line 54\",\"NAYY 4x150SE 0.6\\/1kV\"],[\"line_72\",null,52,51,0.0117273,0.2067,0.0804248,829.999394421957845,0.0,0.27,1.0,1,null,true,null,\"LV3.101 Line 62\",\"NAYY 4x150SE 0.6\\/1kV\"],[\"line_73\",null,124,52,0.00380553,0.2067,0.0804248,829.999394421957845,0.0,0.27,1.0,1,null,true,null,\"LV3.101 Line 22\",\"NAYY 4x150SE 0.6\\/1kV\"],[\"line_74\",null,55,53,0.0038972,0.2067,0.0804248,829.999394421957845,0.0,0.27,1.0,1,null,true,null,\"LV3.101 Line 66\",\"NAYY 4x150SE 0.6\\/1kV\"],[\"line_75\",null,53,124,0.03921,0.2067,0.0804248,829.999394421957845,0.0,0.27,1.0,1,null,true,null,\"LV3.101 Line 68\",\"NAYY 4x150SE 0.6\\/1kV\"],[\"line_76\",null,54,56,0.0014281,0.2067,0.0804248,829.999394421957845,0.0,0.27,1.0,1,null,true,null,\"LV3.101 Line 5\",\"NAYY 4x150SE 0.6\\/1kV\"],[\"line_77\",null,124,54,0.0258995,0.2067,0.0804248,829.999394421957845,0.0,0.27,1.0,1,null,true,null,\"LV3.101 Line 81\",\"NAYY 4x150SE 0.6\\/1kV\"],[\"line_78\",null,57,55,0.00180162,0.2067,0.0804248,829.999394421957845,0.0,0.27,1.0,1,null,true,null,\"LV3.101 Line 96\",\"NAYY 4x150SE 0.6\\/1kV\"],[\"line_79\",null,58,57,0.00369018,0.2067,0.0804248,829.999394421957845,0.0,0.27,1.0,1,null,true,null,\"LV3.101 Line 34\",\"NAYY 4x150SE 0.6\\/1kV\"],[\"line_80\",null,59,58,0.0166045,0.2067,0.0804248,829.999394421957845,0.0,0.27,1.0,1,null,true,null,\"LV3.101 Line 49\",\"NAYY 4x150SE 0.6\\/1kV\"],[\"line_81\",null,60,59,0.0107857,0.2067,0.0804248,829.999394421957845,0.0,0.27,1.0,1,null,true,null,\"LV3.101 Line 122\",\"NAYY 4x150SE 0.6\\/1kV\"],[\"line_82\",null,61,60,0.0104802,0.2067,0.0804248,829.999394421957845,0.0,0.27,1.0,1,null,true,null,\"LV3.101 Line 114\",\"NAYY 4x150SE 0.6\\/1kV\"],[\"line_83\",null,7,120,0.0179292,0.2067,0.0804248,829.999394421957845,0.0,0.27,1.0,1,null,true,null,\"LV3.101 Line 110\",\"NAYY 4x150SE 0.6\\/1kV\"],[\"line_84\",null,62,61,0.0113517,0.2067,0.0804248,829.999394421957845,0.0,0.27,1.0,1,null,true,null,\"LV3.101 Line 108\",\"NAYY 4x150SE 0.6\\/1kV\"],[\"line_85\",null,63,62,0.00784121,0.2067,0.0804248,829.999394421957845,0.0,0.27,1.0,1,null,true,null,\"LV3.101 Line 116\",\"NAYY 4x150SE 0.6\\/1kV\"],[\"line_86\",null,64,63,0.00142573,0.2067,0.0804248,829.999394421957845,0.0,0.27,1.0,1,null,true,null,\"LV3.101 Line 41\",\"NAYY 4x150SE 0.6\\/1kV\"],[\"line_87\",null,65,64,0.00977874,0.2067,0.0804248,829.999394421957845,0.0,0.27,1.0,1,null,true,null,\"LV3.101 Line 87\",\"NAYY 4x150SE 0.6\\/1kV\"],[\"line_88\",null,66,65,0.0284746,0.2067,0.0804248,829.999394421957845,0.0,0.27,1.0,1,null,true,null,\"LV3.101 Line 118\",\"NAYY 4x150SE 0.6\\/1kV\"],[\"line_89\",null,67,66,0.00154519,0.2067,0.0804248,829.999394421957845,0.0,0.27,1.0,1,null,true,null,\"LV3.101 Line 48\",\"NAYY 4x150SE 0.6\\/1kV\"],[\"line_90\",null,68,67,0.00158515,0.2067,0.0804248,829.999394421957845,0.0,0.27,1.0,1,null,true,null,\"LV3.101 Line 85\",\"NAYY 4x150SE 0.6\\/1kV\"],[\"line_91\",null,69,68,0.0147151,0.2067,0.0804248,829.999394421957845,0.0,0.27,1.0,1,null,true,null,\"LV3.101 Line 36\",\"NAYY 4x150SE 0.6\\/1kV\"],[\"line_92\",null,70,69,0.020668,0.2067,0.0804248,829.999394421957845,0.0,0.27,1.0,1,null,true,null,\"LV3.101 Line 47\",\"NAYY 4x150SE 0.6\\/1kV\"],[\"line_93\",null,71,70,0.01702,0.2067,0.0804248,829.999394421957845,0.0,0.27,1.0,1,null,true,null,\"LV3.101 Line 52\",\"NAYY 4x150SE 0.6\\/1kV\"],[\"line_94\",null,8,10,0.0013761,0.2067,0.0804248,829.999394421957845,0.0,0.27,1.0,1,null,true,null,\"LV3.101 Line 11\",\"NAYY 4x150SE 0.6\\/1kV\"],[\"line_95\",null,120,8,0.048199,0.2067,0.0804248,829.999394421957845,0.0,0.27,1.0,1,null,true,null,\"LV3.101 Line 33\",\"NAYY 4x150SE 0.6\\/1kV\"],[\"line_96\",null,71,72,0.011763,0.2067,0.0804248,829.999394421957845,0.0,0.27,1.0,1,null,true,null,\"LV3.101 Line 58\",\"NAYY 4x150SE 0.6\\/1kV\"],[\"line_97\",null,72,73,0.00163878,0.2067,0.0804248,829.999394421957845,0.0,0.27,1.0,1,null,true,null,\"LV3.101 Line 74\",\"NAYY 4x150SE 0.6\\/1kV\"],[\"line_98\",null,73,74,0.00174531,0.2067,0.0804248,829.999394421957845,0.0,0.27,1.0,1,null,true,null,\"LV3.101 Line 117\",\"NAYY 4x150SE 0.6\\/1kV\"],[\"line_99\",null,75,76,0.00876741,0.2067,0.0804248,829.999394421957845,0.0,0.27,1.0,1,null,true,null,\"LV3.101 Line 123\",\"NAYY 4x150SE 0.6\\/1kV\"],[\"line_100\",null,1,75,0.0762474,0.2067,0.0804248,829.999394421957845,0.0,0.27,1.0,1,null,true,null,\"LV3.101 Line 124\",\"NAYY 4x150SE 0.6\\/1kV\"],[\"line_101\",null,76,125,0.00275758,0.2067,0.0804248,829.999394421957845,0.0,0.27,1.0,1,null,true,null,\"LV3.101 Line 111\",\"NAYY 4x150SE 0.6\\/1kV\"],[\"line_102\",null,125,77,0.100396,0.2067,0.0804248,829.999394421957845,0.0,0.27,1.0,1,null,true,null,\"LV3.101 Line 90\",\"NAYY 4x150SE 0.6\\/1kV\"],[\"line_103\",null,80,78,0.0127928,0.2067,0.0804248,829.999394421957845,0.0,0.27,1.0,1,null,true,null,\"LV3.101 Line 19\",\"NAYY 4x150SE 0.6\\/1kV\"],[\"line_104\",null,78,125,0.0113302,0.2067,0.0804248,829.999394421957845,0.0,0.27,1.0,1,null,true,null,\"LV3.101 Line 37\",\"NAYY 4x150SE 0.6\\/1kV\"],[\"line_105\",null,79,81,0.00842342,0.2067,0.0804248,829.999394421957845,0.0,0.27,1.0,1,null,true,null,\"LV3.101 Line 50\",\"NAYY 4x150SE 0.6\\/1kV\"],[\"line_106\",null,125,79,0.00433094,0.2067,0.0804248,829.999394421957845,0.0,0.27,1.0,1,null,true,null,\"LV3.101 Line 14\",\"NAYY 4x150SE 0.6\\/1kV\"],[\"line_107\",null,82,80,0.00716572,0.2067,0.0804248,829.999394421957845,0.0,0.27,1.0,1,null,true,null,\"LV3.101 Line 131\",\"NAYY 4x150SE 0.6\\/1kV\"],[\"line_108\",null,120,9,0.0407432,0.2067,0.0804248,829.999394421957845,0.0,0.27,1.0,1,null,true,null,\"LV3.101 Line 103\",\"NAYY 4x150SE 0.6\\/1kV\"],[\"line_109\",null,83,82,0.00288436,0.2067,0.0804248,829.999394421957845,0.0,0.27,1.0,1,null,true,null,\"LV3.101 Line 39\",\"NAYY 4x150SE 0.6\\/1kV\"],[\"line_110\",null,84,83,0.00290215,0.2067,0.0804248,829.999394421957845,0.0,0.27,1.0,1,null,true,null,\"LV3.101 Line 88\",\"NAYY 4x150SE 0.6\\/1kV\"],[\"line_111\",null,1,85,0.0118002,0.2067,0.0804248,829.999394421957845,0.0,0.27,1.0,1,null,true,null,\"LV3.101 Line 75\",\"NAYY 4x150SE 0.6\\/1kV\"],[\"line_112\",null,86,87,0.00303854,0.2067,0.0804248,829.999394421957845,0.0,0.27,1.0,1,null,true,null,\"LV3.101 Line 40\",\"NAYY 4x150SE 0.6\\/1kV\"],[\"line_113\",null,1,86,0.016,0.2067,0.0804248,829.999394421957845,0.0,0.27,1.0,1,null,true,null,\"LV3.101 Line 57\",\"NAYY 4x150SE 0.6\\/1kV\"],[\"line_114\",null,87,88,0.0074508,0.2067,0.0804248,829.999394421957845,0.0,0.27,1.0,1,null,true,null,\"LV3.101 Line 6\",\"NAYY 4x150SE 0.6\\/1kV\"],[\"line_115\",null,88,89,0.00133432,0.2067,0.0804248,829.999394421957845,0.0,0.27,1.0,1,null,true,null,\"LV3.101 Line 1\",\"NAYY 4x150SE 0.6\\/1kV\"],[\"line_116\",null,89,90,0.00824156,0.2067,0.0804248,829.999394421957845,0.0,0.27,1.0,1,null,true,null,\"LV3.101 Line 23\",\"NAYY 4x150SE 0.6\\/1kV\"],[\"line_117\",null,91,92,0.0022179,0.2067,0.0804248,829.999394421957845,0.0,0.27,1.0,1,null,true,null,\"LV3.101 Line 82\",\"NAYY 4x150SE 0.6\\/1kV\"],[\"line_118\",null,1,91,0.0387,0.2067,0.0804248,829.999394421957845,0.0,0.27,1.0,1,null,true,null,\"LV3.101 Line 24\",\"NAYY 4x150SE 0.6\\/1kV\"],[\"line_119\",null,93,94,0.00190262,0.2067,0.0804248,829.999394421957845,0.0,0.27,1.0,1,null,true,null,\"LV3.101 Line 55\",\"NAYY 4x150SE 0.6\\/1kV\"],[\"line_120\",null,1,93,0.0529,0.2067,0.0804248,829.999394421957845,0.0,0.27,1.0,1,null,true,null,\"LV3.101 Line 105\",\"NAYY 4x150SE 0.6\\/1kV\"],[\"line_121\",null,94,95,0.00223413,0.2067,0.0804248,829.999394421957845,0.0,0.27,1.0,1,null,true,null,\"LV3.101 Line 102\",\"NAYY 4x150SE 0.6\\/1kV\"],[\"line_122\",null,95,96,0.00588979,0.2067,0.0804248,829.999394421957845,0.0,0.27,1.0,1,null,true,null,\"LV3.101 Line 71\",\"NAYY 4x150SE 0.6\\/1kV\"],[\"line_123\",null,96,97,0.00575865,0.2067,0.0804248,829.999394421957845,0.0,0.27,1.0,1,null,true,null,\"LV3.101 Line 92\",\"NAYY 4x150SE 0.6\\/1kV\"],[\"line_124\",null,99,98,0.00118994,0.2067,0.0804248,829.999394421957845,0.0,0.27,1.0,1,null,true,null,\"LV3.101 Line 99\",\"NAYY 4x150SE 0.6\\/1kV\"],[\"line_125\",null,98,1,0.0524,0.2067,0.0804248,829.999394421957845,0.0,0.27,1.0,1,null,true,null,\"LV3.101 Line 80\",\"NAYY 4x150SE 0.6\\/1kV\"],[\"line_126\",null,126,99,0.0106382,0.2067,0.0804248,829.999394421957845,0.0,0.27,1.0,1,null,true,null,\"LV3.101 Line 109\",\"NAYY 4x150SE 0.6\\/1kV\"],[\"line_127\",null,100,126,0.0447696,0.2067,0.0804248,829.999394421957845,0.0,0.27,1.0,1,null,true,null,\"LV3.101 Line 94\",\"NAYY 4x150SE 0.6\\/1kV\"]]}",
+      "orient": "split",
+      "dtype": {
+        "name": "object",
+        "std_type": "object",
+        "from_bus": "uint32",
+        "to_bus": "uint32",
+        "length_km": "float64",
+        "r_ohm_per_km": "float64",
+        "x_ohm_per_km": "float64",
+        "c_nf_per_km": "float64",
+        "g_us_per_km": "float64",
+        "max_i_ka": "float64",
+        "df": "float64",
+        "parallel": "uint32",
+        "type": "object",
+        "in_service": "bool",
+        "geo": "object",
+        "source_name": "object",
+        "cable_type": "object"
+      },
+      "is_multiindex": false,
+      "is_multicolumn": false
+    },
+    "line_dc": {
+      "_module": "pandas.core.frame",
+      "_class": "DataFrame",
+      "_object": "{\"columns\":[\"name\",\"std_type\",\"from_bus_dc\",\"to_bus_dc\",\"length_km\",\"r_ohm_per_km\",\"g_us_per_km\",\"max_i_ka\",\"df\",\"parallel\",\"type\",\"in_service\",\"geo\"],\"index\":[],\"data\":[]}",
+      "orient": "split",
+      "dtype": {
+        "name": "object",
+        "std_type": "object",
+        "from_bus_dc": "uint32",
+        "to_bus_dc": "uint32",
+        "length_km": "float64",
+        "r_ohm_per_km": "float64",
+        "g_us_per_km": "float64",
+        "max_i_ka": "float64",
+        "df": "float64",
+        "parallel": "uint32",
+        "type": "object",
+        "in_service": "bool",
+        "geo": "object"
+      },
+      "is_multiindex": false,
+      "is_multicolumn": false
+    },
+    "trafo": {
+      "_module": "pandas.core.frame",
+      "_class": "DataFrame",
+      "_object": "{\"columns\":[\"name\",\"std_type\",\"hv_bus\",\"lv_bus\",\"sn_mva\",\"vn_hv_kv\",\"vn_lv_kv\",\"vk_percent\",\"vkr_percent\",\"pfe_kw\",\"i0_percent\",\"shift_degree\",\"tap_side\",\"tap_neutral\",\"tap_min\",\"tap_max\",\"tap_step_percent\",\"tap_step_degree\",\"tap_pos\",\"tap_changer_type\",\"id_characteristic_table\",\"tap_dependency_table\",\"parallel\",\"df\",\"in_service\",\"source_type\",\"oltc\"],\"index\":[0],\"data\":[[\"transformer_1\",null,0,1,0.4,20.0,0.4,6.0,1.2,1.2,0.30001,150.0,\"hv\",0.0,-2.0,2.0,2.5,null,-1.0,\"Ratio\",null,false,1,1.0,true,\"0.4 MVA 20\\/0.4 kV Dyn5 ASEA\",false]]}",
+      "orient": "split",
+      "dtype": {
+        "name": "object",
+        "std_type": "object",
+        "hv_bus": "uint32",
+        "lv_bus": "uint32",
+        "sn_mva": "float64",
+        "vn_hv_kv": "float64",
+        "vn_lv_kv": "float64",
+        "vk_percent": "float64",
+        "vkr_percent": "float64",
+        "pfe_kw": "float64",
+        "i0_percent": "float64",
+        "shift_degree": "float64",
+        "tap_side": "object",
+        "tap_neutral": "float64",
+        "tap_min": "float64",
+        "tap_max": "float64",
+        "tap_step_percent": "float64",
+        "tap_step_degree": "float64",
+        "tap_pos": "float64",
+        "tap_changer_type": "object",
+        "id_characteristic_table": "Int64",
+        "tap_dependency_table": "bool",
+        "parallel": "uint32",
+        "df": "float64",
+        "in_service": "bool",
+        "source_type": "object",
+        "oltc": "bool"
+      },
+      "is_multiindex": false,
+      "is_multicolumn": false
+    },
+    "trafo3w": {
+      "_module": "pandas.core.frame",
+      "_class": "DataFrame",
+      "_object": "{\"columns\":[\"name\",\"std_type\",\"hv_bus\",\"mv_bus\",\"lv_bus\",\"sn_hv_mva\",\"sn_mv_mva\",\"sn_lv_mva\",\"vn_hv_kv\",\"vn_mv_kv\",\"vn_lv_kv\",\"vk_hv_percent\",\"vk_mv_percent\",\"vk_lv_percent\",\"vkr_hv_percent\",\"vkr_mv_percent\",\"vkr_lv_percent\",\"pfe_kw\",\"i0_percent\",\"shift_mv_degree\",\"shift_lv_degree\",\"tap_side\",\"tap_neutral\",\"tap_min\",\"tap_max\",\"tap_step_percent\",\"tap_step_degree\",\"tap_pos\",\"tap_at_star_point\",\"tap_changer_type\",\"id_characteristic_table\",\"tap_dependency_table\",\"in_service\"],\"index\":[],\"data\":[]}",
+      "orient": "split",
+      "dtype": {
+        "name": "object",
+        "std_type": "object",
+        "hv_bus": "uint32",
+        "mv_bus": "uint32",
+        "lv_bus": "uint32",
+        "sn_hv_mva": "float64",
+        "sn_mv_mva": "float64",
+        "sn_lv_mva": "float64",
+        "vn_hv_kv": "float64",
+        "vn_mv_kv": "float64",
+        "vn_lv_kv": "float64",
+        "vk_hv_percent": "float64",
+        "vk_mv_percent": "float64",
+        "vk_lv_percent": "float64",
+        "vkr_hv_percent": "float64",
+        "vkr_mv_percent": "float64",
+        "vkr_lv_percent": "float64",
+        "pfe_kw": "float64",
+        "i0_percent": "float64",
+        "shift_mv_degree": "float64",
+        "shift_lv_degree": "float64",
+        "tap_side": "object",
+        "tap_neutral": "float64",
+        "tap_min": "float64",
+        "tap_max": "float64",
+        "tap_step_percent": "float64",
+        "tap_step_degree": "float64",
+        "tap_pos": "float64",
+        "tap_at_star_point": "bool",
+        "tap_changer_type": "object",
+        "id_characteristic_table": "Int64",
+        "tap_dependency_table": "bool",
+        "in_service": "bool"
+      },
+      "is_multiindex": false,
+      "is_multicolumn": false
+    },
+    "impedance": {
+      "_module": "pandas.core.frame",
+      "_class": "DataFrame",
+      "_object": "{\"columns\":[\"name\",\"from_bus\",\"to_bus\",\"rft_pu\",\"xft_pu\",\"rtf_pu\",\"xtf_pu\",\"gf_pu\",\"bf_pu\",\"gt_pu\",\"bt_pu\",\"sn_mva\",\"in_service\"],\"index\":[],\"data\":[]}",
+      "orient": "split",
+      "dtype": {
+        "name": "object",
+        "from_bus": "uint32",
+        "to_bus": "uint32",
+        "rft_pu": "float64",
+        "xft_pu": "float64",
+        "rtf_pu": "float64",
+        "xtf_pu": "float64",
+        "gf_pu": "float64",
+        "bf_pu": "float64",
+        "gt_pu": "float64",
+        "bt_pu": "float64",
+        "sn_mva": "float64",
+        "in_service": "bool"
+      },
+      "is_multiindex": false,
+      "is_multicolumn": false
+    },
+    "tcsc": {
+      "_module": "pandas.core.frame",
+      "_class": "DataFrame",
+      "_object": "{\"columns\":[\"name\",\"from_bus\",\"to_bus\",\"x_l_ohm\",\"x_cvar_ohm\",\"set_p_to_mw\",\"thyristor_firing_angle_degree\",\"controllable\",\"in_service\"],\"index\":[],\"data\":[]}",
+      "orient": "split",
+      "dtype": {
+        "name": "object",
+        "from_bus": "uint32",
+        "to_bus": "uint32",
+        "x_l_ohm": "float64",
+        "x_cvar_ohm": "float64",
+        "set_p_to_mw": "float64",
+        "thyristor_firing_angle_degree": "float64",
+        "controllable": "bool",
+        "in_service": "bool"
+      },
+      "is_multiindex": false,
+      "is_multicolumn": false
+    },
+    "dcline": {
+      "_module": "pandas.core.frame",
+      "_class": "DataFrame",
+      "_object": "{\"columns\":[\"name\",\"from_bus\",\"to_bus\",\"p_mw\",\"loss_percent\",\"loss_mw\",\"vm_from_pu\",\"vm_to_pu\",\"max_p_mw\",\"min_q_from_mvar\",\"min_q_to_mvar\",\"max_q_from_mvar\",\"max_q_to_mvar\",\"in_service\"],\"index\":[],\"data\":[]}",
+      "orient": "split",
+      "dtype": {
+        "name": "object",
+        "from_bus": "uint32",
+        "to_bus": "uint32",
+        "p_mw": "float64",
+        "loss_percent": "float64",
+        "loss_mw": "float64",
+        "vm_from_pu": "float64",
+        "vm_to_pu": "float64",
+        "max_p_mw": "float64",
+        "min_q_from_mvar": "float64",
+        "min_q_to_mvar": "float64",
+        "max_q_from_mvar": "float64",
+        "max_q_to_mvar": "float64",
+        "in_service": "bool"
+      },
+      "is_multiindex": false,
+      "is_multicolumn": false
+    },
+    "ward": {
+      "_module": "pandas.core.frame",
+      "_class": "DataFrame",
+      "_object": "{\"columns\":[\"name\",\"bus\",\"ps_mw\",\"qs_mvar\",\"qz_mvar\",\"pz_mw\",\"in_service\"],\"index\":[],\"data\":[]}",
+      "orient": "split",
+      "dtype": {
+        "name": "object",
+        "bus": "uint32",
+        "ps_mw": "float64",
+        "qs_mvar": "float64",
+        "qz_mvar": "float64",
+        "pz_mw": "float64",
+        "in_service": "bool"
+      },
+      "is_multiindex": false,
+      "is_multicolumn": false
+    },
+    "xward": {
+      "_module": "pandas.core.frame",
+      "_class": "DataFrame",
+      "_object": "{\"columns\":[\"name\",\"bus\",\"ps_mw\",\"qs_mvar\",\"qz_mvar\",\"pz_mw\",\"r_ohm\",\"x_ohm\",\"vm_pu\",\"slack_weight\",\"in_service\"],\"index\":[],\"data\":[]}",
+      "orient": "split",
+      "dtype": {
+        "name": "object",
+        "bus": "uint32",
+        "ps_mw": "float64",
+        "qs_mvar": "float64",
+        "qz_mvar": "float64",
+        "pz_mw": "float64",
+        "r_ohm": "float64",
+        "x_ohm": "float64",
+        "vm_pu": "float64",
+        "slack_weight": "float64",
+        "in_service": "bool"
+      },
+      "is_multiindex": false,
+      "is_multicolumn": false
+    },
+    "measurement": {
+      "_module": "pandas.core.frame",
+      "_class": "DataFrame",
+      "_object": "{\"columns\":[\"name\",\"measurement_type\",\"element_type\",\"element\",\"value\",\"std_dev\",\"side\"],\"index\":[],\"data\":[]}",
+      "orient": "split",
+      "dtype": {
+        "name": "object",
+        "measurement_type": "object",
+        "element_type": "object",
+        "element": "uint32",
+        "value": "float64",
+        "std_dev": "float64",
+        "side": "object"
+      },
+      "is_multiindex": false,
+      "is_multicolumn": false
+    },
+    "pwl_cost": {
+      "_module": "pandas.core.frame",
+      "_class": "DataFrame",
+      "_object": "{\"columns\":[\"power_type\",\"element\",\"et\",\"points\"],\"index\":[],\"data\":[]}",
+      "orient": "split",
+      "dtype": {
+        "power_type": "object",
+        "element": "uint32",
+        "et": "object",
+        "points": "object"
+      },
+      "is_multiindex": false,
+      "is_multicolumn": false
+    },
+    "poly_cost": {
+      "_module": "pandas.core.frame",
+      "_class": "DataFrame",
+      "_object": "{\"columns\":[\"element\",\"et\",\"cp0_eur\",\"cp1_eur_per_mw\",\"cp2_eur_per_mw2\",\"cq0_eur\",\"cq1_eur_per_mvar\",\"cq2_eur_per_mvar2\"],\"index\":[],\"data\":[]}",
+      "orient": "split",
+      "dtype": {
+        "element": "uint32",
+        "et": "object",
+        "cp0_eur": "float64",
+        "cp1_eur_per_mw": "float64",
+        "cp2_eur_per_mw2": "float64",
+        "cq0_eur": "float64",
+        "cq1_eur_per_mvar": "float64",
+        "cq2_eur_per_mvar2": "float64"
+      },
+      "is_multiindex": false,
+      "is_multicolumn": false
+    },
+    "controller": {
+      "_module": "pandas.core.frame",
+      "_class": "DataFrame",
+      "_object": "{\"columns\":[\"object\",\"in_service\",\"order\",\"level\",\"initial_run\",\"recycle\"],\"index\":[],\"data\":[]}",
+      "orient": "split",
+      "dtype": {
+        "object": "object",
+        "in_service": "bool",
+        "order": "float64",
+        "level": "object",
+        "initial_run": "bool",
+        "recycle": "object"
+      },
+      "is_multiindex": false,
+      "is_multicolumn": false
+    },
+    "group": {
+      "_module": "pandas.core.frame",
+      "_class": "DataFrame",
+      "_object": "{\"columns\":[\"name\",\"element_type\",\"element_index\",\"reference_column\"],\"index\":[],\"data\":[]}",
+      "orient": "split",
+      "dtype": {
+        "name": "object",
+        "element_type": "object",
+        "element_index": "object",
+        "reference_column": "object"
+      },
+      "is_multiindex": false,
+      "is_multicolumn": false
+    },
+    "source_dc": {
+      "_module": "pandas.core.frame",
+      "_class": "DataFrame",
+      "_object": "{\"columns\":[\"name\",\"bus_dc\",\"vm_pu\",\"in_service\",\"type\"],\"index\":[],\"data\":[]}",
+      "orient": "split",
+      "dtype": {
+        "name": "object",
+        "bus_dc": "uint32",
+        "vm_pu": "float64",
+        "in_service": "bool",
+        "type": "object"
+      },
+      "is_multiindex": false,
+      "is_multicolumn": false
+    },
+    "load_dc": {
+      "_module": "pandas.core.frame",
+      "_class": "DataFrame",
+      "_object": "{\"columns\":[\"name\",\"bus_dc\",\"p_dc_mw\",\"scaling\",\"in_service\",\"controllable\",\"type\"],\"index\":[],\"data\":[]}",
+      "orient": "split",
+      "dtype": {
+        "name": "object",
+        "bus_dc": "uint32",
+        "p_dc_mw": "float64",
+        "scaling": "float64",
+        "in_service": "bool",
+        "controllable": "bool",
+        "type": "object"
+      },
+      "is_multiindex": false,
+      "is_multicolumn": false
+    },
+    "b2b_vsc": {
+      "_module": "pandas.core.frame",
+      "_class": "DataFrame",
+      "_object": "{\"columns\":[\"name\",\"bus\",\"bus_dc_plus\",\"bus_dc_minus\",\"r_ohm\",\"x_ohm\",\"r_dc_ohm\",\"pl_dc_mw\",\"control_mode_ac\",\"control_value_ac\",\"control_mode_dc\",\"control_value_dc\",\"controllable\",\"in_service\"],\"index\":[],\"data\":[]}",
+      "orient": "split",
+      "dtype": {
+        "name": "object",
+        "bus": "uint32",
+        "bus_dc_plus": "uint32",
+        "bus_dc_minus": "uint32",
+        "r_ohm": "float64",
+        "x_ohm": "float64",
+        "r_dc_ohm": "float64",
+        "pl_dc_mw": "float64",
+        "control_mode_ac": "object",
+        "control_value_ac": "float64",
+        "control_mode_dc": "object",
+        "control_value_dc": "float64",
+        "controllable": "bool",
+        "in_service": "bool"
+      },
+      "is_multiindex": false,
+      "is_multicolumn": false
+    },
+    "bi_vsc": {
+      "_module": "pandas.core.frame",
+      "_class": "DataFrame",
+      "_object": "{\"columns\":[\"name\",\"bus\",\"bus_dc_plus\",\"bus_dc_minus\",\"r_ohm\",\"x_ohm\",\"r_dc_ohm\",\"pl_dc_mw\",\"control_mode_ac\",\"control_value_ac\",\"control_mode_dc\",\"control_value_dc\",\"controllable\",\"in_service\"],\"index\":[],\"data\":[]}",
+      "orient": "split",
+      "dtype": {
+        "name": "object",
+        "bus": "uint32",
+        "bus_dc_plus": "uint32",
+        "bus_dc_minus": "uint32",
+        "r_ohm": "float64",
+        "x_ohm": "float64",
+        "r_dc_ohm": "float64",
+        "pl_dc_mw": "float64",
+        "control_mode_ac": "object",
+        "control_value_ac": "float64",
+        "control_mode_dc": "object",
+        "control_value_dc": "float64",
+        "controllable": "bool",
+        "in_service": "bool"
+      },
+      "is_multiindex": false,
+      "is_multicolumn": false
+    },
+    "version": "3.2.1",
+    "format_version": "3.1.0",
+    "converged": true,
+    "OPF_converged": false,
+    "name": "simbench_rural3_2024_v1",
+    "f_hz": 50,
+    "sn_mva": 1,
+    "std_types": {
+      "line": {
+        "NAYY 4x50 SE": {
+          "c_nf_per_km": 210,
+          "r_ohm_per_km": 0.642,
+          "x_ohm_per_km": 0.083,
+          "max_i_ka": 0.142,
+          "type": "cs",
+          "q_mm2": 50,
+          "alpha": 0.00403,
+          "voltage_rating": "LV"
+        },
+        "NAYY 4x120 SE": {
+          "c_nf_per_km": 264,
+          "r_ohm_per_km": 0.225,
+          "x_ohm_per_km": 0.08,
+          "max_i_ka": 0.242,
+          "type": "cs",
+          "q_mm2": 120,
+          "alpha": 0.00403,
+          "voltage_rating": "LV"
+        },
+        "NAYY 4x150 SE": {
+          "c_nf_per_km": 261,
+          "r_ohm_per_km": 0.208,
+          "x_ohm_per_km": 0.08,
+          "max_i_ka": 0.27,
+          "type": "cs",
+          "q_mm2": 150,
+          "alpha": 0.00403,
+          "voltage_rating": "LV"
+        },
+        "NA2XS2Y 1x95 RM/25 12/20 kV": {
+          "c_nf_per_km": 216,
+          "r_ohm_per_km": 0.313,
+          "x_ohm_per_km": 0.132,
+          "max_i_ka": 0.252,
+          "type": "cs",
+          "q_mm2": 95,
+          "alpha": 0.00403,
+          "voltage_rating": "MV"
+        },
+        "NA2XS2Y 1x185 RM/25 12/20 kV": {
+          "c_nf_per_km": 273,
+          "r_ohm_per_km": 0.161,
+          "x_ohm_per_km": 0.117,
+          "max_i_ka": 0.362,
+          "type": "cs",
+          "q_mm2": 185,
+          "alpha": 0.00403,
+          "voltage_rating": "MV"
+        },
+        "NA2XS2Y 1x240 RM/25 12/20 kV": {
+          "c_nf_per_km": 304,
+          "r_ohm_per_km": 0.122,
+          "x_ohm_per_km": 0.112,
+          "max_i_ka": 0.421,
+          "type": "cs",
+          "q_mm2": 240,
+          "alpha": 0.00403,
+          "voltage_rating": "MV"
+        },
+        "NA2XS2Y 1x95 RM/25 6/10 kV": {
+          "c_nf_per_km": 315,
+          "r_ohm_per_km": 0.313,
+          "x_ohm_per_km": 0.123,
+          "max_i_ka": 0.249,
+          "type": "cs",
+          "q_mm2": 95,
+          "alpha": 0.00403,
+          "voltage_rating": "MV"
+        },
+        "NA2XS2Y 1x185 RM/25 6/10 kV": {
+          "c_nf_per_km": 406,
+          "r_ohm_per_km": 0.161,
+          "x_ohm_per_km": 0.11,
+          "max_i_ka": 0.358,
+          "type": "cs",
+          "q_mm2": 185,
+          "alpha": 0.00403,
+          "voltage_rating": "MV"
+        },
+        "NA2XS2Y 1x240 RM/25 6/10 kV": {
+          "c_nf_per_km": 456,
+          "r_ohm_per_km": 0.122,
+          "x_ohm_per_km": 0.105,
+          "max_i_ka": 0.416,
+          "type": "cs",
+          "q_mm2": 240,
+          "alpha": 0.00403,
+          "voltage_rating": "MV"
+        },
+        "NA2XS2Y 1x150 RM/25 12/20 kV": {
+          "c_nf_per_km": 250,
+          "r_ohm_per_km": 0.206,
+          "x_ohm_per_km": 0.116,
+          "max_i_ka": 0.319,
+          "type": "cs",
+          "q_mm2": 150,
+          "alpha": 0.00403,
+          "voltage_rating": "MV"
+        },
+        "NA2XS2Y 1x120 RM/25 12/20 kV": {
+          "c_nf_per_km": 230,
+          "r_ohm_per_km": 0.253,
+          "x_ohm_per_km": 0.119,
+          "max_i_ka": 0.283,
+          "type": "cs",
+          "q_mm2": 120,
+          "alpha": 0.00403,
+          "voltage_rating": "MV"
+        },
+        "NA2XS2Y 1x70 RM/25 12/20 kV": {
+          "c_nf_per_km": 190,
+          "r_ohm_per_km": 0.443,
+          "x_ohm_per_km": 0.132,
+          "max_i_ka": 0.22,
+          "type": "cs",
+          "q_mm2": 70,
+          "alpha": 0.00403,
+          "voltage_rating": "MV"
+        },
+        "NA2XS2Y 1x150 RM/25 6/10 kV": {
+          "c_nf_per_km": 360,
+          "r_ohm_per_km": 0.206,
+          "x_ohm_per_km": 0.11,
+          "max_i_ka": 0.315,
+          "type": "cs",
+          "q_mm2": 150,
+          "alpha": 0.00403,
+          "voltage_rating": "MV"
+        },
+        "NA2XS2Y 1x120 RM/25 6/10 kV": {
+          "c_nf_per_km": 340,
+          "r_ohm_per_km": 0.253,
+          "x_ohm_per_km": 0.113,
+          "max_i_ka": 0.28,
+          "type": "cs",
+          "q_mm2": 120,
+          "alpha": 0.00403,
+          "voltage_rating": "MV"
+        },
+        "NA2XS2Y 1x70 RM/25 6/10 kV": {
+          "c_nf_per_km": 280,
+          "r_ohm_per_km": 0.443,
+          "x_ohm_per_km": 0.123,
+          "max_i_ka": 0.217,
+          "type": "cs",
+          "q_mm2": 70,
+          "alpha": 0.00403,
+          "voltage_rating": "MV"
+        },
+        "N2XS(FL)2Y 1x120 RM/35 64/110 kV": {
+          "c_nf_per_km": 112,
+          "r_ohm_per_km": 0.153,
+          "x_ohm_per_km": 0.166,
+          "max_i_ka": 0.366,
+          "type": "cs",
+          "q_mm2": 120,
+          "alpha": 0.00393,
+          "voltage_rating": "HV"
+        },
+        "N2XS(FL)2Y 1x185 RM/35 64/110 kV": {
+          "c_nf_per_km": 125,
+          "r_ohm_per_km": 0.099,
+          "x_ohm_per_km": 0.156,
+          "max_i_ka": 0.457,
+          "type": "cs",
+          "q_mm2": 185,
+          "alpha": 0.00393,
+          "voltage_rating": "HV"
+        },
+        "N2XS(FL)2Y 1x240 RM/35 64/110 kV": {
+          "c_nf_per_km": 135,
+          "r_ohm_per_km": 0.075,
+          "x_ohm_per_km": 0.149,
+          "max_i_ka": 0.526,
+          "type": "cs",
+          "q_mm2": 240,
+          "alpha": 0.00393,
+          "voltage_rating": "HV"
+        },
+        "N2XS(FL)2Y 1x300 RM/35 64/110 kV": {
+          "c_nf_per_km": 144,
+          "r_ohm_per_km": 0.06,
+          "x_ohm_per_km": 0.144,
+          "max_i_ka": 0.588,
+          "type": "cs",
+          "q_mm2": 300,
+          "alpha": 0.00393,
+          "voltage_rating": "HV"
+        },
+        "15-AL1/3-ST1A 0.4": {
+          "c_nf_per_km": 11,
+          "r_ohm_per_km": 1.8769,
+          "x_ohm_per_km": 0.35,
+          "max_i_ka": 0.105,
+          "type": "ol",
+          "q_mm2": 16,
+          "alpha": 0.00403,
+          "voltage_rating": "LV"
+        },
+        "24-AL1/4-ST1A 0.4": {
+          "c_nf_per_km": 11.25,
+          "r_ohm_per_km": 1.2012,
+          "x_ohm_per_km": 0.335,
+          "max_i_ka": 0.14,
+          "type": "ol",
+          "q_mm2": 24,
+          "alpha": 0.00403,
+          "voltage_rating": "LV"
+        },
+        "48-AL1/8-ST1A 0.4": {
+          "c_nf_per_km": 12.2,
+          "r_ohm_per_km": 0.5939,
+          "x_ohm_per_km": 0.3,
+          "max_i_ka": 0.21,
+          "type": "ol",
+          "q_mm2": 48,
+          "alpha": 0.00403,
+          "voltage_rating": "LV"
+        },
+        "94-AL1/15-ST1A 0.4": {
+          "c_nf_per_km": 13.2,
+          "r_ohm_per_km": 0.306,
+          "x_ohm_per_km": 0.29,
+          "max_i_ka": 0.35,
+          "type": "ol",
+          "q_mm2": 94,
+          "alpha": 0.00403,
+          "voltage_rating": "LV"
+        },
+        "34-AL1/6-ST1A 10.0": {
+          "c_nf_per_km": 9.7,
+          "r_ohm_per_km": 0.8342,
+          "x_ohm_per_km": 0.36,
+          "max_i_ka": 0.17,
+          "type": "ol",
+          "q_mm2": 34,
+          "alpha": 0.00403,
+          "voltage_rating": "MV"
+        },
+        "48-AL1/8-ST1A 10.0": {
+          "c_nf_per_km": 10.1,
+          "r_ohm_per_km": 0.5939,
+          "x_ohm_per_km": 0.35,
+          "max_i_ka": 0.21,
+          "type": "ol",
+          "q_mm2": 48,
+          "alpha": 0.00403,
+          "voltage_rating": "MV"
+        },
+        "70-AL1/11-ST1A 10.0": {
+          "c_nf_per_km": 10.4,
+          "r_ohm_per_km": 0.4132,
+          "x_ohm_per_km": 0.339,
+          "max_i_ka": 0.29,
+          "type": "ol",
+          "q_mm2": 70,
+          "alpha": 0.00403,
+          "voltage_rating": "MV"
+        },
+        "94-AL1/15-ST1A 10.0": {
+          "c_nf_per_km": 10.75,
+          "r_ohm_per_km": 0.306,
+          "x_ohm_per_km": 0.33,
+          "max_i_ka": 0.35,
+          "type": "ol",
+          "q_mm2": 94,
+          "alpha": 0.00403,
+          "voltage_rating": "MV"
+        },
+        "122-AL1/20-ST1A 10.0": {
+          "c_nf_per_km": 11.1,
+          "r_ohm_per_km": 0.2376,
+          "x_ohm_per_km": 0.323,
+          "max_i_ka": 0.41,
+          "type": "ol",
+          "q_mm2": 122,
+          "alpha": 0.00403,
+          "voltage_rating": "MV"
+        },
+        "149-AL1/24-ST1A 10.0": {
+          "c_nf_per_km": 11.25,
+          "r_ohm_per_km": 0.194,
+          "x_ohm_per_km": 0.315,
+          "max_i_ka": 0.47,
+          "type": "ol",
+          "q_mm2": 149,
+          "alpha": 0.00403,
+          "voltage_rating": "MV"
+        },
+        "34-AL1/6-ST1A 20.0": {
+          "c_nf_per_km": 9.15,
+          "r_ohm_per_km": 0.8342,
+          "x_ohm_per_km": 0.382,
+          "max_i_ka": 0.17,
+          "type": "ol",
+          "q_mm2": 34,
+          "alpha": 0.00403,
+          "voltage_rating": "MV"
+        },
+        "48-AL1/8-ST1A 20.0": {
+          "c_nf_per_km": 9.5,
+          "r_ohm_per_km": 0.5939,
+          "x_ohm_per_km": 0.372,
+          "max_i_ka": 0.21,
+          "type": "ol",
+          "q_mm2": 48,
+          "alpha": 0.00403,
+          "voltage_rating": "MV"
+        },
+        "70-AL1/11-ST1A 20.0": {
+          "c_nf_per_km": 9.7,
+          "r_ohm_per_km": 0.4132,
+          "x_ohm_per_km": 0.36,
+          "max_i_ka": 0.29,
+          "type": "ol",
+          "q_mm2": 70,
+          "alpha": 0.00403,
+          "voltage_rating": "MV"
+        },
+        "94-AL1/15-ST1A 20.0": {
+          "c_nf_per_km": 10,
+          "r_ohm_per_km": 0.306,
+          "x_ohm_per_km": 0.35,
+          "max_i_ka": 0.35,
+          "type": "ol",
+          "q_mm2": 94,
+          "alpha": 0.00403,
+          "voltage_rating": "MV"
+        },
+        "122-AL1/20-ST1A 20.0": {
+          "c_nf_per_km": 10.3,
+          "r_ohm_per_km": 0.2376,
+          "x_ohm_per_km": 0.344,
+          "max_i_ka": 0.41,
+          "type": "ol",
+          "q_mm2": 122,
+          "alpha": 0.00403,
+          "voltage_rating": "MV"
+        },
+        "149-AL1/24-ST1A 20.0": {
+          "c_nf_per_km": 10.5,
+          "r_ohm_per_km": 0.194,
+          "x_ohm_per_km": 0.337,
+          "max_i_ka": 0.47,
+          "type": "ol",
+          "q_mm2": 149,
+          "alpha": 0.00403,
+          "voltage_rating": "MV"
+        },
+        "184-AL1/30-ST1A 20.0": {
+          "c_nf_per_km": 10.75,
+          "r_ohm_per_km": 0.1571,
+          "x_ohm_per_km": 0.33,
+          "max_i_ka": 0.535,
+          "type": "ol",
+          "q_mm2": 184,
+          "alpha": 0.00403,
+          "voltage_rating": "MV"
+        },
+        "243-AL1/39-ST1A 20.0": {
+          "c_nf_per_km": 11,
+          "r_ohm_per_km": 0.1188,
+          "x_ohm_per_km": 0.32,
+          "max_i_ka": 0.645,
+          "type": "ol",
+          "q_mm2": 243,
+          "alpha": 0.00403,
+          "voltage_rating": "MV"
+        },
+        "48-AL1/8-ST1A 110.0": {
+          "c_nf_per_km": 8,
+          "r_ohm_per_km": 0.5939,
+          "x_ohm_per_km": 0.46,
+          "max_i_ka": 0.21,
+          "type": "ol",
+          "q_mm2": 48,
+          "alpha": 0.00403,
+          "voltage_rating": "HV"
+        },
+        "70-AL1/11-ST1A 110.0": {
+          "c_nf_per_km": 8.4,
+          "r_ohm_per_km": 0.4132,
+          "x_ohm_per_km": 0.45,
+          "max_i_ka": 0.29,
+          "type": "ol",
+          "q_mm2": 70,
+          "alpha": 0.00403,
+          "voltage_rating": "HV"
+        },
+        "94-AL1/15-ST1A 110.0": {
+          "c_nf_per_km": 8.65,
+          "r_ohm_per_km": 0.306,
+          "x_ohm_per_km": 0.44,
+          "max_i_ka": 0.35,
+          "type": "ol",
+          "q_mm2": 94,
+          "alpha": 0.00403,
+          "voltage_rating": "HV"
+        },
+        "122-AL1/20-ST1A 110.0": {
+          "c_nf_per_km": 8.5,
+          "r_ohm_per_km": 0.2376,
+          "x_ohm_per_km": 0.43,
+          "max_i_ka": 0.41,
+          "type": "ol",
+          "q_mm2": 122,
+          "alpha": 0.00403,
+          "voltage_rating": "HV"
+        },
+        "149-AL1/24-ST1A 110.0": {
+          "c_nf_per_km": 8.75,
+          "r_ohm_per_km": 0.194,
+          "x_ohm_per_km": 0.41,
+          "max_i_ka": 0.47,
+          "type": "ol",
+          "q_mm2": 149,
+          "alpha": 0.00403,
+          "voltage_rating": "HV"
+        },
+        "184-AL1/30-ST1A 110.0": {
+          "c_nf_per_km": 8.8,
+          "r_ohm_per_km": 0.1571,
+          "x_ohm_per_km": 0.4,
+          "max_i_ka": 0.535,
+          "type": "ol",
+          "q_mm2": 184,
+          "alpha": 0.00403,
+          "voltage_rating": "HV"
+        },
+        "243-AL1/39-ST1A 110.0": {
+          "c_nf_per_km": 9,
+          "r_ohm_per_km": 0.1188,
+          "x_ohm_per_km": 0.39,
+          "max_i_ka": 0.645,
+          "type": "ol",
+          "q_mm2": 243,
+          "alpha": 0.00403,
+          "voltage_rating": "HV"
+        },
+        "305-AL1/39-ST1A 110.0": {
+          "c_nf_per_km": 9.2,
+          "r_ohm_per_km": 0.0949,
+          "x_ohm_per_km": 0.38,
+          "max_i_ka": 0.74,
+          "type": "ol",
+          "q_mm2": 305,
+          "alpha": 0.00403,
+          "voltage_rating": "HV"
+        },
+        "490-AL1/64-ST1A 110.0": {
+          "c_nf_per_km": 9.75,
+          "r_ohm_per_km": 0.059,
+          "x_ohm_per_km": 0.37,
+          "max_i_ka": 0.96,
+          "type": "ol",
+          "q_mm2": 490,
+          "alpha": 0.00403,
+          "voltage_rating": "HV"
+        },
+        "679-AL1/86-ST1A 110.0": {
+          "c_nf_per_km": 9.95,
+          "r_ohm_per_km": 0.042,
+          "x_ohm_per_km": 0.36,
+          "max_i_ka": 1.15,
+          "type": "ol",
+          "q_mm2": 679,
+          "alpha": 0.00403,
+          "voltage_rating": "HV"
+        },
+        "490-AL1/64-ST1A 220.0": {
+          "c_nf_per_km": 10,
+          "r_ohm_per_km": 0.059,
+          "x_ohm_per_km": 0.285,
+          "max_i_ka": 0.96,
+          "type": "ol",
+          "q_mm2": 490,
+          "alpha": 0.00403,
+          "voltage_rating": "HV"
+        },
+        "679-AL1/86-ST1A 220.0": {
+          "c_nf_per_km": 11.7,
+          "r_ohm_per_km": 0.042,
+          "x_ohm_per_km": 0.275,
+          "max_i_ka": 1.15,
+          "type": "ol",
+          "q_mm2": 679,
+          "alpha": 0.00403,
+          "voltage_rating": "HV"
+        },
+        "490-AL1/64-ST1A 380.0": {
+          "c_nf_per_km": 11,
+          "r_ohm_per_km": 0.059,
+          "x_ohm_per_km": 0.253,
+          "max_i_ka": 0.96,
+          "type": "ol",
+          "q_mm2": 490,
+          "alpha": 0.00403,
+          "voltage_rating": "HV"
+        },
+        "679-AL1/86-ST1A 380.0": {
+          "c_nf_per_km": 14.6,
+          "r_ohm_per_km": 0.042,
+          "x_ohm_per_km": 0.25,
+          "max_i_ka": 1.15,
+          "type": "ol",
+          "q_mm2": 679,
+          "alpha": 0.00403,
+          "voltage_rating": "HV"
+        }
+      },
+      "line_dc": {
+        "95-CU": {
+          "r_ohm_per_km": 0.193,
+          "max_i_ka": 0.404,
+          "type": "cs",
+          "q_mm2": 95,
+          "alpha": 0.00393
+        },
+        "400-CU": {
+          "r_ohm_per_km": 0.047,
+          "max_i_ka": 0.922,
+          "type": "cs",
+          "q_mm2": 400,
+          "alpha": 0.00393
+        },
+        "1200-CU": {
+          "r_ohm_per_km": 0.0151,
+          "max_i_ka": 1.791,
+          "type": "cs",
+          "q_mm2": 1200,
+          "alpha": 0.00393
+        },
+        "2400-CU": {
+          "r_ohm_per_km": 0.0073,
+          "max_i_ka": 2.678,
+          "type": "cs",
+          "q_mm2": 2400,
+          "alpha": 0.00393
+        },
+        "95-AL": {
+          "r_ohm_per_km": 0.32,
+          "max_i_ka": 0.31,
+          "type": "cs",
+          "q_mm2": 95,
+          "alpha": 0.00403
+        },
+        "400-AL": {
+          "r_ohm_per_km": 0.0778,
+          "max_i_ka": 0.705,
+          "type": "cs",
+          "q_mm2": 400,
+          "alpha": 0.00403
+        },
+        "1200-AL": {
+          "r_ohm_per_km": 0.0247,
+          "max_i_ka": 1.371,
+          "type": "cs",
+          "q_mm2": 1200,
+          "alpha": 0.00403
+        },
+        "2400-AL": {
+          "r_ohm_per_km": 0.0121,
+          "max_i_ka": 2.066,
+          "type": "cs",
+          "q_mm2": 2400,
+          "alpha": 0.00403
+        }
+      },
+      "trafo": {
+        "160 MVA 380/110 kV": {
+          "i0_percent": 0.06,
+          "pfe_kw": 60,
+          "vkr_percent": 0.25,
+          "sn_mva": 160,
+          "vn_lv_kv": 110.0,
+          "vn_hv_kv": 380.0,
+          "vk_percent": 12.2,
+          "shift_degree": 0,
+          "vector_group": "Yy0",
+          "tap_side": "hv",
+          "tap_neutral": 0,
+          "tap_min": -9,
+          "tap_max": 9,
+          "tap_step_degree": 0,
+          "tap_step_percent": 1.5,
+          "tap_changer_type": "Ratio",
+          "trafo_characteristic_table": false
+        },
+        "100 MVA 220/110 kV": {
+          "i0_percent": 0.06,
+          "pfe_kw": 55,
+          "vkr_percent": 0.26,
+          "sn_mva": 100,
+          "vn_lv_kv": 110.0,
+          "vn_hv_kv": 220.0,
+          "vk_percent": 12.0,
+          "shift_degree": 0,
+          "vector_group": "Yy0",
+          "tap_side": "hv",
+          "tap_neutral": 0,
+          "tap_min": -9,
+          "tap_max": 9,
+          "tap_step_degree": 0,
+          "tap_step_percent": 1.5,
+          "tap_changer_type": "Ratio",
+          "trafo_characteristic_table": false
+        },
+        "63 MVA 110/20 kV": {
+          "i0_percent": 0.04,
+          "pfe_kw": 22,
+          "vkr_percent": 0.32,
+          "sn_mva": 63,
+          "vn_lv_kv": 20.0,
+          "vn_hv_kv": 110.0,
+          "vk_percent": 18,
+          "shift_degree": 150,
+          "vector_group": "YNd5",
+          "tap_side": "hv",
+          "tap_neutral": 0,
+          "tap_min": -9,
+          "tap_max": 9,
+          "tap_step_degree": 0,
+          "tap_step_percent": 1.5,
+          "tap_changer_type": "Ratio",
+          "trafo_characteristic_table": false
+        },
+        "40 MVA 110/20 kV": {
+          "i0_percent": 0.05,
+          "pfe_kw": 18,
+          "vkr_percent": 0.34,
+          "sn_mva": 40,
+          "vn_lv_kv": 20.0,
+          "vn_hv_kv": 110.0,
+          "vk_percent": 16.2,
+          "shift_degree": 150,
+          "vector_group": "YNd5",
+          "tap_side": "hv",
+          "tap_neutral": 0,
+          "tap_min": -9,
+          "tap_max": 9,
+          "tap_step_degree": 0,
+          "tap_step_percent": 1.5,
+          "tap_changer_type": "Ratio",
+          "trafo_characteristic_table": false
+        },
+        "25 MVA 110/20 kV": {
+          "i0_percent": 0.07,
+          "pfe_kw": 14,
+          "vkr_percent": 0.41,
+          "sn_mva": 25,
+          "vn_lv_kv": 20.0,
+          "vn_hv_kv": 110.0,
+          "vk_percent": 12,
+          "shift_degree": 150,
+          "vector_group": "YNd5",
+          "tap_side": "hv",
+          "tap_neutral": 0,
+          "tap_min": -9,
+          "tap_max": 9,
+          "tap_step_degree": 0,
+          "tap_step_percent": 1.5,
+          "tap_changer_type": "Ratio",
+          "trafo_characteristic_table": false
+        },
+        "63 MVA 110/10 kV": {
+          "sn_mva": 63,
+          "vn_hv_kv": 110,
+          "vn_lv_kv": 10,
+          "vk_percent": 18,
+          "vkr_percent": 0.32,
+          "pfe_kw": 22,
+          "i0_percent": 0.04,
+          "shift_degree": 150,
+          "vector_group": "YNd5",
+          "tap_side": "hv",
+          "tap_neutral": 0,
+          "tap_min": -9,
+          "tap_max": 9,
+          "tap_step_degree": 0,
+          "tap_step_percent": 1.5,
+          "tap_changer_type": "Ratio",
+          "trafo_characteristic_table": false
+        },
+        "40 MVA 110/10 kV": {
+          "sn_mva": 40,
+          "vn_hv_kv": 110,
+          "vn_lv_kv": 10,
+          "vk_percent": 16.2,
+          "vkr_percent": 0.34,
+          "pfe_kw": 18,
+          "i0_percent": 0.05,
+          "shift_degree": 150,
+          "vector_group": "YNd5",
+          "tap_side": "hv",
+          "tap_neutral": 0,
+          "tap_min": -9,
+          "tap_max": 9,
+          "tap_step_degree": 0,
+          "tap_step_percent": 1.5,
+          "tap_changer_type": "Ratio",
+          "trafo_characteristic_table": false
+        },
+        "25 MVA 110/10 kV": {
+          "sn_mva": 25,
+          "vn_hv_kv": 110,
+          "vn_lv_kv": 10,
+          "vk_percent": 12,
+          "vkr_percent": 0.41,
+          "pfe_kw": 14,
+          "i0_percent": 0.07,
+          "shift_degree": 150,
+          "vector_group": "YNd5",
+          "tap_side": "hv",
+          "tap_neutral": 0,
+          "tap_min": -9,
+          "tap_max": 9,
+          "tap_step_degree": 0,
+          "tap_step_percent": 1.5,
+          "tap_changer_type": "Ratio",
+          "trafo_characteristic_table": false
+        },
+        "0.25 MVA 20/0.4 kV": {
+          "sn_mva": 0.25,
+          "vn_hv_kv": 20,
+          "vn_lv_kv": 0.4,
+          "vk_percent": 6,
+          "vkr_percent": 1.44,
+          "pfe_kw": 0.8,
+          "i0_percent": 0.32,
+          "shift_degree": 150,
+          "vector_group": "Yzn5",
+          "tap_side": "hv",
+          "tap_neutral": 0,
+          "tap_min": -2,
+          "tap_max": 2,
+          "tap_step_degree": 0,
+          "tap_step_percent": 2.5,
+          "tap_changer_type": "Ratio",
+          "trafo_characteristic_table": false
+        },
+        "0.4 MVA 20/0.4 kV": {
+          "sn_mva": 0.4,
+          "vn_hv_kv": 20,
+          "vn_lv_kv": 0.4,
+          "vk_percent": 6,
+          "vkr_percent": 1.425,
+          "pfe_kw": 1.35,
+          "i0_percent": 0.3375,
+          "shift_degree": 150,
+          "vector_group": "Dyn5",
+          "tap_side": "hv",
+          "tap_neutral": 0,
+          "tap_min": -2,
+          "tap_max": 2,
+          "tap_step_degree": 0,
+          "tap_step_percent": 2.5,
+          "tap_changer_type": "Ratio",
+          "trafo_characteristic_table": false
+        },
+        "0.63 MVA 20/0.4 kV": {
+          "sn_mva": 0.63,
+          "vn_hv_kv": 20,
+          "vn_lv_kv": 0.4,
+          "vk_percent": 6,
+          "vkr_percent": 1.206,
+          "pfe_kw": 1.65,
+          "i0_percent": 0.2619,
+          "shift_degree": 150,
+          "vector_group": "Dyn5",
+          "tap_side": "hv",
+          "tap_neutral": 0,
+          "tap_min": -2,
+          "tap_max": 2,
+          "tap_step_degree": 0,
+          "tap_step_percent": 2.5,
+          "tap_changer_type": "Ratio",
+          "trafo_characteristic_table": false
+        },
+        "0.25 MVA 10/0.4 kV": {
+          "sn_mva": 0.25,
+          "vn_hv_kv": 10,
+          "vn_lv_kv": 0.4,
+          "vk_percent": 4,
+          "vkr_percent": 1.2,
+          "pfe_kw": 0.6,
+          "i0_percent": 0.24,
+          "shift_degree": 150,
+          "vector_group": "Dyn5",
+          "tap_side": "hv",
+          "tap_neutral": 0,
+          "tap_min": -2,
+          "tap_max": 2,
+          "tap_step_degree": 0,
+          "tap_step_percent": 2.5,
+          "tap_changer_type": "Ratio",
+          "trafo_characteristic_table": false
+        },
+        "0.4 MVA 10/0.4 kV": {
+          "sn_mva": 0.4,
+          "vn_hv_kv": 10,
+          "vn_lv_kv": 0.4,
+          "vk_percent": 4,
+          "vkr_percent": 1.325,
+          "pfe_kw": 0.95,
+          "i0_percent": 0.2375,
+          "shift_degree": 150,
+          "vector_group": "Dyn5",
+          "tap_side": "hv",
+          "tap_neutral": 0,
+          "tap_min": -2,
+          "tap_max": 2,
+          "tap_step_degree": 0,
+          "tap_step_percent": 2.5,
+          "tap_changer_type": "Ratio",
+          "trafo_characteristic_table": false
+        },
+        "0.63 MVA 10/0.4 kV": {
+          "sn_mva": 0.63,
+          "vn_hv_kv": 10,
+          "vn_lv_kv": 0.4,
+          "vk_percent": 4,
+          "vkr_percent": 1.0794,
+          "pfe_kw": 1.18,
+          "i0_percent": 0.1873,
+          "shift_degree": 150,
+          "vector_group": "Dyn5",
+          "tap_side": "hv",
+          "tap_neutral": 0,
+          "tap_min": -2,
+          "tap_max": 2,
+          "tap_step_degree": 0,
+          "tap_step_percent": 2.5,
+          "tap_changer_type": "Ratio",
+          "trafo_characteristic_table": false
+        }
+      },
+      "trafo3w": {
+        "63/25/38 MVA 110/20/10 kV": {
+          "sn_hv_mva": 63,
+          "sn_mv_mva": 25,
+          "sn_lv_mva": 38,
+          "vn_hv_kv": 110,
+          "vn_mv_kv": 20,
+          "vn_lv_kv": 10,
+          "vk_hv_percent": 10.4,
+          "vk_mv_percent": 10.4,
+          "vk_lv_percent": 10.4,
+          "vkr_hv_percent": 0.28,
+          "vkr_mv_percent": 0.32,
+          "vkr_lv_percent": 0.35,
+          "pfe_kw": 35,
+          "i0_percent": 0.89,
+          "shift_mv_degree": 0,
+          "shift_lv_degree": 0,
+          "vector_group": "YN0yn0yn0",
+          "tap_side": "hv",
+          "tap_neutral": 0,
+          "tap_min": -10,
+          "tap_max": 10,
+          "tap_step_percent": 1.2,
+          "tap_changer_type": "Ratio",
+          "trafo_characteristic_table": false
+        },
+        "63/25/38 MVA 110/10/10 kV": {
+          "sn_hv_mva": 63,
+          "sn_mv_mva": 25,
+          "sn_lv_mva": 38,
+          "vn_hv_kv": 110,
+          "vn_mv_kv": 10,
+          "vn_lv_kv": 10,
+          "vk_hv_percent": 10.4,
+          "vk_mv_percent": 10.4,
+          "vk_lv_percent": 10.4,
+          "vkr_hv_percent": 0.28,
+          "vkr_mv_percent": 0.32,
+          "vkr_lv_percent": 0.35,
+          "pfe_kw": 35,
+          "i0_percent": 0.89,
+          "shift_mv_degree": 0,
+          "shift_lv_degree": 0,
+          "vector_group": "YN0yn0yn0",
+          "tap_side": "hv",
+          "tap_neutral": 0,
+          "tap_min": -10,
+          "tap_max": 10,
+          "tap_step_percent": 1.2,
+          "tap_changer_type": "Ratio",
+          "trafo_characteristic_table": false
+        }
+      },
+      "fuse": {
+        "HV 100A": {
+          "fuse_type": "HV 100A",
+          "i_rated_a": 100.0,
+          "t_avg": 0,
+          "t_min": [
+            10.0,
+            3.64,
+            0.854,
+            0.281,
+            0.1,
+            0.0531,
+            0.022,
+            0.01
+          ],
+          "t_total": [
+            10.0,
+            4.267,
+            1.21,
+            0.403,
+            0.1,
+            0.058,
+            0.022,
+            0.01
+          ],
+          "x_avg": 0,
+          "x_min": [
+            300.0,
+            350.0,
+            450.0,
+            550.0,
+            700.0,
+            850.0,
+            1200.0,
+            1752.0
+          ],
+          "x_total": [
+            600.0,
+            700.0,
+            900.0,
+            1150.0,
+            1665.0,
+            2000.0,
+            3000.0,
+            4313.0
+          ]
+        },
+        "HV 10A": {
+          "fuse_type": "HV 10A",
+          "i_rated_a": 10.0,
+          "t_avg": 0,
+          "t_min": [
+            10.0,
+            1675.0,
+            0.344,
+            0.156,
+            0.1,
+            0.0417,
+            0.0171,
+            0.01
+          ],
+          "t_total": [
+            10.0,
+            1.3,
+            0.3,
+            0.155,
+            0.1,
+            0.0555,
+            0.023,
+            0.01
+          ],
+          "x_avg": 0,
+          "x_min": [
+            30.0,
+            32.0,
+            35.0,
+            37.0,
+            39.0,
+            50.0,
+            70.0,
+            88.0
+          ],
+          "x_total": [
+            60.0,
+            70.0,
+            80.0,
+            87.0,
+            94.0,
+            110.0,
+            150.0,
+            216.0
+          ]
+        },
+        "HV 125A": {
+          "fuse_type": "HV 125A",
+          "i_rated_a": 125.0,
+          "t_avg": 0,
+          "t_min": [
+            10.0,
+            1.82,
+            0.344,
+            0.1,
+            0.0467,
+            0.0269,
+            0.01
+          ],
+          "t_total": [
+            10.0,
+            2.478,
+            0.426,
+            0.1,
+            0.0427,
+            0.0211,
+            0.01
+          ],
+          "x_avg": 0,
+          "x_min": [
+            375.0,
+            500.0,
+            700.0,
+            925.0,
+            1200.0,
+            1500.0,
+            2341.0
+          ],
+          "x_total": [
+            750.0,
+            1000.0,
+            1500.0,
+            2200.0,
+            3000.0,
+            4000.0,
+            5765.0
+          ]
+        },
+        "HV 160A": {
+          "fuse_type": "HV 160A",
+          "i_rated_a": 160.0,
+          "t_avg": 0,
+          "t_min": [
+            10.0,
+            4.15,
+            1.03,
+            0.198,
+            0.1,
+            0.051,
+            0.0172,
+            0.01
+          ],
+          "t_total": [
+            10.0,
+            2.3,
+            0.734,
+            0.274,
+            0.1,
+            0.046,
+            0.0177,
+            0.01
+          ],
+          "x_avg": 0,
+          "x_min": [
+            480.0,
+            550.0,
+            700.0,
+            1000.0,
+            1260.0,
+            1600.0,
+            2500.0,
+            3227.0
+          ],
+          "x_total": [
+            960.0,
+            1300.0,
+            1700.0,
+            2200.0,
+            2996.0,
+            4000.0,
+            6000.0,
+            7946.0
+          ]
+        },
+        "HV 16A": {
+          "fuse_type": "HV 16A",
+          "i_rated_a": 16.0,
+          "t_avg": 0,
+          "t_min": [
+            10.0,
+            0.352,
+            0.164,
+            0.1,
+            0.0649,
+            0.0342,
+            0.01
+          ],
+          "t_total": [
+            10.0,
+            2.34,
+            0.722,
+            0.181,
+            0.1,
+            0.055,
+            0.0296,
+            0.01
+          ],
+          "x_avg": 0,
+          "x_min": [
+            48.0,
+            60.0,
+            65.0,
+            71.0,
+            80.0,
+            100.0,
+            162.0
+          ],
+          "x_total": [
+            96.0,
+            110.0,
+            125.0,
+            150.0,
+            168.0,
+            200.0,
+            250.0,
+            398.0
+          ]
+        },
+        "HV 200A": {
+          "fuse_type": "HV 200A",
+          "i_rated_a": 200.0,
+          "t_avg": 0,
+          "t_min": [
+            10.0,
+            4.267,
+            1.21,
+            0.403,
+            0.1,
+            0.058,
+            0.022,
+            0.01
+          ],
+          "t_total": [
+            10.0,
+            3.73,
+            1.654,
+            0.328,
+            0.1,
+            0.0531,
+            0.019,
+            0.01
+          ],
+          "x_avg": 0,
+          "x_min": [
+            600.0,
+            700.0,
+            900.0,
+            1150.0,
+            1665.0,
+            2000.0,
+            3000.0,
+            4313.0
+          ],
+          "x_total": [
+            1200.0,
+            1500.0,
+            1800.0,
+            2700.0,
+            3960.0,
+            5000.0,
+            7500.0,
+            10620.0
+          ]
+        },
+        "HV 20A": {
+          "fuse_type": "HV 20A",
+          "i_rated_a": 20.0,
+          "t_avg": 0,
+          "t_min": [
+            10.0,
+            1.3,
+            0.3,
+            0.155,
+            0.1,
+            0.0555,
+            0.023,
+            0.01
+          ],
+          "t_total": [
+            10.0,
+            1.3,
+            0.161,
+            0.1,
+            0.0611,
+            0.0399,
+            0.0141,
+            0.01
+          ],
+          "x_avg": 0,
+          "x_min": [
+            60.0,
+            70.0,
+            80.0,
+            87.0,
+            94.0,
+            110.0,
+            150.0,
+            216.0
+          ],
+          "x_total": [
+            120.0,
+            150.0,
+            200.0,
+            223.0,
+            260.0,
+            300.0,
+            450.0,
+            532.0
+          ]
+        },
+        "HV 25A": {
+          "fuse_type": "HV 25A",
+          "i_rated_a": 25.0,
+          "t_avg": 0,
+          "t_min": [
+            10.0,
+            2.512,
+            0.833,
+            0.299,
+            0.1,
+            0.0372,
+            0.0223,
+            0.01
+          ],
+          "t_total": [
+            10.0,
+            3.125,
+            0.597,
+            0.198,
+            0.1,
+            0.0378,
+            0.022,
+            0.01
+          ],
+          "x_avg": 0,
+          "x_min": [
+            75.0,
+            82.0,
+            90.0,
+            100.0,
+            124.0,
+            170.0,
+            200.0,
+            289.0
+          ],
+          "x_total": [
+            150.0,
+            170.0,
+            210.0,
+            250.0,
+            294.0,
+            400.0,
+            500.0,
+            711.0
+          ]
+        },
+        "HV 31.5A": {
+          "fuse_type": "HV 31.5A",
+          "i_rated_a": 31.5,
+          "t_avg": 0,
+          "t_min": [
+            10.0,
+            2.34,
+            0.722,
+            0.181,
+            0.1,
+            0.055,
+            0.0296,
+            0.01
+          ],
+          "t_total": [
+            10.0,
+            2.84,
+            0.368,
+            0.164,
+            0.1,
+            0.0621,
+            0.0378,
+            0.0195,
+            0.01
+          ],
+          "x_avg": 0,
+          "x_min": [
+            95.0,
+            110.0,
+            125.0,
+            150.0,
+            165.0,
+            200.0,
+            250.0,
+            390.0
+          ],
+          "x_total": [
+            189.0,
+            220.0,
+            300.0,
+            350.0,
+            393.0,
+            450.0,
+            530.0,
+            700.0,
+            960.0
+          ]
+        },
+        "HV 40A": {
+          "fuse_type": "HV 40A",
+          "i_rated_a": 40.0,
+          "t_avg": 0,
+          "t_min": [
+            10.0,
+            1.3,
+            0.161,
+            0.1,
+            0.0611,
+            0.0399,
+            0.0141,
+            0.01
+          ],
+          "t_total": [
+            10.0,
+            2.05,
+            0.369,
+            0.198,
+            0.1,
+            0.051,
+            0.0298,
+            0.01
+          ],
+          "x_avg": 0,
+          "x_min": [
+            120.0,
+            150.0,
+            200.0,
+            223.0,
+            260.0,
+            300.0,
+            450.0,
+            532.0
+          ],
+          "x_total": [
+            240.0,
+            300.0,
+            400.0,
+            450.0,
+            530.0,
+            650.0,
+            800.0,
+            1311.0
+          ]
+        },
+        "HV 50A": {
+          "fuse_type": "HV 50A",
+          "i_rated_a": 50.0,
+          "t_avg": 0,
+          "t_min": [
+            10.0,
+            3.215,
+            0.597,
+            0.198,
+            0.1,
+            0.0378,
+            0.022,
+            0.01
+          ],
+          "t_total": [
+            10.0,
+            3.64,
+            0.854,
+            0.281,
+            0.1,
+            0.0531,
+            0.022,
+            0.01
+          ],
+          "x_avg": 0,
+          "x_min": [
+            150.0,
+            170.0,
+            210.0,
+            250.0,
+            294.0,
+            400.0,
+            500.0,
+            711.0
+          ],
+          "x_total": [
+            300.0,
+            350.0,
+            450.0,
+            550.0,
+            700.0,
+            850.0,
+            1200.0,
+            1752.0
+          ]
+        },
+        "HV 6.3A": {
+          "fuse_type": "HV 6.3A",
+          "i_rated_a": 6.3,
+          "t_avg": 0,
+          "t_min": [
+            10.0,
+            1.39,
+            0.344,
+            0.168,
+            0.1,
+            0.056,
+            0.0263,
+            0.01
+          ],
+          "t_total": [
+            10.0,
+            1.711,
+            0.516,
+            0.198,
+            0.1,
+            0.0634,
+            0.0303,
+            0.01
+          ],
+          "x_avg": 0,
+          "x_min": [
+            19.0,
+            19.5,
+            20.4,
+            20.8,
+            22.0,
+            25.0,
+            32.0,
+            48.0
+          ],
+          "x_total": [
+            38.0,
+            40.0,
+            43.0,
+            48.0,
+            53.0,
+            60.0,
+            75.0,
+            118.0
+          ]
+        },
+        "HV 63A": {
+          "fuse_type": "HV 63A",
+          "i_rated_a": 63.0,
+          "t_avg": 0,
+          "t_min": [
+            10.0,
+            2.84,
+            0.368,
+            0.164,
+            0.1,
+            0.0621,
+            0.0378,
+            0.0195,
+            0.01
+          ],
+          "t_total": [
+            10.0,
+            1.82,
+            0.344,
+            0.1,
+            0.0467,
+            0.0269,
+            0.01
+          ],
+          "x_avg": 0,
+          "x_min": [
+            189.0,
+            220.0,
+            300.0,
+            350.0,
+            393.0,
+            450.0,
+            530.0,
+            700.0,
+            961.0
+          ],
+          "x_total": [
+            378.0,
+            500.0,
+            700.0,
+            934.0,
+            1200.0,
+            1500.0,
+            2366.0
+          ]
+        },
+        "HV 80A": {
+          "fuse_type": "HV 80A",
+          "i_rated_a": 80.0,
+          "t_avg": 0,
+          "t_min": [
+            10.0,
+            2.05,
+            0.369,
+            0.198,
+            0.1,
+            0.051,
+            0.0298,
+            0.01
+          ],
+          "t_total": [
+            10.0,
+            4.15,
+            1.03,
+            0.198,
+            0.1,
+            0.051,
+            0.0172,
+            0.01
+          ],
+          "x_avg": 0,
+          "x_min": [
+            240.0,
+            300.0,
+            400.0,
+            450.0,
+            530.0,
+            650.0,
+            800.0,
+            1311.0
+          ],
+          "x_total": [
+            480.0,
+            550.0,
+            700.0,
+            1000.0,
+            1260.0,
+            1600.0,
+            2500.0,
+            3227.0
+          ]
+        },
+        "Siemens NH-1-100": {
+          "fuse_type": "Siemens NH-1-100",
+          "i_rated_a": 100.0,
+          "t_avg": [
+            5400.0,
+            2000.0,
+            400.0,
+            20.0,
+            1.0,
+            0.2,
+            0.012,
+            0.004
+          ],
+          "t_min": 0,
+          "t_total": 0,
+          "x_avg": [
+            150.0,
+            190.0,
+            250.0,
+            430.0,
+            900.0,
+            1250.0,
+            2700.0,
+            3600.0
+          ],
+          "x_min": 0,
+          "x_total": 0
+        },
+        "Siemens NH-1-125": {
+          "fuse_type": "Siemens NH-1-125",
+          "i_rated_a": 125.0,
+          "t_avg": [
+            4800.0,
+            120.0,
+            7.0,
+            0.1,
+            0.004
+          ],
+          "t_min": 0,
+          "t_total": 0,
+          "x_avg": [
+            180.0,
+            400.0,
+            740.0,
+            2000.0,
+            4250.0
+          ],
+          "x_min": 0,
+          "x_total": 0
+        },
+        "Siemens NH-1-16": {
+          "fuse_type": "Siemens NH-1-16",
+          "i_rated_a": 16.0,
+          "t_avg": [
+            4000.0,
+            400.0,
+            2.0,
+            0.1,
+            0.04,
+            0.01
+          ],
+          "t_min": 0,
+          "t_total": 0,
+          "x_avg": [
+            26.0,
+            35.0,
+            75.0,
+            150.0,
+            200.0,
+            300.0
+          ],
+          "x_min": 0,
+          "x_total": 0
+        },
+        "Siemens NH-1-160": {
+          "fuse_type": "Siemens NH-1-160",
+          "i_rated_a": 160.0,
+          "t_avg": [
+            4800.0,
+            120.0,
+            7.0,
+            0.1,
+            0.004
+          ],
+          "t_min": 0,
+          "t_total": 0,
+          "x_avg": [
+            210.0,
+            500.0,
+            900.0,
+            2300.0,
+            5000.0
+          ],
+          "x_min": 0,
+          "x_total": 0
+        },
+        "Siemens NH-1-25": {
+          "fuse_type": "Siemens NH-1-25",
+          "i_rated_a": 25.0,
+          "t_avg": [
+            4000.0,
+            1000.0,
+            10.0,
+            0.2,
+            0.02,
+            0.01
+          ],
+          "t_min": 0,
+          "t_total": 0,
+          "x_avg": [
+            40.0,
+            50.0,
+            100.0,
+            210.0,
+            400.0,
+            500.0
+          ],
+          "x_min": 0,
+          "x_total": 0
+        },
+        "Siemens NH-1-50": {
+          "fuse_type": "Siemens NH-1-50",
+          "i_rated_a": 50.0,
+          "t_avg": [
+            4000.0,
+            40.0,
+            4.0,
+            1.0,
+            0.02,
+            0.01
+          ],
+          "t_min": 0,
+          "t_total": 0,
+          "x_avg": [
+            86.0,
+            200.0,
+            300.0,
+            400.0,
+            1000.0,
+            1280.0
+          ],
+          "x_min": 0,
+          "x_total": 0
+        },
+        "Siemens NH-1-63": {
+          "fuse_type": "Siemens NH-1-63",
+          "i_rated_a": 63.0,
+          "t_avg": [
+            4000.0,
+            100.0,
+            10.0,
+            2.0,
+            0.04,
+            0.01
+          ],
+          "t_min": 0,
+          "t_total": 0,
+          "x_avg": [
+            100.0,
+            200.0,
+            300.0,
+            400.0,
+            1000.0,
+            1500.0
+          ],
+          "x_min": 0,
+          "x_total": 0
+        },
+        "Siemens NH-1-80": {
+          "fuse_type": "Siemens NH-1-80",
+          "i_rated_a": 80.0,
+          "t_avg": [
+            4800.0,
+            120.0,
+            7.0,
+            0.1,
+            0.01
+          ],
+          "t_min": 0,
+          "t_total": 0,
+          "x_avg": [
+            150.58,
+            250.0,
+            450.0,
+            1150.0,
+            2470.0
+          ],
+          "x_min": 0,
+          "x_total": 0
+        },
+        "Siemens NH-2-1000": {
+          "fuse_type": "Siemens NH-2-1000",
+          "i_rated_a": 1000.0,
+          "t_avg": [
+            4800.0,
+            120.0,
+            7.0,
+            0.1,
+            0.004
+          ],
+          "t_min": 0,
+          "t_total": 0,
+          "x_avg": [
+            1900.0,
+            3500.0,
+            8400.0,
+            24000.0,
+            52000.0
+          ],
+          "x_min": 0,
+          "x_total": 0
+        },
+        "Siemens NH-2-200": {
+          "fuse_type": "Siemens NH-2-200",
+          "i_rated_a": 200.0,
+          "t_avg": [
+            4800.0,
+            120.0,
+            7.0,
+            0.1,
+            0.004
+          ],
+          "t_min": 0,
+          "t_total": 0,
+          "x_avg": [
+            280.0,
+            650.0,
+            1200.0,
+            3000.0,
+            7000.0
+          ],
+          "x_min": 0,
+          "x_total": 0
+        },
+        "Siemens NH-2-224": {
+          "fuse_type": "Siemens NH-2-224",
+          "i_rated_a": 224.0,
+          "t_avg": [
+            4800.0,
+            120.0,
+            7.0,
+            0.2,
+            0.04,
+            0.004
+          ],
+          "t_min": 0,
+          "t_total": 0,
+          "x_avg": [
+            400.0,
+            750.0,
+            1453.0,
+            3025.0,
+            4315.0,
+            7600.0
+          ],
+          "x_min": 0,
+          "x_total": 0
+        },
+        "Siemens NH-2-250": {
+          "fuse_type": "Siemens NH-2-250",
+          "i_rated_a": 250.0,
+          "t_avg": [
+            4800.0,
+            120.0,
+            7.0,
+            0.1,
+            0.004
+          ],
+          "t_min": 0,
+          "t_total": 0,
+          "x_avg": [
+            450.0,
+            800.0,
+            1650.0,
+            4000.0,
+            8500.0
+          ],
+          "x_min": 0,
+          "x_total": 0
+        },
+        "Siemens NH-2-315": {
+          "fuse_type": "Siemens NH-2-315",
+          "i_rated_a": 315.0,
+          "t_avg": [
+            4800.0,
+            120.0,
+            7.0,
+            0.1,
+            0.004
+          ],
+          "t_min": 0,
+          "t_total": 0,
+          "x_avg": [
+            550.0,
+            920.0,
+            1900.0,
+            5000.0,
+            11000.0
+          ],
+          "x_min": 0,
+          "x_total": 0
+        },
+        "Siemens NH-2-355": {
+          "fuse_type": "Siemens NH-2-355",
+          "i_rated_a": 355.0,
+          "t_avg": [
+            4800.0,
+            120.0,
+            6.0,
+            0.1,
+            0.004
+          ],
+          "t_min": 0,
+          "t_total": 0,
+          "x_avg": [
+            650.0,
+            1116.27,
+            2350.0,
+            5840.0,
+            12790.0
+          ],
+          "x_min": 0,
+          "x_total": 0
+        },
+        "Siemens NH-2-400": {
+          "fuse_type": "Siemens NH-2-400",
+          "i_rated_a": 400.0,
+          "t_avg": [
+            4800.0,
+            120.0,
+            7.0,
+            0.1,
+            0.004
+          ],
+          "t_min": 0,
+          "t_total": 0,
+          "x_avg": [
+            720.0,
+            1350.0,
+            2800.0,
+            6500.0,
+            15000.0
+          ],
+          "x_min": 0,
+          "x_total": 0
+        },
+        "Siemens NH-2-425": {
+          "fuse_type": "Siemens NH-2-425",
+          "i_rated_a": 425.0,
+          "t_avg": [
+            4800.0,
+            120.0,
+            7.0,
+            0.1,
+            0.004
+          ],
+          "t_min": 0,
+          "t_total": 0,
+          "x_avg": [
+            850.0,
+            1500.0,
+            3050.0,
+            7500.0,
+            16500.0
+          ],
+          "x_min": 0,
+          "x_total": 0
+        },
+        "Siemens NH-2-630": {
+          "fuse_type": "Siemens NH-2-630",
+          "i_rated_a": 630.0,
+          "t_avg": [
+            4800.0,
+            120.0,
+            7.0,
+            0.1,
+            0.004
+          ],
+          "t_min": 0,
+          "t_total": 0,
+          "x_avg": [
+            1200.0,
+            2000.0,
+            4800.0,
+            12000.0,
+            26000.0
+          ],
+          "x_min": 0,
+          "x_total": 0
+        }
+      }
+    },
+    "res_bus": {
+      "_module": "pandas.core.frame",
+      "_class": "DataFrame",
+      "_object": "{\"columns\":[\"vm_pu\",\"va_degree\",\"p_mw\",\"q_mvar\"],\"index\":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95,96,97,98,99,100,101,102,103,104,105,106,107,108,109,110,111,112,113,114,115,116,117,118,119,120,121,122,123,124,125,126,127,128],\"data\":[[1.0,0.0,-0.249698018540781,-0.209007956415218],[0.988850169289642,-151.714096972543842,0.0,0.0],[0.979345425901977,-151.624432653571972,0.0139,0.0055],[0.973821283477148,-151.560041966794216,0.002,0.0008],[0.970590179422302,-151.520812052550298,0.002,0.0008],[0.969365249240193,-151.50537167224357,0.003,0.0012],[0.968962899982901,-151.500022757723883,0.002,0.0008],[0.967029260312773,-151.473306766555567,0.002,0.0008],[0.96396000391687,-151.400716360837151,0.002,0.0008],[0.963909678102174,-151.45224660148611,0.006,0.0024],[0.963916270503586,-151.399213894568504,0.007,0.0028],[0.963165030627357,-151.451765168595188,0.0057,0.0023],[0.963435886565134,-151.374285423546041,0.003,0.0012],[0.962597507867291,-151.451415559672057,0.0077,0.0031],[0.963411251960079,-151.372644792560408,0.006,0.0024],[0.961971719572501,-151.451071329990043,0.003,0.0012],[0.963129705652286,-151.329084735697108,0.0067,0.0027],[0.961796921042232,-151.450973817439859,0.005,0.002],[0.963207487155532,-151.304754263739056,0.003,0.0012],[0.963397956663238,-151.279558039453661,0.003,0.0012],[0.963444180150934,-151.275687195161254,0.003,0.0012],[0.963696070111329,-151.260277714408375,0.004,0.0016],[0.964145313225835,-151.240099573266235,-0.011,0.0012],[0.964305044175115,-151.229609182464372,0.003,0.0012],[0.96436211293711,-151.227104525142153,0.0032,0.0024],[0.964831122654978,-151.214515420274182,-0.015,0.0008],[0.982189668696453,-151.647581136782037,0.0167,0.0066],[0.981961049336627,-151.644269839017085,0.002,0.0008],[0.981702126714506,-151.640309792717517,0.002,0.0008],[0.981345967391498,-151.634537750873164,0.002,0.0008],[0.98109737415173,-151.630252653739603,0.005,0.002],[0.980942420610107,-151.627077203194261,-0.0071,0.0008],[0.980521049621382,-151.62244885049472,0.002,0.0008],[0.980005637318427,-151.616417485772047,0.002,0.0008],[0.979828490644578,-151.614199372130173,0.002,0.0008],[0.976686268765364,-151.581586098722653,0.002,0.0008],[0.978539288533674,-151.581587192715148,-0.0048,0.0008],[0.97635331363593,-151.579043901859222,0.002,0.0008],[0.976210733155988,-151.577874869656142,0.002,0.0008],[0.975937489375067,-151.575454151119572,0.002,0.0008],[0.97074596619715,-151.523892796011694,0.002,0.0008],[0.970833726049898,-151.528328311439452,0.0062,0.0031],[0.970552473819159,-151.523476384276137,0.009,0.0035],[0.97060295345864,-151.512942414825034,0.002,0.0008],[0.970486006609601,-151.523440056880418,0.002,0.0008],[0.97060741884354,-151.508795550590662,-0.0063,0.0008],[0.970487510241976,-151.508729097278319,0.005,0.002],[0.987544733629178,-151.613818004218189,0.003,0.0012],[0.987497156358801,-151.60947447239846,0.003,0.0012],[0.987278375146182,-151.584923933166238,-0.0046,0.0008],[0.987194510461708,-151.578241441692796,-0.0023,0.0008],[0.987057163490428,-151.56894536025581,0.002,0.0008],[0.98676503279474,-151.546774464335868,0.003,0.0012],[0.986186658010591,-151.465640893693461,0.002,0.0008],[0.986491567796271,-151.539480359175542,0.002,0.0008],[0.986148761441564,-151.458293401649286,0.002,0.0008],[0.986485083999116,-151.539476806963705,0.003,0.0012],[0.986136702738812,-151.454899565188555,0.003,0.0012],[0.986128773961865,-151.447957138766071,0.002,0.0008],[0.986143549022336,-151.416745957937849,0.003,0.0012],[0.986202285817668,-151.396500195750605,0.003,0.0012],[0.98630706994637,-151.376856906511193,-0.0062,0.0012],[0.98633543441722,-151.35870265572791,0.002,0.0008],[0.986378820673431,-151.346176267434572,0.007,0.0028],[0.986401819742724,-151.343907070324093,0.003,0.0012],[0.986604006183892,-151.328370918982699,-0.011,0.0028],[0.986823463425361,-151.298475799797217,0.003,0.0012],[0.986842392617182,-151.296857689049517,0.003,0.0012],[0.986869006345748,-151.295201744860378,0.003,0.0012],[0.987182883911931,-151.27987098169541,-0.0073,0.0012],[0.987438999752144,-151.264690487893773,-0.0036,0.0012],[0.987580178514027,-151.255553266611912,0.003,0.0012],[0.987731109046497,-151.249268836945845,-0.0073,0.0012],[0.987737490757885,-151.248895763624063,0.002,0.0008],[0.987749563273675,-151.248501326084636,-0.0056,0.0008],[0.989542651067688,-151.614765480822825,0.0067,0.0027],[0.989711173006224,-151.603414197951878,0.002,0.0008],[0.988755939435441,-151.599157850035368,0.0067,0.0027],[0.989983647100415,-151.590756161355301,0.002,0.0008],[0.989831977161609,-151.59775631385341,-0.0056,0.0008],[0.990260656496476,-151.580514920932217,-0.024,0.0012],[0.989889505366966,-151.59558156335197,-0.0057,0.0012],[0.990195833590128,-151.580479718060701,0.002,0.0008],[0.990178438251174,-151.580470253714424,0.002,0.0008],[0.990169686854559,-151.580465485766069,0.002,0.0008],[0.988831832583045,-151.711630805826815,0.0001,0.0028],[0.98826401209092,-151.712521992021806,0.0157,0.0062],[0.988224638002144,-151.712243635281595,0.0012,0.0016],[0.988145839998165,-151.712200808070179,0.003,0.0012],[0.988137776264538,-151.712196430403282,0.002,0.0008],[0.98811287266794,-151.712182901912172,0.002,0.0008],[0.99014594120585,-151.676797981485123,-0.0296,0.0012],[0.99013590874034,-151.676792508116904,0.003,0.0012],[0.988539315817252,-151.693899295021453,-0.0038,0.0008],[0.988519462178657,-151.693500831207814,0.002,0.0008],[0.988502897537822,-151.693036600937432,0.002,0.0008],[0.988477019047102,-151.691822369824166,0.0067,0.0027],[0.988510048449102,-151.690675692591498,-0.0047,0.0008],[0.978777494123702,-151.692032688628984,0.0057,0.0023],[0.978559114884368,-151.691533826023317,0.002,0.0008],[0.969107317383804,-151.668463032685281,0.0219,0.0087],[0.976443622191903,-151.686974197407949,0.003,0.0012],[0.967377232735748,-151.663244028151098,0.002,0.0008],[0.976422905190548,-151.686962742131868,0.002,0.0008],[0.967208200486604,-151.662723315079262,0.002,0.0008],[0.976417226197937,-151.686959598338888,0.003,0.0012],[0.966612913968863,-151.660851881001434,0.002,0.0008],[0.965219256260945,-151.656372254617906,0.003,0.0012],[0.961708224982092,-151.640653312334052,0.003,0.0012],[0.961975808427331,-151.647582782874537,0.0031,0.0027],[0.961292538923785,-151.637969286747705,0.002,0.0008],[0.961223932641538,-151.647384223879072,0.013,0.0051],[0.961164728178021,-151.647366194400263,0.0319,0.0126],[0.959374523791505,-151.631032686292883,0.003,0.0012],[0.960191526114238,-151.628133063618264,0.002,0.0008],[0.959032839230607,-151.630966867593969,0.004,0.0016],[0.960178340680326,-151.62772275346785,0.006,0.0024],[0.958878457785692,-151.630959729032639,0.01,0.0039],[0.960187134398412,-151.625843915542703,0.003,0.0012],[0.960328726479674,-151.61986334902781,-0.0048,0.0012],[0.96564149294295,-151.453327377773974,0.0,0.0],[0.978223904709579,-151.592560500887032,0.0,0.0],[0.971389533832128,-151.531367428292725,0.0,0.0],[0.970715868450028,-151.523490825437506,0.0,0.0],[0.986687539845135,-151.53958665195438,0.0,0.0],[0.989772504645542,-151.599849249113447,0.0,0.0],[0.976639241743507,-151.687081956962118,0.0,0.0],[0.963314722126953,-151.650033730700699,0.0,0.0],[0.960330083345754,-151.631276262775344,0.0,0.0]]}",
+      "orient": "split",
+      "dtype": {
+        "vm_pu": "float64",
+        "va_degree": "float64",
+        "p_mw": "float64",
+        "q_mvar": "float64"
+      },
+      "is_multiindex": false,
+      "is_multicolumn": false
+    },
+    "res_bus_dc": {
+      "_module": "pandas.core.frame",
+      "_class": "DataFrame",
+      "_object": "{\"columns\":[\"vm_pu\",\"p_mw\"],\"index\":[],\"data\":[]}",
+      "orient": "split",
+      "dtype": {
+        "vm_pu": "float64",
+        "p_mw": "float64"
+      },
+      "is_multiindex": false,
+      "is_multicolumn": false
+    },
+    "res_line": {
+      "_module": "pandas.core.frame",
+      "_class": "DataFrame",
+      "_object": "{\"columns\":[\"p_from_mw\",\"q_from_mvar\",\"p_to_mw\",\"q_to_mvar\",\"pl_mw\",\"ql_mvar\",\"i_from_ka\",\"i_to_ka\",\"i_ka\",\"vm_from_pu\",\"va_from_degree\",\"vm_to_pu\",\"va_to_degree\",\"loading_percent\"],\"index\":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95,96,97,98,99,100,101,102,103,104,105,106,107,108,109,110,111,112,113,114,115,116,117,118,119,120,121,122,123,124,125,126],\"data\":[[0.057353833034884,0.036488370999601,-0.056989507556688,-0.036348944834135,0.000364325478196,0.000139426165466,0.10018554068484,0.100187390085473,0.100187390085473,0.979345425901977,-151.624432653571972,0.973821283477148,-151.560041966794216,37.106440772397534],[0.072011621914827,0.04227989534513,-0.07125383302763,-0.041988371010108,0.000757788887198,0.000291524335022,0.121889675028462,0.121892146257767,0.121892146257767,0.988850169289642,-151.714096972543842,0.979345425901977,-151.624432653571972,45.145239354728481],[0.015715434539669,0.006302288015597,-0.015706136146801,-0.006299570964136,0.000009298392868,0.00000271705146,0.025373931470036,0.02537443413775,0.02537443413775,0.963165030627357,-151.451765168595188,0.962597507867291,-151.451415559672057,9.397938569537086],[0.02143206369129,0.008607889830887,-0.021415434539145,-0.008602288011315,0.000016629152146,0.000005601819572,0.034584492026178,0.034584976886678,0.034584976886678,0.963909678102174,-151.45224660148611,0.963165030627357,-151.451765168595188,12.809250698769798],[0.00500012400069,0.001999891208319,-0.005000017514233,-0.001999957567832,0.000000106486457,-0.000000066359512,0.007960442941835,0.007960502116494,0.007960502116494,0.976443622191903,-151.686974197407949,0.976422905190548,-151.686962742131868,2.94833411722018],[0.008001732754643,0.003199880861237,-0.00800012400051,-0.003199891207495,0.000001608754132,-0.000000010346259,0.012736293187877,0.01273664242615,0.01273664242615,0.976639241743507,-151.687081956962118,0.976443622191903,-151.686974197407949,4.717274972648122],[-0.083740650503627,-0.037701105269575,0.083755627964439,0.037706882643438,0.000014977460812,0.000005777373863,0.137048049699042,0.137048018948672,0.137048049699042,0.967208200486604,-151.662723315079262,0.967377232735748,-151.663244028151098,50.758536925571164],[-0.08575562796252,-0.038506882645654,0.085912509179138,0.038567420484922,0.000156881216618,0.000060537839268,0.140259156368141,0.140258849251769,0.140259156368141,0.967377232735748,-151.663244028151098,0.969107317383804,-151.668463032685281,51.947835691904217],[0.003000017514255,0.001199957568404,-0.003000000000069,-0.001199999999281,0.000000017514187,-0.000000042430877,0.004776301567759,0.004776328603307,0.004776328603307,0.976422905190548,-151.686962742131868,0.976417226197937,-151.686959598338888,1.76901059381746],[-0.081689137086817,-0.036881242835476,0.081740650504828,0.036901105269414,0.000051513418011,0.000019862433939,0.133836599811053,0.133836488698448,0.133836599811053,0.966612913968863,-151.660851881001434,0.967208200486604,-151.662723315079262,49.569111041130896],[-0.079571424509243,-0.036035875162323,0.079689137089115,0.036081242833241,0.000117712579872,0.000045367670918,0.130623479400943,0.130623212461041,0.130623479400943,0.965219256260945,-151.656372254617906,0.966612913968863,-151.660851881001434,48.379066444793814],[-0.076416489949891,-0.034776204222123,0.076571424513358,0.034835875158284,0.000154934563467,0.000059670936161,0.125797137588369,0.125796757891262,0.125797137588369,0.963314722126953,-151.650033730700699,0.965219256260945,-151.656372254617906,46.591532440136532],[-0.025250510906708,-0.013114534234935,0.025262044416272,0.013118628757611,0.000011533509564,0.000004094522676,0.042722190267709,0.042721918329365,0.042722190267709,0.961292538923785,-151.637969286747705,0.961708224982092,-151.640653312334052,15.823033432484856],[-0.028262044414925,-0.014318628756627,0.028311602748046,0.014336545170598,0.000049558333121,0.000017916413971,0.04755020053976,0.047549274797602,0.04755020053976,0.961708224982092,-151.640653312334052,0.963314722126953,-151.650033730700699,17.611185385096391],[0.044937152903074,0.017713992905979,-0.044901968893861,-0.017700719901546,0.000035184009213,0.000013273004432,0.072474462425881,0.072474691822308,0.072474691822308,0.961975808427331,-151.647582782874537,0.961223932641538,-151.647384223879072,26.842478452706615],[0.048104887206315,0.020439659044927,-0.048037152902431,-0.020413992902389,0.000067734303885,0.000025666142538,0.078314177349656,0.078314581115605,0.078314581115605,0.963314722126953,-151.650033730700699,0.961975808427331,-151.647582782874537,29.005400413187164],[-0.023225794964868,-0.012305901150673,0.023250510907608,0.012314534235702,0.00002471594274,0.000008633085029,0.039505528912348,0.039504837200292,0.039505528912348,0.960330083345754,-151.631276262775344,0.961292538923785,-151.637969286747705,14.631677374943655],[0.005951162649161,0.015913320648672,-0.005950554820535,-0.01591314273781,0.000000607828626,0.000000177910862,0.025453202143366,0.025453284359083,0.025453284359083,0.963435886565134,-151.374285423546041,0.963411251960079,-151.372644792560408,9.427142355215777],[0.008963074237161,0.017117066270645,-0.008951162648402,-0.017113320646678,0.000011911588759,0.000003745623967,0.028932562359814,0.028933742161222,0.028933742161222,0.963916270503586,-151.399213894568504,0.963435886565134,-151.374285423546041,10.716200800452432],[0.031901968894787,0.012600719912842,-0.031899999998612,-0.012599999970352,0.000001968896175,0.00000071994249,0.051505464914167,0.051505490364255,0.051505490364255,0.961223932641538,-151.647384223879072,0.961164728178021,-151.647366194400263,19.076107542316802],[-0.014001610506112,-0.005500244910031,0.014006605325202,0.005501585141337,0.00000499481909,0.000001340231307,0.022640502408244,0.022640170551439,0.022640502408244,0.959032839230607,-151.630966867593969,0.959374523791505,-151.631032686292883,8.385371262312416],[-0.017006605324695,-0.006701585138663,0.01702357281808,0.006706796358105,0.000016967493385,0.000005211219442,0.02750126992015,0.027500503320454,0.02750126992015,0.959374523791505,-151.631032686292883,0.960330083345754,-151.631276262775344,10.185655525981606],[0.004201020145777,0.004799109899596,-0.004200928089476,-0.004799136200061,0.000000092056301,-0.000000026300465,0.009587648944933,0.009587719206697,0.009587719206697,0.960191526114238,-151.628133063618264,0.960178340680326,-151.62772275346785,3.551007113591416],[0.006202222147708,0.005599104791324,-0.006201020145639,-0.005599109897737,0.000001202002069,-0.000000005106413,0.012558596302157,0.012559072536459,0.012559072536459,0.960330083345754,-151.631276262775344,0.960191526114238,-151.628133063618264,4.651508346836606],[-0.009999999999449,-0.003899999989192,0.010001610506415,0.003900244914228,0.000001610506967,0.000000244925036,0.016157006793695,0.016156798051055,0.016157006793695,0.958878457785692,-151.630959729032639,0.959032839230607,-151.630966867593969,5.984076590257275],[-0.001799071910307,0.0023991362063,0.001799167063744,-0.002399389617717,0.000000095153436,-0.000000253411418,0.004507835341974,0.004508184636947,0.004508184636947,0.960178340680326,-151.62772275346785,0.960187134398412,-151.625843915542703,1.669698013684099],[-0.004799167063602,0.001199389620778,0.004799999997262,-0.001199999997112,0.00000083293366,-0.000000610376334,0.007436100917458,0.007436441529637,0.007436441529637,0.960187134398412,-151.625843915542703,0.960328726479674,-151.61986334902781,2.754237603569356],[0.008006136147253,0.003199570970545,-0.008000912111414,-0.003199485493859,0.000005224035839,0.000000085476685,0.012928040244166,0.012929124380948,0.012929124380948,0.962597507867291,-151.451415559672057,0.961971719572501,-151.451071329990043,4.78856458553624],[-0.000049445178791,0.013513142742701,0.000059701893724,-0.01351071398265,0.000010256714934,0.000002428760051,0.020245426892592,0.020247767422269,0.020247767422269,0.963411251960079,-151.372644792560408,0.963129705652286,-151.329084735697108,7.499173119358921],[0.005000912111616,0.001999485496423,-0.004999999999817,-0.001999999995431,0.000000912111799,-0.000000514499008,0.00808107178593,0.008081556204667,0.008081556204667,0.961971719572501,-151.451071329990043,0.961796921042232,-151.450973817439859,2.993168964691663],[-0.006759701892815,0.010810713988345,0.00676483848346,-0.010809593453627,0.000005136590646,0.000001120534718,0.019107693661728,0.01910880921071,0.01910880921071,0.963129705652286,-151.329084735697108,0.963207487155532,-151.304754263739056,7.07733674470724],[-0.009764838483122,0.009609593456438,0.009770995409892,-0.009608109830311,0.00000615692677,0.000001483626127,0.020529929277201,0.020530887546043,0.020530887546043,0.963207487155532,-151.304754263739056,0.963397956663238,-151.279558039453661,7.604032424460488],[-0.012770995409767,0.008408109833003,0.012772176203698,-0.008407790908819,0.00000118079393,0.000000318924184,0.022908198133707,0.022908313886873,0.022908313886873,0.963397956663238,-151.279558039453661,0.963444180150934,-151.275687195161254,8.48456069884196],[-0.015772176203534,0.007207790911507,0.015778238317214,-0.007205993269939,0.000006062113679,0.000001797641568,0.025979422762504,0.025979771998905,0.025979771998905,0.963444180150934,-151.275687195161254,0.963696070111329,-151.260277714408375,9.622137777372218],[0.054989507563119,0.03554894482423,-0.054782781739441,-0.035469905641976,0.000206725823678,0.000079039182254,0.097052316132755,0.09705344166457,0.09705344166457,0.973821283477148,-151.560041966794216,0.970590179422302,-151.520812052550298,35.94571913502589],[-0.019778238317115,0.005605993273542,0.01978943238908,-0.005602375916845,0.000011194071965,0.000003617356697,0.030789813385051,0.030790114628516,0.030790114628516,0.963696070111329,-151.260277714408375,0.964145313225835,-151.240099573266235,11.403746158709694],[-0.008789432393076,0.004402375919253,0.008791694632597,-0.004402149077,0.000002262239522,0.000000226842252,0.014716488391042,0.014716926343745,0.014716926343745,0.964145313225835,-151.240099573266235,0.964305044175115,-151.229609182464372,5.450713460646293],[-0.011791694632506,0.003202149079419,0.01179253246037,-0.003201979804361,0.000000837827864,0.000000169275058,0.018289072329856,0.0182891337983,0.0182891337983,0.964305044175115,-151.229609182464372,0.96436211293711,-151.227104525142153,6.773753258629512],[-0.014992532461011,0.000801979809084,0.014999999995371,-0.000799999998726,0.000007467534359,0.000001979810358,0.022471636168583,0.022471710051266,0.022471710051266,0.96436211293711,-151.227104525142153,0.964831122654978,-151.214515420274182,8.322855574543004],[-0.033304457240986,-0.023497745012897,0.03331356941928,0.023501125735931,0.000009112178294,0.000003380723034,0.059911913488631,0.059911773920496,0.059911913488631,0.981961049336627,-151.644269839017085,0.982189668696453,-151.647581136782037,22.189597588381915],[0.05038787141797,0.0302434387159,-0.050013569417982,-0.030101125736205,0.000374301999987,0.000142312979696,0.085779815206999,0.085782323051807,0.085782323051807,0.988850169289642,-151.714096972543842,0.982189668696453,-151.647581136782037,31.771230759928503],[-0.031294634467671,-0.022694120287941,0.031304457241112,0.022697745012847,0.000009822773441,0.000003624724906,0.056836820091417,0.056836649899344,0.056836820091417,0.981702126714506,-151.640309792717517,0.981961049336627,-151.644269839017085,21.050674107932139],[-0.02928180143892,-0.021889414773314,0.0292946344678,0.021894120288114,0.00001283302888,0.0000047055148,0.053771624162184,0.053771370883709,0.053771624162184,0.981345967391498,-151.634537750873164,0.981702126714506,-151.640309792717517,19.915416356364393],[-0.027273313507762,-0.021086325956419,0.027281801439079,0.021089414773377,0.000008487931318,0.000003088816958,0.050717844745744,0.050717652436862,0.050717844745744,0.98109737415173,-151.630252653739603,0.981345967391498,-151.634537750873164,18.784386942868274],[-0.02226873800776,-0.019084704770342,0.022273313507887,0.019086325956976,0.000004575500127,0.000001621186634,0.043153503172217,0.043153350857725,0.043153503172217,0.980942420610107,-151.627077203194261,0.98109737415173,-151.630252653739603,15.982778952673066],[0.052782781743576,0.034669905636653,-0.05270683417326,-0.034640900334916,0.000075947570316,0.000029005301737,0.093912281686278,0.093912727095534,0.093912727095534,0.970590179422302,-151.520812052550298,0.969365249240193,-151.50537167224357,34.782491516864603],[-0.029354645937395,-0.018279573615802,0.029368738007367,0.018284704770451,0.000014092069972,0.000005131154649,0.050904789253465,0.050904515490893,0.050904789253465,0.980521049621382,-151.62244885049472,0.980942420610107,-151.627077203194261,18.853625649431542],[-0.027338427694787,-0.017473722427557,0.027354645937574,0.017479573615797,0.000016218242787,0.00000585118824,0.047786736143198,0.047786372069363,0.047786736143198,0.980005637318427,-151.616417485772047,0.980521049621382,-151.62244885049472,17.69879116414743],[-0.025333202096825,-0.016671858358092,0.025338427694955,0.016673722427747,0.00000522559813,0.000001864069654,0.044674284233997,0.044674147266305,0.044674284233997,0.979828490644578,-151.614199372130173,0.980005637318427,-151.616417485772047,16.54603119777671],[-0.023289004723853,-0.015856310895123,0.023333202097085,0.0158718583579,0.000044197373232,0.000015547462777,0.041571600890066,0.041570232886147,0.041571600890066,0.978223904709579,-151.592560500887032,0.979828490644578,-151.614199372130173,15.396889218542992],[0.026040274908271,0.014240843122404,-0.026030766025167,-0.014237460419519,0.000009508883103,0.000003382702885,0.043861855060213,0.043862079962576,0.043862079962576,0.976686268765364,-151.581586098722653,0.97635331363593,-151.579043901859222,16.245214800954173],[0.028087304629545,0.015057774717982,-0.02804027490797,-0.015040843122483,0.000047029721575,0.000016931595499,0.047022917105994,0.047023871201207,0.047023871201207,0.978223904709579,-151.592560500887032,0.976686268765364,-151.581586098722653,17.416248593039761],[-0.004798299905204,0.000798536176334,0.00479999999959,-0.000799999999685,0.000001700094386,-0.000001463823351,0.007177294991556,0.007177810078975,0.007177810078975,0.978223904709579,-151.592560500887032,0.978539288533674,-151.581587192715148,2.658448177398291],[0.024030766025309,0.013437460419849,-0.024026982586631,-0.013436134771572,0.000003783438679,0.000001325648277,0.040702334052261,0.040702439726077,0.040702439726077,0.97635331363593,-151.579043901859222,0.976210733155988,-151.577874869656142,15.074977676324952],[0.022026982586711,0.012636134771806,-0.02202028343306,-0.012633832802848,0.000006699153651,0.000002301968958,0.037546415047509,0.037546639192979,0.037546639192979,0.976210733155988,-151.577874869656142,0.975937489375067,-151.575454151119572,13.906162664066196],[0.02002028343386,0.011833832802179,-0.019917915900539,-0.011799521193622,0.000102367533321,0.000034311608557,0.034395081130059,0.034399247276189,0.034399247276189,0.975937489375067,-151.575454151119572,0.971389533832128,-151.531367428292725,12.740461954144036],[-0.013703981486314,-0.008697431853574,0.013714201907833,0.008700295158538,0.000010220421518,0.000002863304964,0.024133388077463,0.024132501442123,0.024133388077463,0.97074596619715,-151.523892796011694,0.971389533832128,-151.531367428292725,8.938291880541961],[-0.011703563202414,-0.007897329274802,0.011703981486507,0.007897431854108,0.000000418284093,0.000000102579307,0.020993545356074,0.02099349531316,0.020993545356074,0.970715868450028,-151.523490825437506,0.97074596619715,-151.523892796011694,7.775387168916431],[0.049706834174986,0.033440900334139,-0.049683081780864,-0.033431847161899,0.000023752394122,0.00000905317224,0.089203621513125,0.089203778340731,0.089203778340731,0.969365249240193,-151.50537167224357,0.968962899982901,-151.500022757723883,33.038436422493092],[0.00620371399363,0.003099226033697,-0.006200000000067,-0.003099999997537,0.000003713993563,-0.00000077396384,0.010304313931155,0.010305788424665,0.010305788424665,0.971389533832128,-151.531367428292725,0.970833726049898,-151.528328311439452,3.816958675801687],[-0.001999999999981,-0.000799999999331,0.002000137484129,0.00079920448413,0.000000137484148,-0.000000795515201,0.003203679733114,0.00320321100676,0.003203679733114,0.970486006609601,-151.523440056880418,0.970552473819159,-151.523476384276137,1.186548049301333],[-0.011000137483979,-0.004299204481266,0.011001990464906,0.004299544723105,0.000001852980926,0.000000340241839,0.017564102252815,0.017563896165779,0.017564102252815,0.970552473819159,-151.523476384276137,0.970715868450028,-151.523490825437506,6.505223056598204],[-0.001299171319607,0.002799082089846,0.001299379904441,-0.002799628610909,0.000000208584834,-0.000000546521063,0.004588999137773,0.004589845802176,0.004589845802176,0.97060295345864,-151.512942414825034,0.97060741884354,-151.508795550590662,1.699942889694756],[0.000701572737479,0.003597784551607,-0.000700828680344,-0.003599082089181,0.000000744057135,-0.000001297537575,0.005450375442488,0.00545269181456,0.00545269181456,0.970715868450028,-151.523490825437506,0.97060295345864,-151.512942414825034,2.019515486873966],[0.005000620094624,0.001999628611472,-0.00499999999995,-0.001999999998329,0.000000620094674,-0.000000371386857,0.008008848582711,0.008009186923666,0.008009186923666,0.97060741884354,-151.508795550590662,0.970487510241976,-151.508729097278319,2.966365527283676],[-0.006251674352207,-0.031647714429436,0.006254374829755,0.031648685463278,0.000002700477548,0.000000971033841,0.04715179405401,0.047151679781723,0.04715179405401,0.987497156358801,-151.60947447239846,0.987544733629178,-151.613818004218189,17.463627427411257],[-0.00925437482943,-0.032848685463336,0.009324160062697,0.032873995238733,0.000069785233267,0.000025309775397,0.049879930128826,0.049877339830472,0.049879930128826,0.987544733629178,-151.613818004218189,0.988850169289642,-151.714096972543842,18.47404819586157],[-0.003237909963249,-0.030442809553079,0.003251674352273,0.030447714429483,0.000013764389024,0.000004904876405,0.04475764048072,0.044756985347981,0.04475764048072,0.987278375146182,-151.584923933166238,0.987497156358801,-151.60947447239846,16.576903881748201],[-0.007833787117246,-0.029641339938749,0.007837909963227,0.029642809553255,0.000004122845981,0.000001469614506,0.044826550664345,0.044826360492091,0.044826550664345,0.987194510461708,-151.578241441692796,0.987278375146182,-151.584923933166238,16.602426171979637],[-0.01012769829176,-0.028839170652647,0.010133787117156,0.028841339938718,0.000006088825396,0.000002169286072,0.044696428515571,0.04469615286249,0.044696428515571,0.987057163490428,-151.56894536025581,0.987194510461708,-151.578241441692796,16.554232783544805],[0.047683081783424,0.032631847159538,-0.047572735871256,-0.032589851772336,0.000110345912168,0.000041995387202,0.086069408071219,0.086070199133347,0.086070199133347,0.968962899982901,-151.500022757723883,0.967029260312773,-151.473306766555567,31.877851530869162],[-0.008114445417809,-0.028034490641204,0.008127698291832,0.02803917065274,0.000013252874023,0.000004680011536,0.042690236068327,0.042689566633667,0.042690236068327,0.98676503279474,-151.546774464335868,0.987057163490428,-151.56894536025581,15.811198543824917],[-0.005110677569614,-0.026833179192172,0.005114445417929,0.026834490641359,0.000003767848315,0.000001311449187,0.039958527085456,0.039958304961169,0.039958527085456,0.986687539845135,-151.53958665195438,0.98676503279474,-151.546774464335868,14.799454476094681],[0.001925436930139,-0.024021987056439,-0.001922430268567,0.02402299879139,0.000003006661572,0.00000101173495,0.035272519406372,0.035272288709271,0.035272519406372,0.986148761441564,-151.458293401649286,0.986186658010591,-151.465640893693461,13.063896076434251],[-0.000077569731284,-0.024822998791355,0.000109660785831,0.024833893302852,0.000032091054547,0.000010894511497,0.036330939209588,0.036328610099187,0.036330939209588,0.986186658010591,-151.465640893693461,0.986687539845135,-151.53958665195438,13.455903410958353],[0.003000019792262,0.001199949719397,-0.002999999999996,-0.001200000000007,0.000000019792266,-0.00000005028061,0.004727550899191,0.004727582405642,0.004727582405642,0.986491567796271,-151.539480359175542,0.986485083999116,-151.539476806963705,1.75095644653412],[0.0050010167839,0.001999285889178,-0.005000019792121,-0.00199994971898,0.00000099699178,-0.000000663829803,0.007878680472425,0.007879251787321,0.007879251787321,0.986687539845135,-151.53958665195438,0.986491567796271,-151.539480359175542,2.918241402711317],[0.003926764430446,-0.023221543635688,-0.003925436930129,0.023221987056668,0.000001327500318,0.00000044342098,0.034471129402927,0.034471023913258,0.034471129402927,0.986136702738812,-151.454899565188555,0.986148761441564,-151.458293401649286,12.767084964046951],[0.006929376984935,-0.022020676833467,-0.006926764430252,0.022021543635854,0.000002612554682,0.000000866802387,0.033789315777847,0.03378910674473,0.033789315777847,0.986128773961865,-151.447957138766071,0.986136702738812,-151.454899565188555,12.514561399202769],[0.00894106951035,-0.02121680106481,-0.008929376984944,0.0212206768337,0.000011692525406,0.000003875768889,0.033698940695029,0.033698031951412,0.033698940695029,0.986143549022336,-151.416745957937849,0.986128773961865,-151.447957138766071,12.481089146307012],[0.011948853539516,-0.020014210005954,-0.011941069510299,0.02001680106501,0.000007784029217,0.000002591059056,0.034115417905955,0.034114867891501,0.034115417905955,0.986202285817668,-151.396500195750605,0.986143549022336,-151.416745957937849,12.635339965168441],[0.014956892001838,-0.018811507624884,-0.014948853539469,0.01881421000623,0.000008038462368,0.000002702381346,0.035170119888264,0.035169632629209,0.035170119888264,0.98630706994637,-151.376856906511193,0.986202285817668,-151.396500195750605,13.02597032898653],[0.045572735875132,0.031789851768439,-0.045496262915339,-0.031760795439585,0.000076472959793,0.000029056328854,0.082935613984623,0.082936211040078,0.082936211040078,0.967029260312773,-151.473306766555567,0.96564149294295,-151.453327377773974,30.717115200028754],[0.008762723860536,-0.017609699238987,-0.008756892002084,0.017611507625131,0.000005831858452,0.000001808386144,0.028783706829677,0.02878310315999,0.028783706829677,0.98633543441722,-151.35870265572791,0.98630706994637,-151.376856906511193,10.660632159139723],[0.010766872272525,-0.016808403408035,-0.010762723860515,0.016809699239125,0.00000414841201,0.00000129583109,0.029209320128463,0.029208927922549,0.029209320128463,0.986378820673431,-151.346176267434572,0.98633543441722,-151.35870265572791,10.818266714245487],[0.017767841339215,-0.014008084228648,-0.017766872272492,0.014008403408445,0.000000969066724,0.000000319179797,0.033107597908272,0.033107545475806,0.033107597908272,0.986401819742724,-151.343907070324093,0.986378820673431,-151.346176267434572,12.262073299359832],[0.020775571204272,-0.01280547365326,-0.020767841339136,0.01280808422902,0.000007729865136,0.00000261057576,0.035703886816601,0.035703581945988,0.035703886816601,0.986604006183892,-151.328370918982699,0.986401819742724,-151.343907070324093,13.223661783926191],[0.0097829663239,-0.010003752902351,-0.009775571204739,0.010005473653789,0.00000739511916,0.000001720751438,0.020465659420282,0.020464449514858,0.020465659420282,0.986823463425361,-151.298475799797217,0.986604006183892,-151.328370918982699,7.579873859363724],[0.012783460156484,-0.008803623536839,-0.012782966323846,0.008803752902604,0.000000493832637,0.000000129365765,0.022702233629133,0.022702181547495,0.022702233629133,0.986842392617182,-151.296857689049517,0.986823463425361,-151.298475799797217,8.408234677456521],[0.01578410557158,-0.007603436818586,-0.015783460156526,0.007603623536986,0.000000645415054,0.0000001867184,0.02562440915996,0.025624368277428,0.02562440915996,0.986869006345748,-151.295201744860378,0.986842392617182,-151.296857689049517,9.490521911096289],[0.018791793264854,-0.006401043710184,-0.018784105571665,0.006403436818894,0.000007687693189,0.000002393108709,0.029026031137938,0.029025749029534,0.029026031137938,0.987182883911931,-151.27987098169541,0.986869006345748,-151.295201744860378,10.750381902940131],[0.011496152788742,-0.00520018799703,-0.011491793265104,0.005201043710415,0.000004359523638,0.000000855713385,0.018443587024468,0.018443080476946,0.018443587024468,0.987438999752144,-151.264690487893773,0.987182883911931,-151.27987098169541,6.8309581572104],[0.007897919713093,-0.004000192957861,-0.00789615278892,0.004000187997257,0.000001766924173,-0.000000004960604,0.012939157156139,0.012938699806539,0.012939157156139,0.987580178514027,-151.255553266611912,0.987438999752144,-151.264690487893773,4.792280428199568],[0.015964320792262,0.019917497942106,-0.015963074236418,-0.0199170662656,0.000001246555843,0.000000431676507,0.038220790140541,0.038220852469091,0.038220852469091,0.96396000391687,-151.400716360837151,0.963916270503586,-151.399213894568504,14.155871284848608],[0.018014705230276,0.020735230191209,-0.017964320790183,-0.020717497942318,0.000050384440093,0.000017732248891,0.041056993953642,0.041059108753282,0.041059108753282,0.96564149294295,-151.453327377773974,0.96396000391687,-151.400716360837151,15.207077316030521],[-0.010897919713077,0.002800192958069,0.01089989237126,-0.002799904132248,0.000001972658183,0.000000288825821,0.01644499347311,0.016445167555187,0.016445167555187,0.987580178514027,-151.255553266611912,0.987731109046497,-151.249268836945845,6.090802798217516],[-0.003599892371741,0.001599904132466,0.003599926048347,-0.001599957732676,0.000000033676605,-0.000000053600209,0.005756670508809,0.005756710096043,0.005756710096043,0.987731109046497,-151.249268836945845,0.987737490757885,-151.248895763624063,2.132114850386306],[-0.005599926047932,0.000799957732847,0.00559999999966,-0.000799999999917,0.000000073951728,-0.00000004226707,0.008266216064729,0.008266230745488,0.008266230745488,0.987737490757885,-151.248895763624063,0.987749563273675,-151.248501326084636,3.061566942773154],[-0.018574712474462,0.009903231472968,0.018579837807124,-0.009901595489827,0.000005125332662,0.000001635983141,0.030703845163291,0.030704090930678,0.030704090930678,0.989542651067688,-151.614765480822825,0.989711173006224,-151.603414197951878,11.371885529880833],[-0.011844552981357,0.012611853510945,0.011874712474476,-0.012603231472528,0.00003015949312,0.000008622038417,0.025254581572476,0.025257889783715,0.025257889783715,0.988850169289642,-151.714096972543842,0.989542651067688,-151.614765480822825,9.354773993968363],[-0.020579837807082,0.009101595489914,0.020581679424695,-0.009100991634717,0.000001841617612,0.000000603855197,0.032817414495871,0.032817480966981,0.032817480966981,0.989711173006224,-151.603414197951878,0.989772504645542,-151.599849249113447,12.154622580363398],[0.006706921030607,0.002698593797673,-0.006699999999961,-0.002699999999641,0.000006921030646,-0.000001406201968,0.010542662334689,0.010544896304607,0.010544896304607,0.989772504645542,-151.599849249113447,0.988755939435441,-151.599157850035368,3.905517149854591],[0.017999517451676,-0.003599657914678,-0.017993838902235,0.003601344150859,0.000005678549441,0.000001686236182,0.026755079706166,0.026754930072301,0.026755079706166,0.990260656496476,-151.580514920932217,0.989983647100415,-151.590756161355301,9.909288780061525],[0.015993838902219,-0.004401344150732,-0.015989729228592,0.004402480002851,0.000004109673627,0.000001135852119,0.024185530711797,0.024185351473283,0.024185530711797,0.989983647100415,-151.590756161355301,0.989772504645542,-151.599849249113447,8.957603967332148],[-0.005699623197089,0.001199802272362,0.005699999999856,-0.001199999999837,0.000000376802767,-0.000000197727475,0.008493355498262,0.008493458931086,0.008493458931086,0.989831977161609,-151.59775631385341,0.989889505366966,-151.59558156335197,3.145725530031931],[-0.011298871226634,0.001999917834224,0.011299623196854,-0.001999802272271,0.00000075197022,0.000000115561953,0.016733153166194,0.016733198155559,0.016733198155559,0.989772504645542,-151.599849249113447,0.989831977161609,-151.59775631385341,6.197480798355307],[-0.006000088279167,-0.002399797651102,0.006000482547804,0.002399657914857,0.000000394268637,-0.000000139736244,0.009419741608905,0.009419582939614,0.009419741608905,0.990195833590128,-151.580479718060701,0.990260656496476,-151.580514920932217,3.488793188483232],[0.027481557689205,0.011025565243438,-0.027432063690257,-0.011007889827452,0.000049493998948,0.000017675415987,0.044260214124842,0.044261095572095,0.044261095572095,0.96564149294295,-151.453327377773974,0.963909678102174,-151.45224660148611,16.392998360035151],[-0.004000017743104,-0.001599888192703,0.004000088279227,0.001599797651247,0.000000070536123,-0.000000090541456,0.006279894923118,0.006279831055172,0.006279894923118,0.990178438251174,-151.580470253714424,0.990195833590128,-151.580479718060701,2.325887008562146],[-0.001999999999999,-0.000799999999821,0.002000017743114,0.000799888192591,0.000000017743114,-0.00000011180723,0.003139993470018,0.003139929206912,0.003139993470018,0.990169686854559,-151.580465485766069,0.990178438251174,-151.580470253714424,1.16296054445113],[0.000100122365913,0.002799566228767,-0.000100000000114,-0.002799999999605,0.000000122365798,-0.000000433770839,0.004089000798995,0.004089703006819,0.004089703006819,0.988850169289642,-151.714096972543842,0.988831832583045,-151.711630805826815,1.514704817340487],[0.008200991777447,0.004399568456824,-0.00820064366253,-0.004399556814857,0.000000348114917,0.000000011641966,0.013592414486255,0.013592499969892,0.013592499969892,0.98826401209092,-151.712521992021806,0.988224638002144,-151.712243635281595,5.034259248108045],[0.023915459408418,0.010604545323659,-0.023900991777323,-0.01059956845601,0.000014467631095,0.000004976867649,0.03818613116889,0.038186517276764,0.038186517276764,0.988850169289642,-151.714096972543842,0.98826401209092,-151.712521992021806,14.143154546949631],[0.007000643662449,0.002799556815144,-0.007000083360029,-0.002799642355272,0.00000056030242,-0.000000085540128,0.011012240412583,0.011012405049144,0.011012405049144,0.988224638002144,-151.712243635281595,0.988145839998165,-151.712200808070179,4.078668536719916],[0.00400008336018,0.001599642355277,-0.004000050595408,-0.001599683962665,0.000000032764772,-0.000000041607388,0.006292768201928,0.006292797683604,0.006292797683604,0.988145839998165,-151.712200808070179,0.988137776264538,-151.712196430403282,2.330665808742131],[0.002000050595249,0.000799683962973,-0.00200000000002,-0.000799999999916,0.000000050595229,-0.000000316036943,0.003146347452241,0.003146529548408,0.003146529548408,0.988137776264538,-151.712196430403282,0.98811287266794,-151.712182901912172,1.165381314225011],[0.003000030511793,0.001199921155769,-0.00299999999994,-0.001199999999867,0.000000030511853,-0.000000078844098,0.004710101773089,0.004710150884565,0.004710150884565,0.99014594120585,-151.676797981485123,0.99013590874034,-151.676792508116904,1.744500327616608],[-0.026563593574265,0.002412493798746,0.026599969487522,-0.002399921155532,0.000036375913257,0.000012572643213,0.038933140935543,0.038933348823696,0.038933348823696,0.988850169289642,-151.714096972543842,0.99014594120585,-151.676797981485123,14.419758823591264],[0.006000557435004,0.005099573389254,-0.006000401456207,-0.005099590266871,0.000000155978796,-0.000000016877617,0.011498057825875,0.011498131170287,0.011498131170287,0.988539315817252,-151.693899295021453,0.988519462178657,-151.693500831207814,4.258567100106203],[0.00220332924747,0.005898494486734,-0.002200557435205,-0.005899573389217,0.000002771812265,-0.000001078902484,0.009190803696907,0.009193754361013,0.009193754361013,0.988850169289642,-151.714096972543842,0.988539315817252,-151.693899295021453,3.405094207782544],[0.004000401456293,0.004299590267052,-0.004000299584775,-0.004299641709116,0.000000101871517,-0.000000051442064,0.00857509206908,0.00857518943413,0.00857518943413,0.988519462178657,-151.693500831207814,0.988502897537822,-151.693036600937432,3.175996086714733],[0.002000299584828,0.003499641709253,-0.002000173051412,-0.00349983257633,0.000000126533415,-0.000000190867077,0.005885869355779,0.005886173738364,0.005886173738364,0.988502897537822,-151.693036600937432,0.988477019047102,-151.691822369824166,2.180064347542175],[-0.004699826948547,0.000799832576695,0.004699999999841,-0.000799999999859,0.000000173051294,-0.000000167423164,0.006961365277162,0.006961422791404,0.006961422791404,0.988477019047102,-151.691822369824166,0.988510048449102,-151.690675692591498,2.578304737557169],[-0.118900935742558,-0.051687930490998,0.118927920291902,0.051698382346627,0.000026984549344,0.000010451855629,0.191233607619225,0.191233579661798,0.191233607619225,0.978559114884368,-151.691533826023317,0.978777494123702,-151.692032688628984,70.827262081194405],[-0.124627920286319,-0.05399838235665,0.125931474615995,0.054503465658857,0.001303554329676,0.000505083302206,0.200294668938034,0.200293435331071,0.200294668938034,0.978777494123702,-151.692032688628984,0.988850169289642,-151.714096972543842,74.183210717790303],[-0.116667636665109,-0.050797580434442,0.116900935743953,0.050887930488819,0.000233299078844,0.000090350054377,0.188058020019359,0.188057770035452,0.188058020019359,0.976639241743507,-151.687081956962118,0.978559114884368,-151.691533826023317,69.651118525688503],[-0.107812509169171,-0.04726742049021,0.108665903918184,0.047597699559571,0.000853394749013,0.000330279069361,0.17532902174957,0.175327969027572,0.17532902174957,0.969107317383804,-151.668463032685281,0.976639241743507,-151.687081956962118,64.936674722063088]]}",
+      "orient": "split",
+      "dtype": {
+        "p_from_mw": "float64",
+        "q_from_mvar": "float64",
+        "p_to_mw": "float64",
+        "q_to_mvar": "float64",
+        "pl_mw": "float64",
+        "ql_mvar": "float64",
+        "i_from_ka": "float64",
+        "i_to_ka": "float64",
+        "i_ka": "float64",
+        "vm_from_pu": "float64",
+        "va_from_degree": "float64",
+        "vm_to_pu": "float64",
+        "va_to_degree": "float64",
+        "loading_percent": "float64"
+      },
+      "is_multiindex": false,
+      "is_multicolumn": false
+    },
+    "res_line_dc": {
+      "_module": "pandas.core.frame",
+      "_class": "DataFrame",
+      "_object": "{\"columns\":[\"p_from_mw\",\"p_to_mw\",\"pl_mw\",\"i_from_ka\",\"i_to_ka\",\"i_ka\",\"vm_from_pu\",\"vm_to_pu\",\"loading_percent\"],\"index\":[],\"data\":[]}",
+      "orient": "split",
+      "dtype": {
+        "p_from_mw": "float64",
+        "p_to_mw": "float64",
+        "pl_mw": "float64",
+        "i_from_ka": "float64",
+        "i_to_ka": "float64",
+        "i_ka": "float64",
+        "vm_from_pu": "float64",
+        "vm_to_pu": "float64",
+        "loading_percent": "float64"
+      },
+      "is_multiindex": false,
+      "is_multicolumn": false
+    },
+    "res_trafo": {
+      "_module": "pandas.core.frame",
+      "_class": "DataFrame",
+      "_object": "{\"columns\":[\"p_hv_mw\",\"q_hv_mvar\",\"p_lv_mw\",\"q_lv_mvar\",\"pl_mw\",\"ql_mvar\",\"i_hv_ka\",\"i_lv_ka\",\"vm_hv_pu\",\"va_hv_degree\",\"vm_lv_pu\",\"va_lv_degree\",\"loading_percent\"],\"index\":[0],\"data\":[[0.249698018540781,0.209007956415218,-0.245465892461184,-0.194227748324969,0.004232126079597,0.014780208090249,0.009400063222662,0.456891420061056,1.0,0.0,0.988850169289642,-151.714096972543842,81.406935480053633]]}",
+      "orient": "split",
+      "dtype": {
+        "p_hv_mw": "float64",
+        "q_hv_mvar": "float64",
+        "p_lv_mw": "float64",
+        "q_lv_mvar": "float64",
+        "pl_mw": "float64",
+        "ql_mvar": "float64",
+        "i_hv_ka": "float64",
+        "i_lv_ka": "float64",
+        "vm_hv_pu": "float64",
+        "va_hv_degree": "float64",
+        "vm_lv_pu": "float64",
+        "va_lv_degree": "float64",
+        "loading_percent": "float64"
+      },
+      "is_multiindex": false,
+      "is_multicolumn": false
+    },
+    "res_trafo3w": {
+      "_module": "pandas.core.frame",
+      "_class": "DataFrame",
+      "_object": "{\"columns\":[\"p_hv_mw\",\"q_hv_mvar\",\"p_mv_mw\",\"q_mv_mvar\",\"p_lv_mw\",\"q_lv_mvar\",\"pl_mw\",\"ql_mvar\",\"i_hv_ka\",\"i_mv_ka\",\"i_lv_ka\",\"vm_hv_pu\",\"va_hv_degree\",\"vm_mv_pu\",\"va_mv_degree\",\"vm_lv_pu\",\"va_lv_degree\",\"va_internal_degree\",\"vm_internal_pu\",\"loading_percent\"],\"index\":[],\"data\":[]}",
+      "orient": "split",
+      "dtype": {
+        "p_hv_mw": "float64",
+        "q_hv_mvar": "float64",
+        "p_mv_mw": "float64",
+        "q_mv_mvar": "float64",
+        "p_lv_mw": "float64",
+        "q_lv_mvar": "float64",
+        "pl_mw": "float64",
+        "ql_mvar": "float64",
+        "i_hv_ka": "float64",
+        "i_mv_ka": "float64",
+        "i_lv_ka": "float64",
+        "vm_hv_pu": "float64",
+        "va_hv_degree": "float64",
+        "vm_mv_pu": "float64",
+        "va_mv_degree": "float64",
+        "vm_lv_pu": "float64",
+        "va_lv_degree": "float64",
+        "va_internal_degree": "float64",
+        "vm_internal_pu": "float64",
+        "loading_percent": "float64"
+      },
+      "is_multiindex": false,
+      "is_multicolumn": false
+    },
+    "res_impedance": {
+      "_module": "pandas.core.frame",
+      "_class": "DataFrame",
+      "_object": "{\"columns\":[\"p_from_mw\",\"q_from_mvar\",\"p_to_mw\",\"q_to_mvar\",\"pl_mw\",\"ql_mvar\",\"i_from_ka\",\"i_to_ka\"],\"index\":[],\"data\":[]}",
+      "orient": "split",
+      "dtype": {
+        "p_from_mw": "float64",
+        "q_from_mvar": "float64",
+        "p_to_mw": "float64",
+        "q_to_mvar": "float64",
+        "pl_mw": "float64",
+        "ql_mvar": "float64",
+        "i_from_ka": "float64",
+        "i_to_ka": "float64"
+      },
+      "is_multiindex": false,
+      "is_multicolumn": false
+    },
+    "res_ext_grid": {
+      "_module": "pandas.core.frame",
+      "_class": "DataFrame",
+      "_object": "{\"columns\":[\"p_mw\",\"q_mvar\"],\"index\":[0],\"data\":[[0.249698018540781,0.209007956415218]]}",
+      "orient": "split",
+      "dtype": {
+        "p_mw": "float64",
+        "q_mvar": "float64"
+      },
+      "is_multiindex": false,
+      "is_multicolumn": false
+    },
+    "res_load": {
+      "_module": "pandas.core.frame",
+      "_class": "DataFrame",
+      "_object": "{\"columns\":[\"p_mw\",\"q_mvar\"],\"index\":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95,96,97,98,99,100,101,102,103,104,105,106,107,108,109,110,111,112,113,114,115,116,117,118,119,120,121,122,123,124,125,126,127,128,129,130,131,132,133,134,135,136,137,138,139,140,141,142,143,144],\"data\":[[0.0139,0.0055],[0.002,0.0008],[0.002,0.0008],[0.003,0.0012],[0.002,0.0008],[0.002,0.0008],[0.002,0.0008],[0.003,0.0012],[0.003,0.0012],[0.003,0.0012],[0.004,0.0016],[0.002,0.0008],[0.0037,0.0015],[0.003,0.0012],[0.004,0.0016],[0.0037,0.0015],[0.002,0.0008],[0.004,0.0016],[0.003,0.0012],[0.003,0.0012],[0.0037,0.0015],[0.002,0.0008],[0.003,0.0012],[0.003,0.0012],[0.003,0.0012],[0.003,0.0012],[0.004,0.0016],[0.003,0.0012],[0.003,0.0012],[0.002,0.0008],[0.004,0.0016],[0.002,0.0008],[0.002,0.0008],[0.0037,0.0015],[0.011,0.0043],[0.002,0.0008],[0.002,0.0008],[0.002,0.0008],[0.002,0.0008],[0.003,0.0012],[0.002,0.0008],[0.002,0.0008],[0.002,0.0008],[0.002,0.0008],[0.002,0.0008],[0.002,0.0008],[0.002,0.0008],[0.002,0.0008],[0.002,0.0008],[0.002,0.0008],[0.008,0.0031],[0.009,0.0035],[0.002,0.0008],[0.002,0.0008],[0.002,0.0008],[0.002,0.0008],[0.003,0.0012],[0.003,0.0012],[0.003,0.0012],[0.002,0.0008],[0.002,0.0008],[0.002,0.0008],[0.003,0.0012],[0.002,0.0008],[0.002,0.0008],[0.002,0.0008],[0.003,0.0012],[0.003,0.0012],[0.002,0.0008],[0.003,0.0012],[0.003,0.0012],[0.003,0.0012],[0.002,0.0008],[0.003,0.0012],[0.004,0.0016],[0.003,0.0012],[0.002,0.0008],[0.005,0.002],[0.003,0.0012],[0.003,0.0012],[0.003,0.0012],[0.003,0.0012],[0.003,0.0012],[0.003,0.0012],[0.003,0.0012],[0.002,0.0008],[0.002,0.0008],[0.003,0.0012],[0.0037,0.0015],[0.002,0.0008],[0.003,0.0012],[0.0037,0.0015],[0.002,0.0008],[0.002,0.0008],[0.003,0.0012],[0.003,0.0012],[0.002,0.0008],[0.002,0.0008],[0.002,0.0008],[0.003,0.0012],[0.004,0.0016],[0.012,0.0047],[0.0037,0.0015],[0.002,0.0008],[0.002,0.0008],[0.003,0.0012],[0.002,0.0008],[0.002,0.0008],[0.003,0.0012],[0.003,0.0012],[0.002,0.0008],[0.002,0.0008],[0.002,0.0008],[0.003,0.0012],[0.0037,0.0015],[0.002,0.0008],[0.002,0.0008],[0.0037,0.0015],[0.002,0.0008],[0.003,0.0012],[0.0189,0.0075],[0.003,0.0012],[0.002,0.0008],[0.002,0.0008],[0.002,0.0008],[0.003,0.0012],[0.002,0.0008],[0.003,0.0012],[0.003,0.0012],[0.003,0.0012],[0.0037,0.0015],[0.002,0.0008],[0.002,0.0008],[0.011,0.0043],[0.004,0.0016],[0.0279,0.011],[0.003,0.0012],[0.002,0.0008],[0.004,0.0016],[0.002,0.0008],[0.004,0.0016],[0.008,0.0031],[0.002,0.0008],[0.003,0.0012],[0.003,0.0012]]}",
+      "orient": "split",
+      "dtype": {
+        "p_mw": "float64",
+        "q_mvar": "float64"
+      },
+      "is_multiindex": false,
+      "is_multicolumn": false
+    },
+    "res_load_dc": {
+      "_module": "pandas.core.frame",
+      "_class": "DataFrame",
+      "_object": "{\"columns\":[\"p_dc_mw\"],\"index\":[],\"data\":[]}",
+      "orient": "split",
+      "dtype": {
+        "p_dc_mw": "float64"
+      },
+      "is_multiindex": false,
+      "is_multicolumn": false
+    },
+    "res_motor": {
+      "_module": "pandas.core.frame",
+      "_class": "DataFrame",
+      "_object": "{\"columns\":[\"p_mw\",\"q_mvar\"],\"index\":[],\"data\":[]}",
+      "orient": "split",
+      "dtype": {
+        "p_mw": "float64",
+        "q_mvar": "float64"
+      },
+      "is_multiindex": false,
+      "is_multicolumn": false
+    },
+    "res_sgen": {
+      "_module": "pandas.core.frame",
+      "_class": "DataFrame",
+      "_object": "{\"columns\":[\"p_mw\",\"q_mvar\"],\"index\":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24],\"data\":[[0.014,0.0],[0.0028,0.0],[0.017,0.0],[0.0091,0.0],[0.0068,0.0],[0.0018,0.0],[0.0083,0.0],[0.0066,0.0],[0.0043,0.0],[0.0092,0.0],[0.018,0.0],[0.0103,0.0],[0.0066,0.0],[0.0103,0.0],[0.0076,0.0],[0.0076,0.0],[0.027,0.0],[0.0087,0.0],[0.0069,0.0],[0.0028,0.0],[0.0326,0.0],[0.0058,0.0],[0.0067,0.0],[0.0036,0.0],[0.0078,0.0]]}",
+      "orient": "split",
+      "dtype": {
+        "p_mw": "float64",
+        "q_mvar": "float64"
+      },
+      "is_multiindex": false,
+      "is_multicolumn": false
+    },
+    "res_storage": {
+      "_module": "pandas.core.frame",
+      "_class": "DataFrame",
+      "_object": "{\"columns\":[\"p_mw\",\"q_mvar\"],\"index\":[],\"data\":[]}",
+      "orient": "split",
+      "dtype": {
+        "p_mw": "float64",
+        "q_mvar": "float64"
+      },
+      "is_multiindex": false,
+      "is_multicolumn": false
+    },
+    "res_shunt": {
+      "_module": "pandas.core.frame",
+      "_class": "DataFrame",
+      "_object": "{\"columns\":[\"p_mw\",\"q_mvar\",\"vm_pu\"],\"index\":[],\"data\":[]}",
+      "orient": "split",
+      "dtype": {
+        "p_mw": "float64",
+        "q_mvar": "float64",
+        "vm_pu": "float64"
+      },
+      "is_multiindex": false,
+      "is_multicolumn": false
+    },
+    "res_gen": {
+      "_module": "pandas.core.frame",
+      "_class": "DataFrame",
+      "_object": "{\"columns\":[\"p_mw\",\"q_mvar\",\"va_degree\",\"vm_pu\"],\"index\":[],\"data\":[]}",
+      "orient": "split",
+      "dtype": {
+        "p_mw": "float64",
+        "q_mvar": "float64",
+        "va_degree": "float64",
+        "vm_pu": "float64"
+      },
+      "is_multiindex": false,
+      "is_multicolumn": false
+    },
+    "res_ward": {
+      "_module": "pandas.core.frame",
+      "_class": "DataFrame",
+      "_object": "{\"columns\":[\"p_mw\",\"q_mvar\",\"vm_pu\"],\"index\":[],\"data\":[]}",
+      "orient": "split",
+      "dtype": {
+        "p_mw": "float64",
+        "q_mvar": "float64",
+        "vm_pu": "float64"
+      },
+      "is_multiindex": false,
+      "is_multicolumn": false
+    },
+    "res_xward": {
+      "_module": "pandas.core.frame",
+      "_class": "DataFrame",
+      "_object": "{\"columns\":[\"p_mw\",\"q_mvar\",\"vm_pu\",\"va_internal_degree\",\"vm_internal_pu\"],\"index\":[],\"data\":[]}",
+      "orient": "split",
+      "dtype": {
+        "p_mw": "float64",
+        "q_mvar": "float64",
+        "vm_pu": "float64",
+        "va_internal_degree": "float64",
+        "vm_internal_pu": "float64"
+      },
+      "is_multiindex": false,
+      "is_multicolumn": false
+    },
+    "res_dcline": {
+      "_module": "pandas.core.frame",
+      "_class": "DataFrame",
+      "_object": "{\"columns\":[\"p_from_mw\",\"q_from_mvar\",\"p_to_mw\",\"q_to_mvar\",\"pl_mw\",\"vm_from_pu\",\"va_from_degree\",\"vm_to_pu\",\"va_to_degree\"],\"index\":[],\"data\":[]}",
+      "orient": "split",
+      "dtype": {
+        "p_from_mw": "float64",
+        "q_from_mvar": "float64",
+        "p_to_mw": "float64",
+        "q_to_mvar": "float64",
+        "pl_mw": "float64",
+        "vm_from_pu": "float64",
+        "va_from_degree": "float64",
+        "vm_to_pu": "float64",
+        "va_to_degree": "float64"
+      },
+      "is_multiindex": false,
+      "is_multicolumn": false
+    },
+    "res_asymmetric_load": {
+      "_module": "pandas.core.frame",
+      "_class": "DataFrame",
+      "_object": "{\"columns\":[\"p_mw\",\"q_mvar\"],\"index\":[],\"data\":[]}",
+      "orient": "split",
+      "dtype": {
+        "p_mw": "float64",
+        "q_mvar": "float64"
+      },
+      "is_multiindex": false,
+      "is_multicolumn": false
+    },
+    "res_asymmetric_sgen": {
+      "_module": "pandas.core.frame",
+      "_class": "DataFrame",
+      "_object": "{\"columns\":[\"p_mw\",\"q_mvar\"],\"index\":[],\"data\":[]}",
+      "orient": "split",
+      "dtype": {
+        "p_mw": "float64",
+        "q_mvar": "float64"
+      },
+      "is_multiindex": false,
+      "is_multicolumn": false
+    },
+    "res_source_dc": {
+      "_module": "pandas.core.frame",
+      "_class": "DataFrame",
+      "_object": "{\"columns\":[\"p_dc_mw\"],\"index\":[],\"data\":[]}",
+      "orient": "split",
+      "dtype": {
+        "p_dc_mw": "float64"
+      },
+      "is_multiindex": false,
+      "is_multicolumn": false
+    },
+    "res_switch": {
+      "_module": "pandas.core.frame",
+      "_class": "DataFrame",
+      "_object": "{\"columns\":[\"i_ka\",\"loading_percent\",\"p_from_mw\",\"q_from_mvar\",\"p_to_mw\",\"q_to_mvar\"],\"index\":[],\"data\":[]}",
+      "orient": "split",
+      "dtype": {
+        "i_ka": "float64",
+        "loading_percent": "float64",
+        "p_from_mw": "float64",
+        "q_from_mvar": "float64",
+        "p_to_mw": "float64",
+        "q_to_mvar": "float64"
+      },
+      "is_multiindex": false,
+      "is_multicolumn": false
+    },
+    "res_tcsc": {
+      "_module": "pandas.core.frame",
+      "_class": "DataFrame",
+      "_object": "{\"columns\":[\"thyristor_firing_angle_degree\",\"x_ohm\",\"p_from_mw\",\"q_from_mvar\",\"p_to_mw\",\"q_to_mvar\",\"pl_mw\",\"ql_mvar\",\"i_ka\",\"vm_from_pu\",\"va_from_degree\",\"vm_to_pu\",\"va_to_degree\"],\"index\":[],\"data\":[]}",
+      "orient": "split",
+      "dtype": {
+        "thyristor_firing_angle_degree": "float64",
+        "x_ohm": "float64",
+        "p_from_mw": "float64",
+        "q_from_mvar": "float64",
+        "p_to_mw": "float64",
+        "q_to_mvar": "float64",
+        "pl_mw": "float64",
+        "ql_mvar": "float64",
+        "i_ka": "float64",
+        "vm_from_pu": "float64",
+        "va_from_degree": "float64",
+        "vm_to_pu": "float64",
+        "va_to_degree": "float64"
+      },
+      "is_multiindex": false,
+      "is_multicolumn": false
+    },
+    "res_svc": {
+      "_module": "pandas.core.frame",
+      "_class": "DataFrame",
+      "_object": "{\"columns\":[\"thyristor_firing_angle_degree\",\"x_ohm\",\"q_mvar\",\"vm_pu\",\"va_degree\"],\"index\":[],\"data\":[]}",
+      "orient": "split",
+      "dtype": {
+        "thyristor_firing_angle_degree": "float64",
+        "x_ohm": "float64",
+        "q_mvar": "float64",
+        "vm_pu": "float64",
+        "va_degree": "float64"
+      },
+      "is_multiindex": false,
+      "is_multicolumn": false
+    },
+    "res_ssc": {
+      "_module": "pandas.core.frame",
+      "_class": "DataFrame",
+      "_object": "{\"columns\":[\"q_mvar\",\"vm_internal_pu\",\"va_internal_degree\",\"vm_pu\",\"va_degree\"],\"index\":[],\"data\":[]}",
+      "orient": "split",
+      "dtype": {
+        "q_mvar": "float64",
+        "vm_internal_pu": "float64",
+        "va_internal_degree": "float64",
+        "vm_pu": "float64",
+        "va_degree": "float64"
+      },
+      "is_multiindex": false,
+      "is_multicolumn": false
+    },
+    "res_vsc": {
+      "_module": "pandas.core.frame",
+      "_class": "DataFrame",
+      "_object": "{\"columns\":[\"p_mw\",\"q_mvar\",\"p_dc_mw\",\"vm_internal_pu\",\"va_internal_degree\",\"vm_pu\",\"va_degree\",\"vm_internal_dc_pu\",\"vm_dc_pu\"],\"index\":[],\"data\":[]}",
+      "orient": "split",
+      "dtype": {
+        "p_mw": "float64",
+        "q_mvar": "float64",
+        "p_dc_mw": "float64",
+        "vm_internal_pu": "float64",
+        "va_internal_degree": "float64",
+        "vm_pu": "float64",
+        "va_degree": "float64",
+        "vm_internal_dc_pu": "float64",
+        "vm_dc_pu": "float64"
+      },
+      "is_multiindex": false,
+      "is_multicolumn": false
+    },
+    "res_b2b_vsc": {
+      "_module": "pandas.core.frame",
+      "_class": "DataFrame",
+      "_object": "{\"columns\":[\"p_mw\",\"q_mvar\",\"p_dc_mw_p\",\"p_dc_mw_m\",\"vm_internal_pu\",\"vm_internal_degree\",\"vm_pu\",\"va_degree\",\"vm_internal_dc_pu_p\",\"vm_internal_dc_pu_m\",\"vm_dc_pu_p\",\"vm_dc_pu_m\"],\"index\":[],\"data\":[]}",
+      "orient": "split",
+      "dtype": {
+        "p_mw": "float64",
+        "q_mvar": "float64",
+        "p_dc_mw_p": "float64",
+        "p_dc_mw_m": "float64",
+        "vm_internal_pu": "float64",
+        "vm_internal_degree": "float64",
+        "vm_pu": "float64",
+        "va_degree": "float64",
+        "vm_internal_dc_pu_p": "float64",
+        "vm_internal_dc_pu_m": "float64",
+        "vm_dc_pu_p": "float64",
+        "vm_dc_pu_m": "float64"
+      },
+      "is_multiindex": false,
+      "is_multicolumn": false
+    },
+    "res_bus_est": {
+      "_module": "pandas.core.frame",
+      "_class": "DataFrame",
+      "_object": "{\"columns\":[\"vm_pu\",\"va_degree\",\"p_mw\",\"q_mvar\"],\"index\":[],\"data\":[]}",
+      "orient": "split",
+      "dtype": {
+        "vm_pu": "float64",
+        "va_degree": "float64",
+        "p_mw": "float64",
+        "q_mvar": "float64"
+      },
+      "is_multiindex": false,
+      "is_multicolumn": false
+    },
+    "res_line_est": {
+      "_module": "pandas.core.frame",
+      "_class": "DataFrame",
+      "_object": "{\"columns\":[\"p_from_mw\",\"q_from_mvar\",\"p_to_mw\",\"q_to_mvar\",\"pl_mw\",\"ql_mvar\",\"i_from_ka\",\"i_to_ka\",\"i_ka\",\"vm_from_pu\",\"va_from_degree\",\"vm_to_pu\",\"va_to_degree\",\"loading_percent\"],\"index\":[],\"data\":[]}",
+      "orient": "split",
+      "dtype": {
+        "p_from_mw": "float64",
+        "q_from_mvar": "float64",
+        "p_to_mw": "float64",
+        "q_to_mvar": "float64",
+        "pl_mw": "float64",
+        "ql_mvar": "float64",
+        "i_from_ka": "float64",
+        "i_to_ka": "float64",
+        "i_ka": "float64",
+        "vm_from_pu": "float64",
+        "va_from_degree": "float64",
+        "vm_to_pu": "float64",
+        "va_to_degree": "float64",
+        "loading_percent": "float64"
+      },
+      "is_multiindex": false,
+      "is_multicolumn": false
+    },
+    "res_trafo_est": {
+      "_module": "pandas.core.frame",
+      "_class": "DataFrame",
+      "_object": "{\"columns\":[\"p_hv_mw\",\"q_hv_mvar\",\"p_lv_mw\",\"q_lv_mvar\",\"pl_mw\",\"ql_mvar\",\"i_hv_ka\",\"i_lv_ka\",\"vm_hv_pu\",\"va_hv_degree\",\"vm_lv_pu\",\"va_lv_degree\",\"loading_percent\"],\"index\":[],\"data\":[]}",
+      "orient": "split",
+      "dtype": {
+        "p_hv_mw": "float64",
+        "q_hv_mvar": "float64",
+        "p_lv_mw": "float64",
+        "q_lv_mvar": "float64",
+        "pl_mw": "float64",
+        "ql_mvar": "float64",
+        "i_hv_ka": "float64",
+        "i_lv_ka": "float64",
+        "vm_hv_pu": "float64",
+        "va_hv_degree": "float64",
+        "vm_lv_pu": "float64",
+        "va_lv_degree": "float64",
+        "loading_percent": "float64"
+      },
+      "is_multiindex": false,
+      "is_multicolumn": false
+    },
+    "res_trafo3w_est": {
+      "_module": "pandas.core.frame",
+      "_class": "DataFrame",
+      "_object": "{\"columns\":[\"p_hv_mw\",\"q_hv_mvar\",\"p_mv_mw\",\"q_mv_mvar\",\"p_lv_mw\",\"q_lv_mvar\",\"pl_mw\",\"ql_mvar\",\"i_hv_ka\",\"i_mv_ka\",\"i_lv_ka\",\"vm_hv_pu\",\"va_hv_degree\",\"vm_mv_pu\",\"va_mv_degree\",\"vm_lv_pu\",\"va_lv_degree\",\"va_internal_degree\",\"vm_internal_pu\",\"loading_percent\"],\"index\":[],\"data\":[]}",
+      "orient": "split",
+      "dtype": {
+        "p_hv_mw": "float64",
+        "q_hv_mvar": "float64",
+        "p_mv_mw": "float64",
+        "q_mv_mvar": "float64",
+        "p_lv_mw": "float64",
+        "q_lv_mvar": "float64",
+        "pl_mw": "float64",
+        "ql_mvar": "float64",
+        "i_hv_ka": "float64",
+        "i_mv_ka": "float64",
+        "i_lv_ka": "float64",
+        "vm_hv_pu": "float64",
+        "va_hv_degree": "float64",
+        "vm_mv_pu": "float64",
+        "va_mv_degree": "float64",
+        "vm_lv_pu": "float64",
+        "va_lv_degree": "float64",
+        "va_internal_degree": "float64",
+        "vm_internal_pu": "float64",
+        "loading_percent": "float64"
+      },
+      "is_multiindex": false,
+      "is_multicolumn": false
+    },
+    "res_impedance_est": {
+      "_module": "pandas.core.frame",
+      "_class": "DataFrame",
+      "_object": "{\"columns\":[\"p_from_mw\",\"q_from_mvar\",\"p_to_mw\",\"q_to_mvar\",\"pl_mw\",\"ql_mvar\",\"i_from_ka\",\"i_to_ka\"],\"index\":[],\"data\":[]}",
+      "orient": "split",
+      "dtype": {
+        "p_from_mw": "float64",
+        "q_from_mvar": "float64",
+        "p_to_mw": "float64",
+        "q_to_mvar": "float64",
+        "pl_mw": "float64",
+        "ql_mvar": "float64",
+        "i_from_ka": "float64",
+        "i_to_ka": "float64"
+      },
+      "is_multiindex": false,
+      "is_multicolumn": false
+    },
+    "res_switch_est": {
+      "_module": "pandas.core.frame",
+      "_class": "DataFrame",
+      "_object": "{\"columns\":[\"i_ka\",\"loading_percent\",\"p_from_mw\",\"q_from_mvar\",\"p_to_mw\",\"q_to_mvar\"],\"index\":[],\"data\":[]}",
+      "orient": "split",
+      "dtype": {
+        "i_ka": "float64",
+        "loading_percent": "float64",
+        "p_from_mw": "float64",
+        "q_from_mvar": "float64",
+        "p_to_mw": "float64",
+        "q_to_mvar": "float64"
+      },
+      "is_multiindex": false,
+      "is_multicolumn": false
+    },
+    "res_shunt_est": {
+      "_module": "pandas.core.frame",
+      "_class": "DataFrame",
+      "_object": "{\"columns\":[\"p_mw\",\"q_mvar\",\"vm_pu\"],\"index\":[],\"data\":[]}",
+      "orient": "split",
+      "dtype": {
+        "p_mw": "float64",
+        "q_mvar": "float64",
+        "vm_pu": "float64"
+      },
+      "is_multiindex": false,
+      "is_multicolumn": false
+    },
+    "res_bus_sc": {
+      "_module": "pandas.core.frame",
+      "_class": "DataFrame",
+      "_object": "{\"columns\":[],\"index\":[],\"data\":[]}",
+      "orient": "split",
+      "is_multiindex": false,
+      "is_multicolumn": false
+    },
+    "res_line_sc": {
+      "_module": "pandas.core.frame",
+      "_class": "DataFrame",
+      "_object": "{\"columns\":[],\"index\":[],\"data\":[]}",
+      "orient": "split",
+      "is_multiindex": false,
+      "is_multicolumn": false
+    },
+    "res_trafo_sc": {
+      "_module": "pandas.core.frame",
+      "_class": "DataFrame",
+      "_object": "{\"columns\":[],\"index\":[],\"data\":[]}",
+      "orient": "split",
+      "is_multiindex": false,
+      "is_multicolumn": false
+    },
+    "res_trafo3w_sc": {
+      "_module": "pandas.core.frame",
+      "_class": "DataFrame",
+      "_object": "{\"columns\":[],\"index\":[],\"data\":[]}",
+      "orient": "split",
+      "is_multiindex": false,
+      "is_multicolumn": false
+    },
+    "res_ext_grid_sc": {
+      "_module": "pandas.core.frame",
+      "_class": "DataFrame",
+      "_object": "{\"columns\":[],\"index\":[],\"data\":[]}",
+      "orient": "split",
+      "is_multiindex": false,
+      "is_multicolumn": false
+    },
+    "res_gen_sc": {
+      "_module": "pandas.core.frame",
+      "_class": "DataFrame",
+      "_object": "{\"columns\":[],\"index\":[],\"data\":[]}",
+      "orient": "split",
+      "is_multiindex": false,
+      "is_multicolumn": false
+    },
+    "res_sgen_sc": {
+      "_module": "pandas.core.frame",
+      "_class": "DataFrame",
+      "_object": "{\"columns\":[],\"index\":[],\"data\":[]}",
+      "orient": "split",
+      "is_multiindex": false,
+      "is_multicolumn": false
+    },
+    "res_switch_sc": {
+      "_module": "pandas.core.frame",
+      "_class": "DataFrame",
+      "_object": "{\"columns\":[],\"index\":[],\"data\":[]}",
+      "orient": "split",
+      "is_multiindex": false,
+      "is_multicolumn": false
+    },
+    "res_bus_3ph": {
+      "_module": "pandas.core.frame",
+      "_class": "DataFrame",
+      "_object": "{\"columns\":[\"vm_a_pu\",\"va_a_degree\",\"vm_b_pu\",\"va_b_degree\",\"vm_c_pu\",\"va_c_degree\",\"p_a_mw\",\"q_a_mvar\",\"p_b_mw\",\"q_b_mvar\",\"p_c_mw\",\"q_c_mvar\"],\"index\":[],\"data\":[]}",
+      "orient": "split",
+      "dtype": {
+        "vm_a_pu": "float64",
+        "va_a_degree": "float64",
+        "vm_b_pu": "float64",
+        "va_b_degree": "float64",
+        "vm_c_pu": "float64",
+        "va_c_degree": "float64",
+        "p_a_mw": "float64",
+        "q_a_mvar": "float64",
+        "p_b_mw": "float64",
+        "q_b_mvar": "float64",
+        "p_c_mw": "float64",
+        "q_c_mvar": "float64"
+      },
+      "is_multiindex": false,
+      "is_multicolumn": false
+    },
+    "res_line_3ph": {
+      "_module": "pandas.core.frame",
+      "_class": "DataFrame",
+      "_object": "{\"columns\":[\"p_a_from_mw\",\"q_a_from_mvar\",\"p_b_from_mw\",\"q_b_from_mvar\",\"p_c_from_mw\",\"q_c_from_mvar\",\"p_a_to_mw\",\"q_a_to_mvar\",\"p_b_to_mw\",\"q_b_to_mvar\",\"p_c_to_mw\",\"q_c_to_mvar\",\"pl_a_mw\",\"ql_a_mvar\",\"pl_b_mw\",\"ql_b_mvar\",\"pl_c_mw\",\"ql_c_mvar\",\"i_a_from_ka\",\"i_a_to_ka\",\"i_b_from_ka\",\"i_b_to_ka\",\"i_c_from_ka\",\"i_c_to_ka\",\"i_a_ka\",\"i_b_ka\",\"i_c_ka\",\"i_n_from_ka\",\"i_n_to_ka\",\"i_n_ka\",\"loading_a_percent\",\"loading_b_percent\",\"loading_c_percent\"],\"index\":[],\"data\":[]}",
+      "orient": "split",
+      "dtype": {
+        "p_a_from_mw": "float64",
+        "q_a_from_mvar": "float64",
+        "p_b_from_mw": "float64",
+        "q_b_from_mvar": "float64",
+        "p_c_from_mw": "float64",
+        "q_c_from_mvar": "float64",
+        "p_a_to_mw": "float64",
+        "q_a_to_mvar": "float64",
+        "p_b_to_mw": "float64",
+        "q_b_to_mvar": "float64",
+        "p_c_to_mw": "float64",
+        "q_c_to_mvar": "float64",
+        "pl_a_mw": "float64",
+        "ql_a_mvar": "float64",
+        "pl_b_mw": "float64",
+        "ql_b_mvar": "float64",
+        "pl_c_mw": "float64",
+        "ql_c_mvar": "float64",
+        "i_a_from_ka": "float64",
+        "i_a_to_ka": "float64",
+        "i_b_from_ka": "float64",
+        "i_b_to_ka": "float64",
+        "i_c_from_ka": "float64",
+        "i_c_to_ka": "float64",
+        "i_a_ka": "float64",
+        "i_b_ka": "float64",
+        "i_c_ka": "float64",
+        "i_n_from_ka": "float64",
+        "i_n_to_ka": "float64",
+        "i_n_ka": "float64",
+        "loading_a_percent": "float64",
+        "loading_b_percent": "float64",
+        "loading_c_percent": "float64"
+      },
+      "is_multiindex": false,
+      "is_multicolumn": false
+    },
+    "res_trafo_3ph": {
+      "_module": "pandas.core.frame",
+      "_class": "DataFrame",
+      "_object": "{\"columns\":[\"p_a_hv_mw\",\"q_a_hv_mvar\",\"p_b_hv_mw\",\"q_b_hv_mvar\",\"p_c_hv_mw\",\"q_c_hv_mvar\",\"p_a_lv_mw\",\"q_a_lv_mvar\",\"p_b_lv_mw\",\"q_b_lv_mvar\",\"p_c_lv_mw\",\"q_c_lv_mvar\",\"pl_a_mw\",\"ql_a_mvar\",\"pl_b_mw\",\"ql_b_mvar\",\"pl_c_mw\",\"ql_c_mvar\",\"i_a_hv_ka\",\"i_a_lv_ka\",\"i_b_hv_ka\",\"i_b_lv_ka\",\"i_c_hv_ka\",\"i_c_lv_ka\",\"loading_a_percent\",\"loading_b_percent\",\"loading_c_percent\",\"loading_percent\"],\"index\":[],\"data\":[]}",
+      "orient": "split",
+      "dtype": {
+        "p_a_hv_mw": "float64",
+        "q_a_hv_mvar": "float64",
+        "p_b_hv_mw": "float64",
+        "q_b_hv_mvar": "float64",
+        "p_c_hv_mw": "float64",
+        "q_c_hv_mvar": "float64",
+        "p_a_lv_mw": "float64",
+        "q_a_lv_mvar": "float64",
+        "p_b_lv_mw": "float64",
+        "q_b_lv_mvar": "float64",
+        "p_c_lv_mw": "float64",
+        "q_c_lv_mvar": "float64",
+        "pl_a_mw": "float64",
+        "ql_a_mvar": "float64",
+        "pl_b_mw": "float64",
+        "ql_b_mvar": "float64",
+        "pl_c_mw": "float64",
+        "ql_c_mvar": "float64",
+        "i_a_hv_ka": "float64",
+        "i_a_lv_ka": "float64",
+        "i_b_hv_ka": "float64",
+        "i_b_lv_ka": "float64",
+        "i_c_hv_ka": "float64",
+        "i_c_lv_ka": "float64",
+        "loading_a_percent": "float64",
+        "loading_b_percent": "float64",
+        "loading_c_percent": "float64",
+        "loading_percent": "float64"
+      },
+      "is_multiindex": false,
+      "is_multicolumn": false
+    },
+    "res_ext_grid_3ph": {
+      "_module": "pandas.core.frame",
+      "_class": "DataFrame",
+      "_object": "{\"columns\":[\"p_a_mw\",\"q_a_mvar\",\"p_b_mw\",\"q_b_mvar\",\"p_c_mw\",\"q_c_mvar\"],\"index\":[],\"data\":[]}",
+      "orient": "split",
+      "dtype": {
+        "p_a_mw": "float64",
+        "q_a_mvar": "float64",
+        "p_b_mw": "float64",
+        "q_b_mvar": "float64",
+        "p_c_mw": "float64",
+        "q_c_mvar": "float64"
+      },
+      "is_multiindex": false,
+      "is_multicolumn": false
+    },
+    "res_shunt_3ph": {
+      "_module": "pandas.core.frame",
+      "_class": "DataFrame",
+      "_object": "{\"columns\":[],\"index\":[],\"data\":[]}",
+      "orient": "split",
+      "is_multiindex": false,
+      "is_multicolumn": false
+    },
+    "res_load_3ph": {
+      "_module": "pandas.core.frame",
+      "_class": "DataFrame",
+      "_object": "{\"columns\":[\"p_mw\",\"q_mvar\"],\"index\":[],\"data\":[]}",
+      "orient": "split",
+      "dtype": {
+        "p_mw": "float64",
+        "q_mvar": "float64"
+      },
+      "is_multiindex": false,
+      "is_multicolumn": false
+    },
+    "res_sgen_3ph": {
+      "_module": "pandas.core.frame",
+      "_class": "DataFrame",
+      "_object": "{\"columns\":[\"p_mw\",\"q_mvar\"],\"index\":[],\"data\":[]}",
+      "orient": "split",
+      "dtype": {
+        "p_mw": "float64",
+        "q_mvar": "float64"
+      },
+      "is_multiindex": false,
+      "is_multicolumn": false
+    },
+    "res_storage_3ph": {
+      "_module": "pandas.core.frame",
+      "_class": "DataFrame",
+      "_object": "{\"columns\":[\"p_mw\",\"q_mvar\"],\"index\":[],\"data\":[]}",
+      "orient": "split",
+      "dtype": {
+        "p_mw": "float64",
+        "q_mvar": "float64"
+      },
+      "is_multiindex": false,
+      "is_multicolumn": false
+    },
+    "res_asymmetric_load_3ph": {
+      "_module": "pandas.core.frame",
+      "_class": "DataFrame",
+      "_object": "{\"columns\":[\"p_a_mw\",\"q_a_mvar\",\"p_b_mw\",\"q_b_mvar\",\"p_c_mw\",\"q_c_mvar\"],\"index\":[],\"data\":[]}",
+      "orient": "split",
+      "dtype": {
+        "p_a_mw": "float64",
+        "q_a_mvar": "float64",
+        "p_b_mw": "float64",
+        "q_b_mvar": "float64",
+        "p_c_mw": "float64",
+        "q_c_mvar": "float64"
+      },
+      "is_multiindex": false,
+      "is_multicolumn": false
+    },
+    "res_asymmetric_sgen_3ph": {
+      "_module": "pandas.core.frame",
+      "_class": "DataFrame",
+      "_object": "{\"columns\":[\"p_a_mw\",\"q_a_mvar\",\"p_b_mw\",\"q_b_mvar\",\"p_c_mw\",\"q_c_mvar\"],\"index\":[],\"data\":[]}",
+      "orient": "split",
+      "dtype": {
+        "p_a_mw": "float64",
+        "q_a_mvar": "float64",
+        "p_b_mw": "float64",
+        "q_b_mvar": "float64",
+        "p_c_mw": "float64",
+        "q_c_mvar": "float64"
+      },
+      "is_multiindex": false,
+      "is_multicolumn": false
+    },
+    "user_pf_options": {}
+  }
+}
