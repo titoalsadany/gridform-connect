@@ -124,7 +124,8 @@ def test_independent_sweep_matches_the_engine_and_notices_a_changed_cable():
 
 def test_shipped_validation_file_matches_a_fresh_calculation():
     shipped = validation.validation()
-    assert shipped["calculated"] == "shipped with this version" and len(shipped["networks"]) == 3
+    assert shipped["calculated"] in ("shipped with this version", "just now")
+    assert shipped["context"] == validation._context() and len(shipped["networks"]) == 3
     assert all(n["passed"] == n["total"] == 6 for n in shipped["networks"])
     fresh = validation.validate("five_house_v1")
     assert fresh == next(n for n in shipped["networks"] if n["network"] == "five_house_v1")

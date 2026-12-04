@@ -17,3 +17,12 @@ Seven saved village/city states were recalculated. Their full inputs, results, d
 The user subsequently imported the minimal native PowerFactory case: its diagram appeared and its busbar report contained load-flow results. The rounded report does not establish exact numerical agreement or graphical editing. Selected earlier reference observations are in [PowerFactory results](powerfactory-phase4-user-results.md). Complete city comparison remains open.
 
 The five-house teaching circuit lacks a supported explicit transformer vector group and is rejected by the exporter. All six packaged SimBench inventories passed the export checks. See [scope and remaining work](../docs/development.md).
+
+
+## Release checks — 4 December 2026
+
+A clean Linux environment using Python 3.12.16 installed the declared test dependencies successfully; `pip check` found no broken requirements. The complete suite passed: **409 passed, 6 skipped, 1 warning in 608.49 seconds**. The skips require the optional upstream SimBench package. The warning concerns Starlette's deprecated httpx test-client integration.
+
+Focused regression checks for validation-cache provenance and the original validation/Excel failures passed: **16 passed, 1 warning in 42.59 seconds**. Study identifiers still retain their execution environment. Cached validation evidence is reused only when its recorded inputs and environment match.
+
+The built wheel was installed outside the source tree. Its application endpoints responded correctly both through the test client and through a running Uvicorn server. Linux and Windows Python 3.12 CI jobs are configured; the updated remote jobs and actual Windows execution have not yet run. The tested dependency versions are recorded in `requirements-tested.txt`.

@@ -5,7 +5,12 @@ Three of the checks compare the engine with something it does not share code wit
 a second pandapower algorithm (backward/forward sweep instead of Newton-Raphson), a
 short independent sweep written here in plain numpy, and the conservation of power.
 """
+from copy import deepcopy
+from functools import lru_cache
+from hashlib import sha256
+from importlib.metadata import version
 import json
+import platform
 from pathlib import Path
 
 import numpy as np
@@ -167,18 +172,52 @@ def validate(network_id):
             "passed": sum(c["pass"] for c in checks), "total": len(checks)}
 
 
+def _context():
+    root = Path(__file__).parent
+    sources = {p.name: sha256(p.read_bytes()).hexdigest() for p in sorted(root.glob("*.py"))}
+    hosting_data = {p.name: sha256(p.read_bytes()).hexdigest()
+                    for p in sorted((root / "data").glob("hosting_*.json"))}
+    return {
+        "schema": 1,
+        "runtime": {"python": platform.python_version(), "system": platform.system(),
+                    "machine": platform.machine(), **{name: version(name) for name in
+                    ("pandapower", "numpy", "pandas", "scipy", "pydantic")}},
+        "sources": sources,
+        "equipment": engine.EQUIPMENT_DIGEST,
+        "hosting": hosting_data,
+        "models": {n: model_fingerprint(build_network(n)) for n in NETWORKS},
+        "profiles": {n: study_profile(n) for n in NETWORKS},
+    }
+
+
 def compute():
-    return {"engine": engine.__version__, "pandapower": pp.__version__, "networks": [validate(n) for n in NETWORKS]}
+    context = _context()
+    return {"engine": engine.__version__, "pandapower": pp.__version__, "context": context,
+            "networks": [validate(n) for n in NETWORKS]}
+
+
+@lru_cache(maxsize=1)
+def _fresh(context_json):
+    result = compute()
+    if result["context"] != json.loads(context_json):
+        raise ValueError("Validation inputs changed during calculation; run the check again")
+    return result
 
 
 def validation(recompute=False):
-    """Shipped result when every model still has the hash it was made with; otherwise calculated now."""
+    """Reuse evidence only for matching models, definitions and runtime versions."""
+    context = _context()
     if not recompute and _FILE.exists():
-        cached = json.loads(_FILE.read_text())
-        if all(n["model_hash"] == model_fingerprint(build_network(n["network"])) for n in cached["networks"]) \
-                and cached["engine"] == engine.__version__ and cached["pandapower"] == pp.__version__:
+        try:
+            cached = json.loads(_FILE.read_text())
+        except (OSError, ValueError):
+            cached = {}
+        if isinstance(cached, dict) and cached.get("context") == context:
             return {**cached, "calculated": "shipped with this version"}
-    return {**compute(), "calculated": "just now"}
+    key = json.dumps(context, sort_keys=True, separators=(",", ":"), allow_nan=False)
+    if recompute:
+        _fresh.cache_clear()
+    return {**deepcopy(_fresh(key)), "calculated": "just now"}
 
 
 if __name__ == "__main__":                            # python -m gridform.validation -> rebuild the shipped file

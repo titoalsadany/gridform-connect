@@ -4,7 +4,7 @@ A browser tool for exploring low-voltage grid connections with Python, pandapowe
 
 **Actively developed.** This is a working development release. I am still improving the workflow, testing more networks and expanding the PowerFactory export. Updates will appear here as the project develops.
 
-I built GRIDFORM to understand how new EV chargers and solar systems affect a distribution grid, and how different planning choices change the result. It brings the network, requests, calculations and decisions into one saved project. Calculations run in pandapower.
+I’m Mohamed Khaled, an electrical engineering and information technology student at the University of Duisburg-Essen. I built GRIDFORM to understand how new EV chargers and solar systems affect a distribution grid, and how different planning choices change the result. It brings the network, requests, calculations and decisions into one saved project. Calculations run in pandapower.
 
 ## Start on Windows
 
@@ -75,11 +75,12 @@ Next work includes broader PowerFactory acceptance, clearer large-request workfl
 ## Development
 
 ```bash
-python -m pip install -e '.[test]'
+python -m pip install -c requirements-tested.txt -e '.[test]'
+python -m pip check
 python -m pytest
 ```
 
-Tests cover calculation behaviour, saved projects, ownership, exports and reference cases. Recorded checks are in [the verification record](evidence/phase4-native-verification.md). The verification record identifies the checks run for this release.
+The developer command uses the recorded dependency versions. GitHub checks are configured for Python 3.12 on Linux and Windows. Tests cover calculation behaviour, saved projects, ownership, exports and reference cases. Recorded checks are in [the verification record](evidence/phase4-native-verification.md). The verification record identifies the checks run for this release.
 
 Please include the network, assumptions, steps to reproduce and the error message when reporting a problem. Remove private network data and account details before sharing an example.
 
