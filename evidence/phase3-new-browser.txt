@@ -1,1 +1,0 @@
-Passed saved-version capacity, simultaneous research and capacity input invalidation.

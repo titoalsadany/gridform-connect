@@ -1,6 +1,6 @@
 # Native PowerFactory diagram export
 
-Status: implemented for external acceptance; native rendering/editability is pending.
+The minimal reference network imports with a visible native diagram and produces load-flow results. Editing, larger diagrams and complete-city numerical comparisons are still being checked.
 
 `export_snapshot(net, include_diagram=True)` emits native IntGrfnet, IntGrf and
 IntGrfcon objects alongside the electrical tables. Graphical objects reference
@@ -15,7 +15,7 @@ snapshot. The manifest explicitly records pending external graphical acceptance.
 
 ## Reference binding
 
-The supplied IEEE_14.dgs establishes the DGS 5 fields, array-length attributes,
+The IEEE_14.dgs reference establishes the DGS 5 fields, array-length attributes,
 blank diagram parent, ShortTermStrip, d_lin, d_tr2 and d_load symbols. Transformer
 ports are offset 4.375 mm on each side of the centre in the observed example.
 Load rotation and connection offsets follow that reference. Static generation

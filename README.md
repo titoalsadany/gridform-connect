@@ -4,7 +4,7 @@ A browser tool for exploring low-voltage grid connections with Python, pandapowe
 
 **Actively developed.** This is a working development release. I am still improving the workflow, testing more networks and expanding the PowerFactory export. Updates will appear here as the project develops.
 
-I built GRIDFORM to understand how new EV chargers and solar systems affect a distribution grid, and how different planning choices change the result. It brings the network, requests, calculations and decisions into one saved project. AI assists development and review; the calculations run in pandapower.
+I built GRIDFORM to understand how new EV chargers and solar systems affect a distribution grid, and how different planning choices change the result. It brings the network, requests, calculations and decisions into one saved project. Calculations run in pandapower.
 
 ## Start on Windows
 
@@ -68,7 +68,7 @@ The package contains six frozen SimBench network snapshots and a small teaching 
 
 The representative day study uses quarter-hour profiles. Its result applies to that day and its assumptions. Planning costs are estimates. A successful calculation is not an operator connection approval or a complete standards assessment.
 
-[Project overview](docs/project-overview.html) · [Research and results](docs/research-evidence.html) · [Architecture](docs/architecture.md) · [Current development status](docs/phase4-review.md)
+[Project overview](docs/project-overview.html) · [Research and results](docs/research-evidence.html) · [Architecture](docs/architecture.md) · [Development status](docs/development.md)
 
 Next work includes broader PowerFactory acceptance, clearer large-request workflows and more comparative studies. Numerical findings are linked to recorded evidence; unfinished checks remain labelled.
 
@@ -79,7 +79,7 @@ python -m pip install -e '.[test]'
 python -m pytest
 ```
 
-Tests cover calculation behaviour, saved projects, ownership, exports and reference cases. Recorded checks are in [the verification record](evidence/phase4-native-verification.md). A past test result describes the revision checked, not every future edit.
+Tests cover calculation behaviour, saved projects, ownership, exports and reference cases. Recorded checks are in [the verification record](evidence/phase4-native-verification.md). The verification record identifies the checks run for this release.
 
 Please include the network, assumptions, steps to reproduce and the error message when reporting a problem. Remove private network data and account details before sharing an example.
 

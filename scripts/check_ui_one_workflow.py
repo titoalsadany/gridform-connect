@@ -1,4 +1,4 @@
-"""Browser check for one workflow (docs/specs/2026-12-01-one-workflow-cleanup.md): signed out the app opens on the
+"""Browser check for one workflow (the saved project workflow): signed out the app opens on the
 sign-in screen; signed in it opens on Projects. Inside a project every header and menu item (Projects, the project
 bar, the version picker, Undo, Download, the language switch and the account menu) and the request panel keep the
 project (body.in-project) or show the Projects list, and the legacy desk is gone: no network picker, no 1-2-3 steps,

@@ -17,7 +17,7 @@ flowchart TD
 ```
 
 - `engine.py`: topology/parameter checks, isolated cases and solver results.
-- `gridprojects.py`, `projects.py`, `store.py`: ownership and saved state.
+- `projects.py`, `store.py`: ownership and saved state.
 - `project_report.step_states`: resolves the selected historical workflow step.
 - `project_capacity.py`, `project_research.py`, `project_profiles.py`: studies on
   that selected state, with their own explicit bounds and schedule assumptions.

@@ -1,4 +1,4 @@
-// Grid projects (docs/specs/2026-11-29-project-workflow.md): the Projects page with the New project form (mode
+// Grid projects (saved project workflow): the Projects page with the New project form (mode
 // 'projects') and the project workspace (mode 'project'). Every change is saved on the server at once as a new
 // version; a preview is never saved. Older versions open read-only.
 import { esc, busName } from './gf-viz.js';
@@ -493,7 +493,7 @@ function runCheck(st, repairs) {
   });
 }
 
-/* ---------- solving the requests together (docs/specs/2026-12-01-phase2-guided-solve.md, section 4) ---------- */
+/* ---------- solving the requests together (guided joint planning) ---------- */
 // What a solve depends on, as the server's input hash: the state without its steps and its finalized flag.
 const inputKey = (st) => JSON.stringify([st.network_id, st.assumption, st.repairs, st.requests.map(reqRow), sortedDecisions(st.decisions)]);
 const sleep = (ms) => new Promise((ok) => setTimeout(ok, ms));

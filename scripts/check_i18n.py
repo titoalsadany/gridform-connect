@@ -6,7 +6,7 @@
 Every t('…') key used in scope has a German text; dictionary values keep the key's {placeholders}, are not empty and
 are not the English key itself (except ALLOW). In the modules scope, t(non-literal) is an error, because the parser
 cannot see such a key. --static is accepted for older callers; the browser part drove the legacy desk and is archived
-(archive/legacy-desk/scripts/check_i18n.py). The German project screens are checked by check_i18n_app.py --project.
+(retained in Git history). The German project screens are checked by check_i18n_app.py --project.
 """
 import argparse
 import base64

@@ -11,7 +11,7 @@ key (any run of two or more words) and none of PROJECT_ENGLISH. Server data is a
     python scripts/check_i18n_app.py --static   # dictionary only
     python scripts/check_i18n_app.py --project  # the same as no option (kept for older callers)
 The German check of the legacy desk (request list, capacity map, grid data on the desk) is archived with the desk:
-archive/legacy-desk/scripts/check_i18n_app.py. The request panel's German is checked inside the project walk-through.
+Git history. The request panel's German is checked inside the project walk-through.
 Exits non-zero on failure and prints "ok" on success. Screenshots: /tmp/i18n-app-*.png
 """
 import json

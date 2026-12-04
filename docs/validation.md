@@ -1,4 +1,4 @@
-# Phase 1 validation record
+# Analytical reference validation
 
 Date: 2026-11-11. Scope: synthetic balanced three-phase, steady-state low-voltage connection study. Tests are written by a separate validation agent from the engine implementation agent. This separation is a software review practice, not independent professional certification.
 
@@ -40,7 +40,7 @@ The hand formula uses the sending voltage and ignores that the current rises as 
 - Conservation is a necessary consistency check; two equally wrong inputs could still conserve power.
 - Forced solver failure tests validate error handling. They do not demonstrate the frequency of real-world numerical failures.
 - Uncertainty samples are selected deterministic cases. Their classification is not a probability, confidence interval, guarantee over all intermediate inputs, or formal robust-optimization proof.
-- No OpenDSS/PowerFactory cross-solver result, utility model, measured feeder, full-year profile, phase imbalance, neutral conductor, protection, short-circuit, harmonics or VDE/TAB compliance has been verified in Phase 1.
+- No OpenDSS/PowerFactory cross-solver result, utility model, measured feeder, full-year profile, phase imbalance, neutral conductor, protection, short-circuit, harmonics or VDE/TAB compliance has been verified in this analytical reference check.
 
 ## Next engineering gates
 
@@ -51,7 +51,7 @@ The hand formula uses the sending voltage and ignores that the current rises as 
 
 ## Final executed milestone
 
-The complete suite passed: **39 tests**, recorded in `evidence/pytest.txt`. It covers analytical voltage/current/loss cases, power balance, PV/EV direction and units, repeated-run identity, caller immutability, baseline violations, invalid inputs and topology, finite-sample classification, and forced nonconvergence.
+The complete suite passed: **39 tests**, recorded in `the current verification record in evidence/phase4-native-verification.md`. It covers analytical voltage/current/loss cases, power balance, PV/EV direction and units, repeated-run identity, caller immutability, baseline violations, invalid inputs and topology, finite-sample classification, and forced nonconvergence.
 
 The first full run found one overly strict zero-request assertion: inserting a zero PQ element changed floating-point summation at approximately 10⁻¹⁴. The test now checks zero physical deltas within 10⁻⁹ (p.u. or loading percentage points as applicable) and power balance within 10⁻⁹ kW. Exact repeated-run identity is still checked. No solver result, input parameter, or expected classification was altered to make this pass.
 

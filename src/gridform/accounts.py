@@ -1,6 +1,6 @@
 """Accounts and sessions in the study database (grid projects use its connection, see projects.py). Only salted scrypt
 hashes and token digests are stored. Old databases may still hold the table `projects` of the legacy desk (archived,
-see archive/legacy-desk/README.md); it is no longer read or written."""
+retained in Git history); it is no longer read or written."""
 from contextlib import contextmanager
 from datetime import datetime, timedelta, timezone
 import hashlib

@@ -1,2 +1,0 @@
-header items checked: BUTTON:de, BUTTON:en, acct-menu:, mode:projects, pj-dl-menu:, pj-undo:, pj-ver:, pj-view:capacity, pj-view:evidence, pj-view:grid, pj-view:map
-ok

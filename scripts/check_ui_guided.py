@@ -1,4 +1,4 @@
-"""Browser walk for the guided solve in a grid project (Phase 2, acceptance A5; docs/specs/2026-12-01-phase2-guided-solve.md
+"""Browser walk for the guided solve in a grid project (Phase 2, acceptance A5; the guided planning workflow
 sections 3 and 4): from a new city project to Finalize using the primary buttons, with no dead end.
 
 New project on the city today network (default load range), the grid check, six EV requests of 11 to 22 kW on homes
