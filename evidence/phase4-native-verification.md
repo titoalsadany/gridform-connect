@@ -26,3 +26,10 @@ A clean Linux environment using Python 3.12.16 installed the declared test depen
 Focused regression checks for validation-cache provenance and the original validation/Excel failures passed: **16 passed, 1 warning in 42.59 seconds**. Study identifiers still retain their execution environment. Cached validation evidence is reused only when its recorded inputs and environment match.
 
 The built wheel was installed outside the source tree. Its application endpoints responded correctly both through the test client and through a running Uvicorn server. Linux and Windows Python 3.12 CI jobs are configured; the updated remote jobs and actual Windows execution have not yet run. The tested dependency versions are recorded in `requirements-tested.txt`.
+
+
+## Request guidance and source-rating checks — 4 December 2026
+
+Local regression: **418 passed, 6 skipped, 1 upstream warning in 610.36 seconds**. Focused workload, solve and import checks: **30 passed, 1 warning in 81.67 seconds**. JavaScript syntax, static German translations and direct request-guide logic checks pass. Browser rendering was not reverified because the browser test environment was unavailable.
+
+The previously published release passed Linux CI (409 passed, 6 skipped). Its Windows CI stopped at dependency checking before pytest due to an unrelated runner-global pipx/packaging conflict. The proposed CI workflow isolates project dependencies in a virtual environment; a Windows pass for this correction is still pending.

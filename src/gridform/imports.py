@@ -319,10 +319,41 @@ def _layout(src, net, names, order, lv, mv, report):
     return xy, "drawn schematically from cable lengths"
 
 
+def _quality(net, report):
+    """Check source ratings with source IDs before normalisation changes the tables."""
+    blocked = False
+    fields = {"bus": ("vn_kv",), "line": ("length_km", "max_i_ka"),
+              "trafo": ("sn_mva", "vn_hv_kv", "vn_lv_kv", "vk_percent")}
+    for table, columns in fields.items():
+        frame = net[table]
+        for index, row in frame.iterrows():
+            if not row.get("in_service", True):
+                continue
+            for field in columns:
+                value = row.get(field)
+                try:
+                    valid = math.isfinite(float(value)) and float(value) > 0
+                except (TypeError, ValueError):
+                    valid = False
+                if not valid:
+                    _row(report, "Equipment rating", f"{table}[{index}].{field} = {value}",
+                         "Provide a finite value greater than zero in the source model.", "block")
+                    blocked = True
+        if "name" in frame:
+            labels = frame["name"].dropna().astype(str)
+            duplicates = labels[labels.duplicated(keep=False)]
+            if len(duplicates):
+                _row(report, "Equipment labels", f"{table}: duplicate labels at source IDs {', '.join(map(str, duplicates.index))}",
+                     "Use distinct labels for easier review. Source IDs remain the equipment identifiers.", "warn")
+    if blocked:
+        raise ImportRejected(report)
+
+
 def import_network(data: bytes, filename: str, *, preview=False):
     """Return (network_id, report) or raise ImportRejected with the report."""
     report = []
     src = _read(data, filename, report)
+    _quality(src, report)
     lv, mv = _clean(src, report)
     try:
         net, names, order, ids = _rebuild(src, lv, mv, report)

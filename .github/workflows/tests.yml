@@ -21,6 +21,20 @@ jobs:
           python-version: "3.12"
           cache: pip
           cache-dependency-path: pyproject.toml
+      - name: Create isolated test environment
+        shell: python
+        run: |
+          import os
+          import subprocess
+          import sys
+          from pathlib import Path
+          root = Path(".venv").resolve()
+          subprocess.check_call([sys.executable, "-m", "venv", str(root)])
+          scripts = root / ("Scripts" if os.name == "nt" else "bin")
+          with open(os.environ["GITHUB_PATH"], "a", encoding="utf-8") as stream:
+              stream.write(str(scripts) + "\n")
       - run: python -m pip install -c requirements-tested.txt -e '.[test]'
       - run: python -m pip check
       - run: python -m pytest -q
+      - run: node --check src/gridform/web/gf-project.js
+      - run: node tests/request_guidance.cjs

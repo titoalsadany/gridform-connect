@@ -968,6 +968,14 @@ def create_app(db_path=None):
                 raise gridprojects.ProjectError(409, 'stale_version', f'Version {current} was saved after version '
                                                 f'{body.version}. Reload the project.', current=current)
             try:
+                pending = project_solve.readiness(state, body.reopen)
+            except ValueError as exc:
+                raise gridprojects.ProjectError(422, 'cannot_solve', str(exc)) from exc
+            if pending['open'] > pending['limit']:
+                raise gridprojects.ProjectError(422, 'planning_limit',
+                    'Review open requests individually before solving a group of up to 12. '
+                    'All saved requests remain in the joint check; nothing was removed.', **pending)
+            try:
                 job = app.state.solve_jobs.submit(user['id'], project_id, current, state, network.upload_scope.get(),
                                                     body.reopen)
             except ValueError as exc:

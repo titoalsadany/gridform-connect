@@ -33,6 +33,16 @@ def input_hash(state):
     return hashlib.sha256(text.encode()).hexdigest()
 
 
+def readiness(state, reopen=()):
+    """Count the full solve workload without dropping any saved request."""
+    unknown = set(reopen) - {r.id for r in state.requests}
+    if unknown:
+        raise ValueError(f"Unknown request IDs: {', '.join(sorted(unknown))}")
+    ids = [r.id for r in state.requests if r.id not in state.decisions or r.id in reopen]
+    return {"total": len(state.requests), "open": len(ids), "limit": planner.MAX_REQUESTS,
+            "open_ids": ids, "ready": 0 < len(ids) <= planner.MAX_REQUESTS}
+
+
 def _open(state, reopen=()):
     """(existing devices, [{id, request}] of the undecided requests). A rejected request is left out of existing.
 

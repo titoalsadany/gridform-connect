@@ -55,6 +55,7 @@ const P = {
   applied: null,      // {version, plan} of the plan used last: the joint check after it names it
   views: new Map(),   // project id -> the workspace view shown: 'map' (default), 'capacity', 'grid' or 'evidence'
 };
+const MAX_OPEN_REQUESTS = 12;
 const MAX_REQUESTS = 120;   // health.MAX_REQUESTS
 const DIM_KW = 4.2;          // planner.DIM_KW
 let queue = Promise.resolve();   // calculations run one after another, as the server runs them
@@ -502,8 +503,11 @@ const sleep = (ms) => new Promise((ok) => setTimeout(ok, ms));
 async function solve() {
   const st = P.doc.state, id = P.doc.project.id, version = current(), key = inputKey(st);
   if (readOnly() || RUNNING.has(P.solves.get(key)?.state)) return;
+  const pending = new Set(st.requests.filter(r => !st.decisions[r.id]).map(r => r.id));
   const fresh = freshOf(checkOf(st, st.repairs));
   const reopen = [...new Set(fresh.flatMap((p) => p.caused_by || []))].filter((rid) => st.decisions[rid]);
+  reopen.forEach(id => pending.add(id));
+  if (pending.size > MAX_OPEN_REQUESTS) { C.toast(t('Review open requests individually before solving a group of up to 12. All saved requests stay in the joint check.'), 'check'); return; }
   const rec = { project: id, version, key, job: null, state: 'starting', progress: null, result: null, error: null, code: null };
   P.solves.set(key, rec); P.focus = null; draw();
   const url = `/api/grid-projects/${encodeURIComponent(id)}/solve`;
@@ -1245,7 +1249,9 @@ function guide(ps, repairs, ck) {
   const other = [...P.solves.values()].find((x) => x.project === P.doc.project.id && x.key !== key && RUNNING.has(x.state));
   const stale = other ? `<div class="banner dashed pj-stale" role="status"><span><span class="g check" aria-hidden="true">◆</span>${t('The solve started for version {n} is out of date: the project changed after it started.', { n: other.version })}</span>
     <span class="actions-row"><button class="btn" data-act="pj-solve-cancel" data-v="${esc(other.key)}">${t('Cancel that solve')}</button></span></div>` : '';
-  const out = (todo, acts, body) => ({ todo, acts: acts.join(''), body: stale + body });
+  const openCount = ps.requests.filter(r => !ps.decisions[r.id]).length;
+  const workload = `<p class="mu small" role="status">${t('{open} open · {total} saved · up to 12 per solve', { open: openCount, total: n })}</p>`;
+  const out = (todo, acts, body) => ({ todo, acts: acts.join(''), body: stale + workload + body });
   if (!n) return out(t('No requests yet. Click a home on the map and use Add connection here, or add a request here.'), [add(true, N_('Add a request'))], '');
   if (!ck || ck === 'loading') return out(ck ? t('Checking all requests together…') : t('The requests changed since the last check. Check them all together.'),
     [check(true, N_('Check all requests together')), add(false)], checkHtml(ps, ck));
@@ -1264,6 +1270,8 @@ function guide(ps, repairs, ck) {
   }
   const probs = problemsPanel(ps, repairs, fresh) + oldHtml(ck);
   const details = `<button class="btn" data-act="pj-details">${t('Details per request')}</button>`;
+  const workloadCount = new Set([...ps.requests.filter(r => !ps.decisions[r.id]).map(r => r.id), ...fresh.flatMap(p => p.caused_by || []).filter(id => ps.decisions[id])]).size;
+  if (workloadCount > MAX_OPEN_REQUESTS) return out(t('Review open requests individually before solving a group of up to 12. All saved requests stay in the joint check.'), [details, check(false)], probs);
   if (rec && RUNNING.has(rec.state)) return out(t('Plans for all requests together are being tested. This takes up to a minute or two.'),
     [`<button class="btn" data-act="pj-solve-cancel" data-v="${esc(key)}">${t('Cancel')}</button>`], solvingHtml(rec) + probs);
   if (rec?.state === 'done' && rec.result?.feasible) return out(t('Compare the plans and use one. It is saved as one new version and checked again.'),

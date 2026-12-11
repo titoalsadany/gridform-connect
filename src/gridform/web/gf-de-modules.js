@@ -1,6 +1,9 @@
 // German texts for gf-checks.js, gf-form.js, gf-account.js and the language switch. Key = English text.
 // Formal ("Sie"), short, in the words of a German distribution-grid planner. Checked by scripts/check_i18n.py.
 export default {
+  '{open} open · {total} saved · up to 12 per solve': '{open} offen · {total} gespeichert · höchstens 12 je Planung',
+  'Review open requests individually before solving a group of up to 12. All saved requests stay in the joint check.': 'Prüfen Sie offene Anfragen einzeln, bevor Sie eine Gruppe mit höchstens 12 planen. Alle gespeicherten Anfragen bleiben in der gemeinsamen Prüfung.',
+
   "Include native single-line diagram": "Natives einpoliges Schaltbild einschließen",
   "PowerFactory (.zip)": "PowerFactory (.zip)",
   'Enter at most 250 kW per request.': 'Geben Sie höchstens 250 kW je Anfrage ein.',

@@ -43,6 +43,8 @@ Use Python 3.11–3.13; Python 3.12 is recommended. Run one server process.
 
 You can undo a saved edit with **Undo** or **Ctrl+Z** outside a text field. **History** lets you inspect an earlier version; **Continue from this version** restores it as a new entry. To keep experimenting after finalising, reopen the project.
 
+The request step shows how many requests are open and saved. If more than 12 need planning (including decisions that need to be reopened), use **Details per request** to review individual decisions before solving. Your saved requests remain in the joint check; the tool does not silently remove them.
+
 ## What the views show
 
 | View | Use it for |
@@ -53,6 +55,8 @@ You can undo a saved edit with **Undo** or **Ctrl+Z** outside a text field. **Hi
 | Evidence | Read the assumptions, checks and research, and review the PowerFactory comparison. |
 
 The Excel workbook defaults to German. **Download → Project file** keeps the saved project history. Local accounts and projects live in `data/studies.sqlite3`; stop the server before backing up or moving the database. Imported networks also need their original network data when moving installations.
+
+Imported networks are checked before normalisation. Invalid voltage, cable and transformer ratings are reported with the original table, element ID and field. Duplicate equipment labels produce a warning; IDs and values are not silently renamed or repaired.
 
 ## PowerFactory export
 
@@ -74,13 +78,16 @@ Next work includes broader PowerFactory acceptance, clearer large-request workfl
 
 ## Development
 
+Activate the project’s `.venv` before running these commands.
+
 ```bash
 python -m pip install -c requirements-tested.txt -e '.[test]'
 python -m pip check
 python -m pytest
+node tests/request_guidance.cjs
 ```
 
-The developer command uses the recorded dependency versions. GitHub checks are configured for Python 3.12 on Linux and Windows. Tests cover calculation behaviour, saved projects, ownership, exports and reference cases. Recorded checks are in [the verification record](evidence/phase4-native-verification.md). The verification record identifies the checks run for this release.
+The developer command uses the recorded dependency versions. The UI logic check needs Node.js; running the application itself needs Python. GitHub checks are configured for Python 3.12 on Linux and Windows. Tests cover calculation behaviour, saved projects, ownership, exports and reference cases. Recorded checks are in [the verification record](evidence/phase4-native-verification.md). The verification record identifies the checks run for this release.
 
 Please include the network, assumptions, steps to reproduce and the error message when reporting a problem. Remove private network data and account details before sharing an example.
 
