@@ -35,7 +35,7 @@ def table(headers, rows):
 
 
 def load_evidence(root):
-    baseline = json.loads((root / 'evidence/simbench-baseline-research.json').read_text())
+    baseline = json.loads((root / 'evidence/simbench-baseline-research.json').read_text(encoding='utf-8'))
     if len(baseline) != 6 or len({r['network_id'] for r in baseline}) != 6:
         raise ValueError('Expected the six packaged baseline studies')
     for row in baseline:
@@ -44,7 +44,7 @@ def load_evidence(root):
         for field in ('minimum_voltage_pu', 'maximum_voltage_pu', 'maximum_transformer_loading_percent'):
             if not math.isfinite(row[field]):
                 raise ValueError('Non-finite research evidence')
-    record = (root / 'evidence/powerfactory-phase4-user-results.md').read_text()
+    record = (root / 'evidence/powerfactory-phase4-user-results.md').read_text(encoding='utf-8')
     observed = [[c.strip() for c in line.strip('|').split('|')]
                 for line in record.splitlines() if line.startswith('| 0')]
     if len(observed) != 6:
@@ -53,7 +53,7 @@ def load_evidence(root):
 
 
 def matched_history(root):
-    rows = json.loads((root / 'evidence/matched-project-research.json').read_text())
+    rows = json.loads((root / 'evidence/matched-project-research.json').read_text(encoding='utf-8'))
     if len(rows) != 7:
         raise ValueError('Missing matched planning states')
     values = []
